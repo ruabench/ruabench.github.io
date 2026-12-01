@@ -1,2 +1,5 @@
 .DS_Store
 css/site.before-theme.css
+media/*/.src
+*.tmp.mp4
+*.sb-*

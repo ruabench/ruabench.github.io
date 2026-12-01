@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUABench — The World Doesn't Wait</title>
 <meta name="description" content="RUABench is a real-time benchmark for robot manipulation: the world keeps moving while the robot thinks.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
@@ -20,6 +18,7 @@
   <div class="nav-links">
     <a href="#timing">Timing</a>
     <a href="#tasks">Tasks</a>
+    <a href="#videos">Videos</a>
     <a href="#composition">Composition</a>
     <a href="#results">Results</a>
     <a href="#cite">Cite</a>
@@ -75,6 +74,39 @@
   <div class="strip-track"><div class="strip-line"><span>observe</span></div></div>
 </section>
 
+<!-- ============ TIME, TWO WAYS ============ -->
+<section class="twoways" id="time">
+  <div class="tw-head reveal">
+    <div class="chapter-no">Why RUABench</div>
+    <h2 class="chapter-title"><span class="line"><span>Time is not a footnote.</span></span><span class="line"><span>It is the task.</span></span></h2>
+  </div>
+  <div class="tw-grid">
+    <article class="tw-card reveal">
+      <div class="tw-media lat" id="why-lat">
+        <video muted loop playsinline preload="none" poster="media/why/latency.jpg" data-src="media/why/latency.mp4" aria-hidden="true"></video>
+        <canvas class="lat-mem" aria-hidden="true"></canvas>
+        <span class="tw-chip lat-chip"><i></i>framed = what the agent saw</span>
+        <div class="lat-late"><b>+0.00</b><span>s late</span></div>
+      </div>
+      <div class="tw-k"><span class="tw-n">01</span>Latency</div>
+      <h3>The world does not pause.</h3>
+      <p>By the time the agent acts, the parcel has moved on.</p>
+    </article>
+    <article class="tw-card tw-card--alloc reveal">
+      <div class="tw-media bud" id="why-bud">
+        <video muted loop playsinline preload="none" poster="media/why/budget.jpg" data-src="media/why/budget.mp4" aria-hidden="true"></video>
+        <span class="tw-chip bud-scene">scene · slow</span>
+        <div class="bud-word">Think.</div>
+        <div class="bud-meter"><span>thinking budget</span><i><b></b></i></div>
+      </div>
+      <div class="tw-k"><span class="tw-n">02</span>Reasoning-time allocation</div>
+      <h3>Thinking is a budget.</h3>
+      <p>Slow scene: spend it. Fast scene: act.</p>
+    </article>
+  </div>
+  <p class="tw-foot reveal">Most benchmarks pause the world while the model thinks. RUABench doesn’t.</p>
+</section>
+
 <!-- ============ 01 TIMING ============ -->
 <section class="chapter" id="timing">
   <div class="chapter-head reveal" data-glyph="clock">
@@ -87,8 +119,8 @@
     <div class="timing-controls">
       <label class="ctl">
         <span class="ctl-k">Reasoning latency per decision</span>
-        <span class="ctl-v"><b id="lat-val">2.0</b> s wall-clock</span>
-        <input type="range" id="lat" min="0.2" max="6" step="0.1" value="2.0">
+        <span class="ctl-v"><b id="lat-val">1.5</b> s wall-clock</span>
+        <input type="range" id="lat" min="0.2" max="4" step="0.1" value="1.5">
       </label>
       <button class="btn" id="run" type="button">↻ Replay</button>
       <div class="legend">
@@ -97,9 +129,8 @@
         <span><i class="sw sw-act"></i>acting</span>
       </div>
     </div>
-    <div class="lanes" id="lanes"></div>
-    <div class="timing-axis"><div class="ax"><span>0 s</span><span class="axis-label">wall-clock time →</span><span id="axis-max">14 s</span></div></div>
-    <p class="footnote">Illustrative toy model, not measured data: a parcel moves at 0.25 m/s through a 1 m reach window; the agent aims where it last saw the parcel, corrected only for its own motion time. ρ<sub>slow</sub> and ρ<sub>medium</sub> are placeholders pending pilot calibration.</p>
+    <div class="clocks" id="clocks"></div>
+    <p class="footnote">Real footage: one expert rollout of TRACK-CLEAR-01, replayed under each clock with the same reasoning latency per decision and 1 s of simulated motion per action. It shows how far the world runs while the agent reasons, not how any agent scores. ρ<sub>slow</sub> and ρ<sub>medium</sub> are placeholders pending pilot calibration.</p>
   </div>
 </section>
 
@@ -115,6 +146,18 @@
   <p class="footnote">Footage: simulated rollouts from the RUABench task suite (scene camera; click a card for the close-up). Categories are provisional.</p>
 </section>
 
+<!-- ============ VIDEO LIBRARY ============ -->
+<section class="chapter" id="videos">
+  <div class="chapter-head reveal">
+    <div class="chapter-no">Video library</div>
+    <h2 class="chapter-title"><span class="line"><span>Watch every rollout.</span></span></h2>
+    <p class="chapter-lede">Every task, full length, playable right here. Spin the ring, click any video to watch it with controls — arrow keys then step through the library, and every video has its own link.</p>
+  </div>
+  <div class="lib-bar reveal" id="lib-bar"></div>
+  <div class="lib-grid" id="lib-grid"></div>
+  <p class="footnote">Simulated rollouts, scene camera at 960×720 (close-ups where recorded). Expert rollouts on the single-arm gripper replace earlier captures as they are recorded.</p>
+</section>
+
 <!-- ============ 03 COMPOSITION ============ -->
 <section class="chapter" id="composition">
   <div class="chapter-head reveal" data-glyph="graph">
@@ -122,25 +165,28 @@
     <h2 class="chapter-title"><span class="line"><span>Seen skills.</span></span><span class="line"><span>Unseen order.</span></span></h2>
     <p class="chapter-lede">Ten held-out tasks chain subtasks drawn from the training tasks. Every skill they need is covered in training — what is new is the order, the dependencies, and the state that carries over from one stage to the next.</p>
   </div>
-  <div class="merge reveal" id="merge">
-    <div class="merge-top"><span class="merge-k">Held-out task</span><div class="merge-tabs"></div></div>
-    <div class="merge-row">
-      <div class="merge-src">
-        <figure class="m-card m-a"><div class="m-screen"><span class="m-tag">A · training task</span></div>
-          <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
-        <figure class="m-card m-b"><div class="m-screen"><span class="m-tag">B · training task</span></div>
-          <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
+  <div class="clash" id="merge">
+    <div class="clash-pin">
+      <div class="clash-top"><span class="merge-k">Held-out task</span><div class="merge-tabs"></div></div>
+      <div class="clash-stage">
+        <figure class="cl-card cl-a"><div class="cl-screen"></div><figcaption><span class="cl-tag">A · trained alone</span><b class="cl-id"></b><span class="cl-name"></span></figcaption></figure>
+        <figure class="cl-card cl-b"><div class="cl-screen"></div><figcaption><span class="cl-tag">B · trained alone</span><b class="cl-id"></b><span class="cl-name"></span></figcaption></figure>
+        <div class="cl-plus" aria-hidden="true">+</div>
+        <figure class="cl-c"><div class="cl-screen"></div>
+          <div class="cl-over">
+            <span class="cl-tag cl-tag--c">A + B · never trained together</span>
+            <div class="cl-title"><b class="cl-id"></b><h3 class="cl-name"></h3></div>
+            <div class="cl-steps"><span class="cl-s a"><i>1 · from A</i><b class="cl-sa"></b></span><span class="cl-s b"><i>2 · from B</i><b class="cl-sb"></b></span></div>
+            <div class="cl-carry"><span class="cl-carry-k">State carried from 1 to 2</span><span class="cl-chips"></span></div>
+          </div>
+        </figure>
+        <div class="cl-ring" aria-hidden="true"></div>
+        <div class="cl-flash" aria-hidden="true"></div>
       </div>
-      <svg class="merge-arrows" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ma" d="M0,100 C60,100 60,200 120,200"/>
-        <path class="mb" d="M0,300 C60,300 60,200 120,200"/>
-      </svg>
-      <figure class="m-card m-c"><div class="m-screen"><span class="m-tag m-tag--c">A → B · never trained together</span></div>
-        <div class="m-steps"><div class="m-step a"><span>1 · from A</span><b class="m-sa"></b></div><div class="m-carry">carries over<br><b class="m-carry-v"></b></div><div class="m-step b"><span>2 · from B</span><b class="m-sb"></b></div></div>
-        <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
+      <button class="clash-replay" type="button">↻ Replay</button>
     </div>
-    <p class="merge-note">Each skill was trained on its own. The held-out task chains them, with no compositional training data and no demos — and the state left by step 1 is what step 2 starts from.</p>
   </div>
+  <p class="merge-note">Each skill was trained on its own. The held-out task chains them, with no compositional training data and no demos — and the state left by step 1 is what step 2 starts from.</p>
 </section>
 
 <!-- ============ 04 RESULTS ============ -->
@@ -235,8 +281,10 @@
 <script src="js/reel.js"></script>
 <script src="js/footage.js"></script>
 <script src="js/intro.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="js/timing.js"></script>
+<script src="js/library.js"></script>
+<script src="js/why.js"></script>
 <script src="js/sections.js"></script>
 <script src="js/dots.js"></script>
 <script src="js/euler.js"></script>
