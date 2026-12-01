@@ -210,14 +210,16 @@
   const REEL = window.RONDO_REEL && F.has('C-TR-01') ? window.RONDO_REEL : null;
   const $ = id => document.getElementById(id);
   const elSim = $('st-sim'), elCap = $('reel-cap'), elId = $('reel-id'), elFlash = $('reel-flash'), elTicks = $('reel-ticks');
-  let reel = null, cutNo = -1, reelStarted = false;
+  let reel = null, cutNo = -1, reelStarted = false, reelAsked = false;
   // the last shot pulls out; the page's own pull-back starts this long before the reel ends, so both read as one move
   const PULL_LEAD = 1.7;
   if (REEL) {
     reel = document.createElement('video');
     reel.className = 'film-vid'; reel.muted = true; reel.playsInline = true; reel.preload = 'auto';
     reel.setAttribute('muted', ''); reel.setAttribute('playsinline', '');
-    reel.poster = 'media/reel-first.jpg'; reel.src = 'media/reel.mp4';
+    // 1080p only on a fast connection on a large screen; otherwise the 720p cut (≈1/3 the bytes) so it streams in real time
+    const net = navigator.connection, fast = net && net.downlink >= 15 && !net.saveData;
+    reel.poster = 'media/reel-first.jpg'; reel.src = fast && vw * DPR > 1600 ? 'media/reel.mp4' : 'media/reel-720.mp4';
     film.appendChild(reel);
     elTicks.innerHTML = REEL.cuts.map(c => `<i style="flex:${(REEL.cuts[REEL.cuts.indexOf(c) + 1]?.t ?? REEL.dur) - c.t}"></i>`).join('');
     reel.addEventListener('playing', () => { reelStarted = true; }, { once: true });
@@ -267,11 +269,11 @@
       apply({ fx: 0, fy: 0, tilt: 0, zoom: Z0 });
       placeFilm(0, 0);
       if (reel) {
-        if (!reelStarted && reel.paused) { reel.play().catch(() => {}); t0 = now; }
+        if (!reelAsked) { reelAsked = true; t0 = now; reel.play().catch(() => {}); }   // ask once; t0 = when we asked
         const rt = reel.currentTime;
         if (reelStarted) updateReel(rt);
         if (reelStarted && rt >= REEL.dur - PULL_LEAD) pullBack();
-        else if (!reelStarted && now - t0 > 3500) pullBack();          // footage too slow to start: go straight to the wall
+        else if (!reelStarted && now - t0 > 4000) { reel.pause(); pullBack(); }   // footage too slow to start: go straight to the wall
       } else {
         storyTau = (now - t0) / 1000;
         drawStory(fctx, fcv.width, fcv.height, storyTau);
