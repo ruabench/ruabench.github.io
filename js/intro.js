@@ -210,21 +210,71 @@
   const REEL = window.RONDO_REEL && F.has('C-TR-01') ? window.RONDO_REEL : null;
   const $ = id => document.getElementById(id);
   const elSim = $('st-sim'), elCap = $('reel-cap'), elId = $('reel-id'), elFlash = $('reel-flash'), elTicks = $('reel-ticks');
-  let reel = null, cutNo = -1, reelStarted = false, reelAsked = false;
+  let reel = null, cutNo = -1, reelStarted = false, reelAsked = false, reelReady = false, reelURL = null, reelAbort = null;
+  const elLoad = $('reel-load'), elLoadBar = elLoad && elLoad.querySelector('i'), elLoadPct = elLoad && elLoad.querySelector('b');
   // the last shot pulls out; the page's own pull-back starts this long before the reel ends, so both read as one move
   const PULL_LEAD = 1.7;
   if (REEL) {
     reel = document.createElement('video');
     reel.className = 'film-vid'; reel.muted = true; reel.playsInline = true; reel.preload = 'auto';
     reel.setAttribute('muted', ''); reel.setAttribute('playsinline', '');
-    // 1080p only on a fast connection on a large screen; otherwise the 720p cut (≈1/3 the bytes) so it streams in real time
-    const net = navigator.connection, fast = net && net.downlink >= 15 && !net.saveData;
-    reel.poster = 'media/reel-first.jpg'; reel.src = fast && vw * DPR > 1600 ? 'media/reel.mp4' : 'media/reel-720.mp4';
+    reel.poster = 'media/reel-first.jpg';
     film.appendChild(reel);
     elTicks.innerHTML = REEL.cuts.map(c => `<i style="flex:${(REEL.cuts[REEL.cuts.indexOf(c) + 1]?.t ?? REEL.dur) - c.t}"></i>`).join('');
     reel.addEventListener('playing', () => { reelStarted = true; }, { once: true });
     const RT = parseFloat(params.get('reelt') || '0');                  // debug: start the reel part-way
     if (RT) reel.addEventListener('loadedmetadata', () => { reel.currentTime = RT; }, { once: true });
+  }
+  /* The reel is always the 1080p cut. It is downloaded completely before it starts, so it can never stall
+     mid-shot on a slow link; meanwhile the first frame is on screen with a progress bar. */
+  const REEL_SRC = 'media/reel.mp4';
+  function reelFail() {                                  // cannot be loaded or played at all: go straight to the wall
+    if (phaseName !== 'welcome') return;
+    elLoad && elLoad.classList.remove('is-on');
+    pullBack();
+  }
+  function reelLoaded() {
+    reelReady = true;
+    F.releasePosters();
+    elLoad && elLoad.classList.remove('is-on');
+  }
+  function useSrc(src) {
+    reel.addEventListener('canplaythrough', reelLoaded, { once: true });
+    reel.addEventListener('error', reelFail, { once: true });
+    reel.src = src; reel.load();
+  }
+  function loadReel() {
+    elLoad && elLoad.classList.add('is-on');
+    // file:// (local preview) cannot be fetched; the file is on disk anyway, so play it directly
+    if (location.protocol === 'file:' || !window.fetch || !window.ReadableStream || !window.AbortController) { useSrc(REEL_SRC); return; }
+    reelAbort = new AbortController();
+    fetch(REEL_SRC, { signal: reelAbort.signal }).then(async res => {
+      if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
+      const total = +res.headers.get('content-length') || 0, rd = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        if (total && elLoadBar) {
+          const f = Math.min(1, got / total);
+          elLoadBar.style.transform = `scaleX(${f.toFixed(3)})`;
+          elLoadPct.textContent = Math.round(f * 100) + '%';
+        }
+      }
+      if (phaseName !== 'welcome') return;               // visitor skipped while it was downloading
+      reelURL = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      useSrc(reelURL);
+    }).catch(err => {
+      if (err && err.name === 'AbortError') return;
+      if (phaseName === 'welcome') useSrc(REEL_SRC);     // fetch refused: let the video element try the file itself
+    });
+  }
+  function freeReel() {
+    if (reelAbort) { reelAbort.abort(); reelAbort = null; }
+    if (!reel) return;
+    reel.pause(); reel.removeAttribute('src'); reel.load();
+    if (reelURL) { URL.revokeObjectURL(reelURL); reelURL = null; }
   }
   function updateReel(t) {
     elSim.textContent = t.toFixed(2);
@@ -269,11 +319,10 @@
       apply({ fx: 0, fy: 0, tilt: 0, zoom: Z0 });
       placeFilm(0, 0);
       if (reel) {
-        if (!reelAsked) { reelAsked = true; t0 = now; reel.play().catch(() => {}); }   // ask once; t0 = when we asked
+        if (reelReady && !reelAsked) { reelAsked = true; t0 = now; reel.play().catch(reelFail); }   // start only once fully loaded
         const rt = reel.currentTime;
         if (reelStarted) updateReel(rt);
-        if (reelStarted && rt >= REEL.dur - PULL_LEAD) pullBack();
-        else if (!reelStarted && now - t0 > 4000) { reel.pause(); pullBack(); }   // footage too slow to start: go straight to the wall
+        if (reelStarted && (rt >= REEL.dur - PULL_LEAD || reel.ended)) pullBack();
       } else {
         storyTau = (now - t0) / 1000;
         drawStory(fctx, fcv.width, fcv.height, storyTau);
@@ -334,6 +383,8 @@
       F.play(hero.vid);
       if (hero.vid.readyState >= 1) hero.vid.currentTime = srcT;
     }
+    if (reel && !reelStarted) { freeReel(); elLoad && elLoad.classList.remove('is-on'); }   // skipped before it played
+    F.releasePosters();
     setPhase('wall');
     run();
   }
@@ -341,7 +392,7 @@
     setPhase('ready');
     film.classList.add('is-gone');
     fcv.width = fcv.height = 1;                       // free the big film texture
-    if (reel) { reel.pause(); reel.removeAttribute('src'); reel.load(); }
+    freeReel();
     wall.style.willChange = 'auto';                   // let the wall re-rasterise at its final scale
     requestAnimationFrame(() => { wall.style.willChange = ''; });
     storyTau = 0;
@@ -374,7 +425,8 @@
   if (skipWelcome) {
     root.classList.add('no-delay');
     film.classList.add('is-gone'); fcv.width = fcv.height = 1;
-    if (reel) { reel.removeAttribute('src'); reel.load(); }
+    freeReel();
+    F.releasePosters();
     driftAmt = 1;
     setPhase('ready');
     apply({ fx: 0, fy: Ffinal, tilt: TILT, zoom: Zf });
@@ -382,10 +434,13 @@
     run();
   } else {
     setPhase('welcome');
+    if (reel) loadReel(); else F.releasePosters();
     apply({ fx: 0, fy: 0, tilt: 0, zoom: Z0 });
     placeFilm(0, 0);
     run();
     const hurry = () => { if (!AT) pullBack(); };
+    const SKIPAT = parseFloat(params.get('skipat') || '0');
+    if (SKIPAT) setTimeout(hurry, SKIPAT);
     for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, hurry, { once: true, passive: true });
     document.getElementById('skip').addEventListener('click', hurry);
   }

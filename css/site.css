@@ -500,3 +500,10 @@ html[data-theme="paper"] .strip { background: #000; }
 html[data-theme="exam"] .display .line:last-child > span, html[data-theme="paper"] .display .line:last-child > span,
 html[data-theme="exam"] .chapter-title .line:last-child > span, html[data-theme="paper"] .chapter-title .line:last-child > span { font-style: italic; }
 html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-style: italic; }
+
+.reel-load { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); display: grid; grid-template-columns: auto auto; gap: 8px 14px; align-items: baseline;
+  font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.reel-load.is-on { opacity: 1; transition-delay: .5s; }            /* fast links never see it */
+.reel-load b { font-weight: 500; color: var(--time); font-variant-numeric: tabular-nums; text-align: right; min-width: 4ch; }
+.reel-load em { grid-column: 1 / -1; display: block; width: 220px; height: 2px; background: var(--line2); overflow: hidden; }
+.reel-load i { display: block; height: 100%; background: var(--time); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s linear; }

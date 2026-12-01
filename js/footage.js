@@ -3,6 +3,9 @@
 (() => {
   'use strict';
   const M = window.RONDO_MEDIA || {};
+  let postersOn = false; const waiters = [];
+  // pages without the opening reel (or if intro.js never runs) must still get their posters
+  addEventListener('load', () => setTimeout(() => { if (!document.querySelector('.film-vid')) F.releasePosters(); }, 0));
   const F = {
     dirs: Object.keys(M),
     dir: t => t.media || t.id,
@@ -14,11 +17,20 @@
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      v.poster = F.poster(d); v.dataset.src = F.src(d, k); v.className = cls;
+      v.dataset.poster = F.poster(d); v.dataset.src = F.src(d, k); v.className = cls;
+      if (postersOn) v.poster = v.dataset.poster;
       return v;
     },
+    // Posters wait until the opening reel has its bandwidth (or is not shown at all); then all of them load.
+    releasePosters() {
+      if (postersOn) return; postersOn = true;
+      document.querySelectorAll('video[data-poster]').forEach(v => { if (!v.poster) v.poster = v.dataset.poster; });
+      waiters.splice(0).forEach(fn => fn());
+    },
+    whenPosters(fn) { postersOn ? fn() : waiters.push(fn); },
     // first play attaches the source; `offset` (0..1) starts a loop part-way so repeated clips don't march in sync
     play(v, offset) {
+      if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;
       if (!v.getAttribute('src')) {
         v.src = v.dataset.src;
         if (offset) v.addEventListener('loadedmetadata', () => { v.currentTime = offset * (v.duration || 0); }, { once: true });

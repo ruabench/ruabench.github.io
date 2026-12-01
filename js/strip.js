@@ -19,7 +19,7 @@
     el.append(v, snap);
     el.insertAdjacentHTML('beforeend', `<span class="sc-age"></span><span class="sc-meta"><b>${d}</b>${t ? `<span>${t.name}</span>` : ''}</span>`);
     track.appendChild(el);
-    const poster = new Image(); poster.src = F.poster(d);
+    const poster = new Image(); F.whenPosters(() => { poster.src = F.poster(d); });
     return { el, v, poster, snap, sctx: snap.getContext('2d'), age: el.querySelector('.sc-age'), shot: -1, lastAge: '' };
   });
   let W, H, gap, L, lineX, x0 = 0, on = false, prev = 0, vel = 0, lastY = scrollY;
