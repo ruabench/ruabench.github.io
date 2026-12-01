@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-intro="welcome" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUABench — The World Doesn't Wait</title>
+<meta name="description" content="RUABench is a real-time benchmark for robot manipulation: the world keeps moving while the robot thinks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" href="media/reel.mp4" as="video" type="video/mp4">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body>
+
+<div class="preview-flag">Preview build · sim footage · no results yet</div>
+
+<nav class="nav" id="nav">
+  <a class="wordmark" href="#top">RUABench</a>
+  <div class="nav-links">
+    <a href="#timing">Timing</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#composition">Composition</a>
+    <a href="#results">Results</a>
+    <a href="#cite">Cite</a>
+  </div>
+  <a class="nav-cta is-disabled" aria-disabled="true">Paper · soon</a>
+</nav>
+
+<!-- ============ HERO / INTRO ============ -->
+<header class="intro" id="top">
+  <div class="stage" id="stage">
+    <div class="wall" id="wall"></div>
+  </div>
+  <div class="veil"></div>
+
+  <!-- story overlay: only during the opening reel -->
+  <div class="story" id="story" aria-hidden="true">
+    <div class="story-mode"><span class="rec"></span>SIMULATION · REAL-TIME&nbsp;&nbsp;ρ = 1</div>
+    <div class="story-clock"><div><span class="k">t<sub>sim</sub></span><span class="v" id="st-sim">0.00</span><span class="u">s</span></div></div>
+    <div class="reel-cap" id="reel-cap"></div>
+    <div class="reel-id" id="reel-id"></div>
+    <div class="reel-ticks" id="reel-ticks"></div>
+    <div class="reel-flash" id="reel-flash"></div>
+  </div>
+
+  <div class="intro-copy">
+    <p class="kicker line"><span>A real-time benchmark for robot manipulation</span></p>
+    <h1 class="display"><span class="line"><span>The world</span></span><span class="line"><span>doesn’t wait.</span></span></h1>
+    <p class="lede"><span class="line"><span>Conveyors keep moving, liquids keep flowing, reactions keep running</span></span><span class="line"><span>— while the robot is still thinking. RUABench measures what that costs.</span></span></p>
+  </div>
+  <div class="intro-hint">Scroll</div>
+  <button class="skip" id="skip" type="button">Skip intro</button>
+</header>
+
+<main>
+
+<!-- ============ STATS ============ -->
+<section class="stats reveal" id="stats" data-dots data-dots-k=".6" data-dots-pitch="11">
+  <div class="stat"><span class="n" data-count="42">0</span><span class="l">dynamic tasks<br><em>32 base · 10 held-out</em></span></div>
+  <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing regimes<br><em>offline → real-time</em></span></div>
+  <div class="stat"><span class="n" data-count="3">0</span><span class="l">embodiments<br><em>gripper · hand · bimanual</em></span></div>
+  <div class="stat"><span class="n" data-count="3">0</span><span class="l">scenarios<br><em>home · logistics · lab</em></span></div>
+  <div class="stat"><span class="n" data-count="8">0</span><span class="l">baselines<br><em>VLA · world model · agent</em></span></div>
+</section>
+
+<!-- ============ STRIP: live world vs. last observation ============ -->
+<section class="strip" id="strip" aria-label="Live footage drifting past the moment of observation">
+  <div class="strip-cap reveal">
+    <span class="strip-k strip-k--l">The world · live</span>
+    <p>Each clip freezes the instant it crosses the line: that frame is all the agent has seen. Everything right of the line is what it believes. Everything left of it is what is actually happening.</p>
+    <span class="strip-k strip-k--r">What the agent last saw</span>
+  </div>
+  <div class="strip-track"><div class="strip-line"><span>observe</span></div></div>
+</section>
+
+<!-- ============ 01 TIMING ============ -->
+<section class="chapter" id="timing">
+  <div class="chapter-head reveal" data-glyph="clock">
+    <div class="chapter-no">01 / Timing regimes</div>
+    <h2 class="chapter-title"><span class="line"><span>Same agent. Same thought.</span></span><span class="line"><span>Four clocks.</span></span></h2>
+    <p class="chapter-lede">Every task is defined in simulation time. What changes between regimes is only how fast simulation time runs while the robot is reasoning. Offline pauses the world during inference; the three online regimes let it keep moving at a target real-time factor ρ.</p>
+  </div>
+
+  <div class="timing reveal" id="timing-demo">
+    <div class="timing-controls">
+      <label class="ctl">
+        <span class="ctl-k">Reasoning latency per decision</span>
+        <span class="ctl-v"><b id="lat-val">2.0</b> s wall-clock</span>
+        <input type="range" id="lat" min="0.2" max="6" step="0.1" value="2.0">
+      </label>
+      <button class="btn" id="run" type="button">↻ Replay</button>
+      <div class="legend">
+        <span><i class="sw sw-think"></i>reasoning (world moves)</span>
+        <span><i class="sw sw-paused"></i>reasoning (world paused)</span>
+        <span><i class="sw sw-act"></i>acting</span>
+      </div>
+    </div>
+    <div class="lanes" id="lanes"></div>
+    <div class="timing-axis"><div class="ax"><span>0 s</span><span class="axis-label">wall-clock time →</span><span id="axis-max">14 s</span></div></div>
+    <p class="footnote">Illustrative toy model, not measured data: a parcel moves at 0.25 m/s through a 1 m reach window; the agent aims where it last saw the parcel, corrected only for its own motion time. ρ<sub>slow</sub> and ρ<sub>medium</sub> are placeholders pending pilot calibration.</p>
+  </div>
+</section>
+
+<!-- ============ 02 TASKS ============ -->
+<section class="chapter" id="tasks">
+  <div class="chapter-head reveal" data-glyph="arm">
+    <div class="chapter-no">02 / Tasks</div>
+    <h2 class="chapter-title"><span class="line"><span>Things that change</span></span><span class="line"><span>without asking.</span></span></h2>
+    <p class="chapter-lede">Each task is classified by what evolves on its own — objects in motion, processes running, or task information being updated — across household, logistics and laboratory workcells.</p>
+  </div>
+  <div class="filters reveal" id="filters"></div>
+  <div class="task-grid" id="task-grid"></div>
+  <p class="footnote">Footage: simulated rollouts from the RUABench task suite (scene camera; click a card for the close-up). Categories are provisional.</p>
+</section>
+
+<!-- ============ 03 COMPOSITION ============ -->
+<section class="chapter" id="composition">
+  <div class="chapter-head reveal" data-glyph="graph">
+    <div class="chapter-no">03 / Compositional generalization</div>
+    <h2 class="chapter-title"><span class="line"><span>Seen skills.</span></span><span class="line"><span>Unseen order.</span></span></h2>
+    <p class="chapter-lede">Ten held-out tasks chain subtasks drawn from the training tasks. Every skill they need is covered in training — what is new is the order, the dependencies, and the state that carries over from one stage to the next.</p>
+  </div>
+  <div class="merge reveal" id="merge">
+    <div class="merge-top"><span class="merge-k">Held-out task</span><div class="merge-tabs"></div></div>
+    <div class="merge-row">
+      <div class="merge-src">
+        <figure class="m-card m-a"><div class="m-screen"><span class="m-tag">A · training task</span></div>
+          <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
+        <figure class="m-card m-b"><div class="m-screen"><span class="m-tag">B · training task</span></div>
+          <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
+      </div>
+      <svg class="merge-arrows" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ma" d="M0,100 C60,100 60,200 120,200"/>
+        <path class="mb" d="M0,300 C60,300 60,200 120,200"/>
+      </svg>
+      <figure class="m-card m-c"><div class="m-screen"><span class="m-tag m-tag--c">A → B · never trained together</span></div>
+        <div class="m-steps"><div class="m-step a"><span>1 · from A</span><b class="m-sa"></b></div><div class="m-carry">carries over<br><b class="m-carry-v"></b></div><div class="m-step b"><span>2 · from B</span><b class="m-sb"></b></div></div>
+        <figcaption><b class="m-id"></b><span class="m-name"></span></figcaption></figure>
+    </div>
+    <p class="merge-note">Each skill was trained on its own. The held-out task chains them, with no compositional training data and no demos — and the state left by step 1 is what step 2 starts from.</p>
+  </div>
+</section>
+
+<!-- ============ 04 RESULTS ============ -->
+<section class="chapter" id="results">
+  <div class="chapter-head reveal" data-glyph="bars">
+    <div class="chapter-no">04 / Results</div>
+    <h2 class="chapter-title"><span class="line"><span>Eight systems.</span></span><span class="line"><span>Four regimes.</span></span></h2>
+    <p class="chapter-lede">Final success rate (SR, %) and normalized subtask score (0–100), averaged within each task and then equally across tasks. Evaluation is running; a dash means not yet measured — never zero.</p>
+  </div>
+  <div class="results reveal">
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab is-on" data-mode="0" role="tab">Offline</button>
+      <button class="tab" data-mode="1" role="tab">Online-Slow</button>
+      <button class="tab" data-mode="2" role="tab">Online-Medium</button>
+      <button class="tab" data-mode="3" role="tab">Online-Real-Time</button>
+    </div>
+    <div class="table-wrap">
+    <table class="board">
+      <thead><tr><th>System</th><th>Family</th><th class="num">SR</th><th class="num">Score</th><th class="bar-col"></th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+    </div>
+    <div class="pending"><span class="pulse"></span>Experiment I is being collected · 15 paired instances per task and regime (3 scenes × 5 seeds)</div>
+  </div>
+
+  <div class="pareto" id="euler">
+    <div class="pareto-text reveal">
+      <div class="chapter-no">Experiment II · intuition</div>
+      <h3>How long should it think?</h3>
+      <p>Think of reasoning as integrating a plan. More steps follow the true path more closely, like an ODE solver taking more Euler steps. But every step costs wall-clock time, and on an online clock the goal keeps moving while the plan is computed. Experiment II measures where this trade-off lands for a real agent (five reasoning-effort levels, one slowed online clock, decision latency vs. subtask score). Until those numbers are in, here is the intuition as a toy.</p>
+    </div>
+    <div class="euler-card reveal">
+      <div class="euler-bar">
+        <div class="eu-ctl"><span class="eu-k">Clock</span><div class="seg" id="eu-regime"></div></div>
+        <div class="eu-ctl"><span class="eu-k">Reasoning effort</span><div class="seg" id="eu-effort"></div></div>
+        <span class="toy-badge">Toy model · not measured</span>
+      </div>
+      <div class="euler-panels">
+        <figure class="eu-fig">
+          <svg id="eu-traj" viewBox="0 0 480 400" aria-label="Euler steps along a curved plan while the goal moves"></svg>
+          <figcaption><b>Plan.</b> Coral: the true path to where the goal was observed. Amber: the same plan integrated with fewer or more Euler steps. Square: the goal, moving while the plan is computed.</figcaption>
+        </figure>
+        <figure class="eu-fig">
+          <svg id="eu-pareto" viewBox="0 0 480 400" aria-label="Toy latency versus score for five effort levels"></svg>
+          <figcaption><b>Trade-off.</b> Each dot is one effort level. The amber line is the Pareto frontier; hollow dots are dominated (slower <em>and</em> worse). Switch the clock to see the best point move.</figcaption>
+        </figure>
+      </div>
+      <div class="eu-readout">
+        <div><span>Euler steps</span><b id="eu-steps">–</b></div>
+        <div><span>Latency</span><b id="eu-lat">–</b></div>
+        <div><span>Goal moved</span><b id="eu-drift">–</b></div>
+        <div><span>Miss</span><b id="eu-miss">–</b></div>
+        <div><span>Toy score</span><b id="eu-score">–</b></div>
+        <p id="eu-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITE ============ -->
+<section class="chapter cite" id="cite">
+  <div class="chapter-head reveal">
+    <div class="chapter-no">05 / Cite</div>
+    <h2 class="chapter-title"><span class="line"><span>RUABench.</span></span></h2>
+  </div>
+  <div class="cite-grid reveal">
+    <pre class="bib"><code>@techreport{ruabench2026,
+  title  = {RUABench: Real-Time Evaluation of Robot
+            Manipulation in Worlds That Keep Moving},
+  author = {RUABench Team},
+  year   = {2026},
+  note   = {Technical report, in preparation}
+}</code></pre>
+    <div class="credits">
+      <div class="chapter-no">Assets</div>
+      <p>Scenes build on assets from RoboDojo, ArtVIP, LabUtopia, ChemLab-Assets, Objaverse and Sketchfab authors, YCB, Google Scanned Objects, Poly Haven and ambientCG, simulated in NVIDIA Isaac Sim / Isaac Lab. Individual licenses are listed in the asset records.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-dots data-dots-k=".5" data-dots-pitch="11" data-dots-origin="center">
+  <span class="wordmark">RUABench</span>
+  <span>The world doesn't wait · 2026</span>
+</footer>
+
+<script src="js/theme.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/media.js"></script>
+<script src="js/reel.js"></script>
+<script src="js/footage.js"></script>
+<script src="js/intro.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/timing.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/dots.js"></script>
+<script src="js/euler.js"></script>
+<script src="js/strip.js"></script>
+</body>
+</html>

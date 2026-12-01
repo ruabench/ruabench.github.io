@@ -1,0 +1,2 @@
+/* generated from rondo-assets/reel/spec.json — shot list of media/reel.mp4 */
+window.RONDO_REEL = { dur: 9.3, cuts: [{"t": 0, "id": "WIND-SHIELD-01", "cap": "Wind blows."}, {"t": 1.15, "id": "DRAWER-DISPATCH-01", "cap": "Belts run."}, {"t": 2.25, "id": "L-TITRATE-01", "cap": "Drops fall."}, {"t": 3.4, "id": "W-CUP-RESCUE-01", "cap": "Hooks move."}, {"t": 4.55, "id": "PANCAKE-FLIP-01", "cap": "Pans sear."}, {"t": 5.7, "id": "C-TR-01", "cap": "Your robot is still thinking."}] };
