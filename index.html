@@ -36,21 +36,14 @@
 
   <!-- story overlay: only during the opening reel -->
   <div class="story" id="story" aria-hidden="true">
-    <div class="story-mode"><span class="rec"></span>SIMULATION · REAL-TIME&nbsp;&nbsp;<span class="tex" data-tex="\rho = 1"></span></div>
-    <div class="story-clock"><div><span class="k"><span class="tex" data-tex="t_{\text{sim}}"></span></span><span class="v" id="st-sim">0.00</span><span class="u">s</span></div></div>
     <div class="reel-cap" id="reel-cap"></div>
-    <div class="reel-id" id="reel-id"></div>
-    <div class="reel-ticks" id="reel-ticks"></div>
     <div class="reel-flash" id="reel-flash"></div>
-    <div class="reel-load" id="reel-load"><span>Loading 1080p footage</span><b>0%</b><em><i></i></em></div>
+    <div class="reel-load" id="reel-load" role="progressbar" aria-label="Loading"><em><i></i></em></div>
   </div>
 
   <div class="intro-copy">
-    <p class="kicker line"><span>A real-time benchmark for robot manipulation</span></p>
     <h1 class="display"><span class="line"><span>The world</span></span><span class="line"><span>doesn’t wait.</span></span></h1>
-    <p class="lede"><span class="line"><span>Conveyors keep moving, liquids keep flowing, reactions keep running</span></span><span class="line"><span>— while the robot is still thinking. RUABench measures what that costs.</span></span></p>
   </div>
-  <div class="intro-hint">Scroll</div>
   <button class="skip" id="skip" type="button">Skip intro</button>
 </header>
 

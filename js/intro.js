@@ -69,9 +69,6 @@
       cv.width = 320; cv.height = 180;
       const vid = vdir ? F.video(vdir, 'sm', 'tile-vid') : null;
       el.appendChild(vid || cv);
-      const rec = document.createElement('div'); rec.className = 'tile-rec'; rec.textContent = 'SIM'; el.appendChild(rec);
-      const meta = document.createElement('div'); meta.className = 'tile-meta';
-      meta.innerHTML = `<b>${task.id}</b><span>${task.name}</span>`; el.appendChild(meta);
       wall.appendChild(el);
       const t = { el, cv, ctx: vid ? null : cv.getContext('2d'), vid, off: R.hash(c * 13.7 + r * 3.1), c, r, task, type: task.scene, v: (c + r) % R.VARIANTS, hero: isHero };
       tiles.push(t);
@@ -220,7 +217,7 @@
     reel.setAttribute('muted', ''); reel.setAttribute('playsinline', '');
     reel.poster = 'media/reel-first.jpg';
     film.appendChild(reel);
-    elTicks.innerHTML = REEL.cuts.map(c => `<i style="flex:${(REEL.cuts[REEL.cuts.indexOf(c) + 1]?.t ?? REEL.dur) - c.t}"></i>`).join('');
+    if (elTicks) elTicks.innerHTML = REEL.cuts.map(c => `<i style="flex:${(REEL.cuts[REEL.cuts.indexOf(c) + 1]?.t ?? REEL.dur) - c.t}"></i>`).join('');
     reel.addEventListener('playing', () => { reelStarted = true; }, { once: true });
     const RT = parseFloat(params.get('reelt') || '0');                  // debug: start the reel part-way
     if (RT) reel.addEventListener('loadedmetadata', () => { reel.currentTime = RT; }, { once: true });
@@ -259,7 +256,7 @@
         if (total && elLoadBar) {
           const f = Math.min(1, got / total);
           elLoadBar.style.transform = `scaleX(${f.toFixed(3)})`;
-          elLoadPct.textContent = Math.round(f * 100) + '%';
+          if (elLoadPct) elLoadPct.textContent = Math.round(f * 100) + '%';
         }
       }
       if (phaseName !== 'welcome') return;               // visitor skipped while it was downloading
@@ -277,14 +274,14 @@
     if (reelURL) { URL.revokeObjectURL(reelURL); reelURL = null; }
   }
   function updateReel(t) {
-    elSim.textContent = t.toFixed(2);
+    if (elSim) elSim.textContent = t.toFixed(2);
     let k = 0; while (k + 1 < REEL.cuts.length && t >= REEL.cuts[k + 1].t) k++;
     if (k !== cutNo) {
       cutNo = k; const c = REEL.cuts[k];
       elCap.innerHTML = `<span>${c.cap}</span>`;
       elCap.classList.toggle('is-last', k === REEL.cuts.length - 1);
-      elId.textContent = c.id + ' · sim';
-      elTicks.querySelectorAll('i').forEach((el, j) => el.classList.toggle('on', j <= k));
+      if (elId) elId.textContent = c.id + ' · sim';
+      if (elTicks) elTicks.querySelectorAll('i').forEach((el, j) => el.classList.toggle('on', j <= k));
       elFlash.classList.remove('go'); void elFlash.offsetWidth; elFlash.classList.add('go');
     }
   }
@@ -336,7 +333,7 @@
       const zoom = Math.exp(Math.log(Z0) + (Math.log(Zf) - Math.log(Z0)) * ea);
       apply({ fx: 0, fy: Ffinal * easeFraming(a), tilt: TILT * easeTilt(b), zoom });
       if (a < 1) { if (!reel) drawStory(fctx, fcv.width, fcv.height, storyTau); placeFilm(ea, reel ? 0 : 0.035); }
-      if (reel && reelStarted) elSim.textContent = reel.currentTime.toFixed(2);
+      if (reel && reelStarted && elSim) elSim.textContent = reel.currentTime.toFixed(2);
       if (!reel && a > .5) drawStory(hero.ctx, hero.cv.width, hero.cv.height, storyTau);
       film.classList.toggle('is-gone', a >= 1);
       if (p >= 1) settle();
