@@ -6,10 +6,10 @@
 (() => {
   'use strict';
   const MODES = [
-    { name: 'Offline', sub: 'step-based · world paused while reasoning', rho: 0 },
-    { name: 'Online-Slow', sub: 'ρ = 0.10 · placeholder', rho: 0.10 },
-    { name: 'Online-Medium', sub: 'ρ = 0.30 · placeholder', rho: 0.30 },
-    { name: 'Online-Real-Time', sub: 'ρ = 1', rho: 1 },
+    { name: 'Offline', sub: String.raw`\rho = 0`, rho: 0 },
+    { name: 'Online-Slow', sub: String.raw`\rho = 0.125`, rho: 0.125 },
+    { name: 'Online-Medium', sub: String.raw`\rho = 0.25`, rho: 0.25 },
+    { name: 'Online-Real-Time', sub: String.raw`\rho = 1`, rho: 1 },
   ];
   const ACT = 1.0, SRC = 'media/why/clocks.mp4', POSTER = 'media/why/clocks.jpg', DUR = 24.0, HOLD = 1.6;
   const box = document.getElementById('clocks'); if (!box) return;
@@ -27,8 +27,8 @@
   const lanes = MODES.map(m => {
     const el = document.createElement('article'); el.className = 'clk';
     el.innerHTML = `<div class="clk-media"><video muted playsinline preload="none" poster="${POSTER}" aria-hidden="true"></video>
-        <span class="clk-state"></span><div class="clk-t"><span class="w">t<sub>wall</sub> <b>0.0</b></span><span class="s">t<sub>sim</sub> <b>0.0</b></span></div></div>
-      <canvas aria-hidden="true"></canvas><div class="clk-name">${m.name}</div><div class="clk-sub">${m.sub}</div>`;
+        <span class="clk-state"></span><div class="clk-t"><span class="w">${tex(String.raw`t_{\text{wall}}`)} <b>0.0</b></span><span class="s">${tex(String.raw`t_{\text{sim}}`)} <b>0.0</b></span></div></div>
+      <canvas aria-hidden="true"></canvas><div class="clk-name">${m.name}</div><div class="clk-sub">${tex(m.sub)}</div>`;
     box.appendChild(el);
     const v = el.querySelector('video'); v.muted = true;
     return { m, el, v, cv: el.querySelector('canvas'), st: el.querySelector('.clk-state'), w: el.querySelector('.w b'), s: el.querySelector('.s b'), k: '' };

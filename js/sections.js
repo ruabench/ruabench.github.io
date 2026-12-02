@@ -49,93 +49,10 @@
     });
   }, { threshold: 0.4 }).observe(stats);
 
-  /* ---------- tasks ---------- */
-  const TASKS = window.RONDO_TASKS;
-  const grid = document.getElementById('task-grid');
-  const SC = { household: 'Household', logistics: 'Logistics', laboratory: 'Laboratory' };
-  const DY = { motion: 'Object motion', process: 'Process evolution', info: 'Info update' };
-  const EM = { H: 'Dexterous hand', B: 'Bimanual' };
+  /* ---------- tasks: see js/gallery.js ---------- */
   const F = window.RondoFootage;
-  const cards = TASKS.map((t, i) => {
-    const el = document.createElement('article');
-    el.className = 'task fade';
-    const cv = document.createElement('canvas'); cv.width = 384; cv.height = 216;
-    const d = F.dir(t), vid = F.has(d) ? F.video(d, 'sm', 'task-vid') : null;
-    if (vid) { el.classList.add('has-vid'); el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Watch ${t.id}`);
-      const m = document.createElement('div'); m.className = 'task-media'; m.append(vid);
-      m.insertAdjacentHTML('beforeend', `<span class="task-play">${F.hasClose(d) ? 'scene + close-up' : 'watch'}</span>`); el.appendChild(m);
-    } else el.appendChild(cv);
-    el.insertAdjacentHTML('beforeend', `<div class="task-body">
-      <div class="task-id"><span>${t.id}</span>${t.held ? '<span class="held">held-out</span>' : `<span>${SC[t.sc]}</span>`}</div>
-      <div class="task-name">${t.name}</div>
-      <div class="task-tags">${t.dyn.map(d => `<span class="tag dyn-${d}">${DY[d]}</span>`).join('')}${t.emb.map(e => `<span class="tag">${EM[e]}</span>`).join('')}</div></div>`);
-    grid.appendChild(el);
-    return { t, el, cv, vid, ctx: vid ? null : cv.getContext('2d'), v: i % R.VARIANTS, on: false };
-  });
-  const more = document.createElement('div');
-  more.className = 'task task-more fade'; more.innerHTML = '+ 7 more held-out<br>compositional tasks';
-  grid.appendChild(more);
-
-  // clicking a card opens the shared player (js/library.js) on that task
-  let playerOpen = false;
-  addEventListener('rondo-player-open', () => { playerOpen = true; cards.forEach(c => c.vid && F.pause(c.vid)); lenis && lenis.stop(); });
-  addEventListener('rondo-player-close', () => { playerOpen = false; lenis && lenis.start(); cards.forEach(c => c.vid && c.on && F.play(c.vid)); });
-  const openTask = t => window.RondoPlayer && window.RondoPlayer.open(F.dir(t));
-  grid.addEventListener('click', e => { const el = e.target.closest('.task.has-vid'); if (el) openTask(cards.find(c => c.el === el).t); });
-  grid.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest('.task.has-vid'); if (el) { e.preventDefault(); openTask(cards.find(c => c.el === el).t); } });
-
-  // filters
-  const filters = { sc: 'all', dyn: 'all', emb: 'all' };
-  const groups = [
-    ['Scenario', 'sc', [['all', 'All'], ...Object.entries(SC)]],
-    ['What changes', 'dyn', [['all', 'All'], ...Object.entries(DY)]],
-    ['Embodiment', 'emb', [['all', 'All'], ...Object.entries(EM)]],
-  ];
-  const fEl = document.getElementById('filters');
-  for (const [label, key, opts] of groups) {
-    const g = document.createElement('div'); g.className = 'fgroup';
-    g.innerHTML = `<span class="fgroup-k">${label}</span>` + opts.map(([v, l]) => `<button class="chip-btn${v === 'all' ? ' is-on' : ''}" data-k="${key}" data-v="${v}" type="button">${l}</button>`).join('');
-    fEl.appendChild(g);
-  }
-  fEl.addEventListener('click', e => {
-    const b = e.target.closest('.chip-btn'); if (!b) return;
-    filters[b.dataset.k] = b.dataset.v;
-    fEl.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('is-on', x === b));
-    for (const c of cards) {
-      const t = c.t;
-      const ok = (filters.sc === 'all' || t.sc === filters.sc) && (filters.dyn === 'all' || t.dyn.includes(filters.dyn)) && (filters.emb === 'all' || t.emb.includes(filters.emb));
-      c.el.classList.toggle('is-hidden', !ok);
-    }
-  });
-
-  // fade-in + only animate cards on screen
-  const cio = new IntersectionObserver(es => {
-    for (const e of es) {
-      e.target.classList.toggle('in', e.target.classList.contains('in') || e.isIntersecting);
-      const c = cards.find(c => c.el === e.target); if (!c) continue;
-      c.on = e.isIntersecting;
-      if (c.vid) c.on && !playerOpen ? F.play(c.vid) : F.pause(c.vid);
-    }
-  }, { threshold: 0.05 });
-  cards.forEach((c, i) => { c.el.style.transitionDelay = (i % 4) * 60 + 'ms'; cio.observe(c.el); });
-  cio.observe(more);
-  let fno = 0, lastScroll = -1e9;
-  addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
-  const loop = now => {
-    fno++;
-    const t = now / 1000;
-    // pause card animation while scrolling, and repaint each card at ~30 fps otherwise
-    if (now - lastScroll < 160) { requestAnimationFrame(loop); return; }
-    for (const [i, c] of cards.entries()) {
-      if (!c.on || c.vid || c.el.classList.contains('is-hidden') || (i + fno) % 2) continue;
-      const src = R.render(c.t.scene, c.v, t, 'g' + fno);
-      c.ctx.clearRect(0, 0, 384, 216); c.ctx.drawImage(src, 0, 0, 384, 216);
-    }
-    requestAnimationFrame(loop);
-  };
-  // paint once so hidden cards are not blank, then animate
-  for (const c of cards) if (c.ctx) c.ctx.drawImage(R.render(c.t.scene, c.v, 1.5, 'init'), 0, 0, 384, 216);
-  requestAnimationFrame(loop);
+  addEventListener('rondo-player-open', () => { lenis && lenis.stop(); });
+  addEventListener('rondo-player-close', () => { lenis && lenis.start(); });
 
   /* ---------- composition: A and B fly in, collide, and C tears open from the seam ---------- */
   const merge = document.getElementById('merge');
@@ -151,17 +68,38 @@
     let cur = 0, inView = false, hit = false, raf2 = 0, vert = false, W = 0, H = 0;
     // time-driven, not scroll-driven: once the stage is a third on screen the whole collision plays by itself
     const DUR = 2600; let tStart = -1;
-    const replay = () => { tStart = isStatic ? -1 : performance.now(); hit = false; stageEl.classList.remove('hit'); kick(); };
+    let waitT = 0;
+    const go = () => { tStart = isStatic ? -1 : performance.now(); hit = false; stageEl.classList.remove('hit'); kick(); };
+    const replay = () => {
+      clearTimeout(waitT); tStart = -1; hit = false; stageEl.classList.remove('hit'); frameM();
+      const vs = Object.values(VIDS[cur]); if (vs.every(ready) || isStatic) { go(); return; }
+      merge.classList.add('loading');
+      const t0 = performance.now();
+      const poll = () => { if (vs.every(ready) || performance.now() - t0 > 2500) { merge.classList.remove('loading'); vs.forEach(v => { try { v.currentTime = 0; } catch (e) {} }); go(); } else waitT = setTimeout(poll, 80); };
+      poll();
+    };
     const isStatic = reduce;
     if (isStatic) merge.classList.add('static');
 
+    // One set of <video> per held-out task, created once and kept: switching tabs swaps elements instead of
+    // starting new downloads. Clips are short light encodes (media/<T>/cmp.mp4, 20 s; C 1280w, A/B 640w).
+    const VIDS = COMPS.map(k => ({ a: F.video(k.a, 'cmp', ''), b: F.video(k.b, 'cmp', ''), c: F.video(k.c, 'cmp', '') }));
+    const warm = v => { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } if (!v.poster) v.poster = v.dataset.poster; };
+    let warmed = false;
+    const warmAll = () => {                          // current task first, the others right after it
+      if (warmed) return; warmed = true;
+      const order = [cur, ...COMPS.map((_, i) => i).filter(i => i !== cur)];
+      order.forEach((i, n) => setTimeout(() => Object.values(VIDS[i]).forEach(warm), n * 700));
+    };
+    const ready = v => v.readyState >= 3;
     function show(i) {
       cur = i; const k = COMPS[i];
       tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-on', j === i));
       for (const [key, el] of [['a', A], ['b', B], ['c', C]]) {
         const t = byId(k[key]), scr = el.querySelector('.cl-screen'), old = scr.querySelector('video');
-        const v = F.video(k[key], key === 'c' ? (M[k.c] && M[k.c].hd ? 'hd' : 'md') : 'md', '');   // C fills the stage: native-resolution encode
-        old ? old.replaceWith(v) : scr.append(v);
+        const v = VIDS[i][key]; warm(v);
+        if (old !== v) { if (old) { F.pause(old); old.replaceWith(v); } else scr.append(v); }
+        try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
         el.querySelector('.cl-id').textContent = t.id;
         el.querySelector('.cl-name').textContent = t.name;
       }
@@ -223,6 +161,8 @@
       q('.clash-replay').addEventListener('click', replay);
       dims = measureM();
       show(0);
+      // start fetching well before the section arrives
+      new IntersectionObserver(es => { if (es[0].isIntersecting) warmAll(); }, { rootMargin: '150% 0px' }).observe(merge);
       new IntersectionObserver(es => {
         const e = es[0]; inView = e.isIntersecting;
         merge.querySelectorAll('video').forEach(v => inView ? F.play(v) : F.pause(v));

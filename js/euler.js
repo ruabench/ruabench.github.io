@@ -19,7 +19,7 @@
 
   /* ---------- the toy model ---------- */
   const LEVELS = [['low', 2], ['medium', 4], ['high', 8], ['xhigh', 16], ['max', 32]];
-  const REGIMES = [['Offline', 0], ['Online-Slow', .1], ['Online-Medium', .3], ['Online-Real-Time', 1]];
+  const REGIMES = [['Offline', 0], ['Online-Slow', .125], ['Online-Medium', .25], ['Online-Real-Time', 1]];
   const SWEEP = 100 * Math.PI / 180, A0 = 200 * Math.PI / 180, W = -SWEEP;  // clockwise rotation field
   const BASE = .4, PER_STEP = .3, U0 = .06, CM = 40;                         // s, s/step, R per s, cm per R
   const latency = N => BASE + PER_STEP * N;
@@ -111,7 +111,7 @@
 
   /* ---------- controls + readout ---------- */
   const regBar = document.getElementById('eu-regime'), effBar = document.getElementById('eu-effort');
-  regBar.innerHTML = REGIMES.map(([n, r], i) => `<button type="button" data-i="${i}">${n}<small>ρ = ${r}</small></button>`).join('');
+  regBar.innerHTML = REGIMES.map(([n, r], i) => `<button type="button" data-i="${i}">${n}<small>${tex('\\rho = ' + r)}</small></button>`).join('');
   effBar.innerHTML = LEVELS.map(([n, N]) => `<button type="button" data-n="${N}">${n}<small>${N} steps</small></button>`).join('');
   regBar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stopAuto(); setRegime(+b.dataset.i); } });
   effBar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stopAuto(); pick(+b.dataset.n); } });

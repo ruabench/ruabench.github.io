@@ -32,8 +32,71 @@
   vid.muted = true; vid.setAttribute('muted', '');
   let cur = -1, view = 'md';
 
+  /* ---------- genie (macOS Dock minimize): the player is drawn into a canvas strip by strip; each strip moves
+     between the player box and the tile box, the strips nearest the tile first, so the sides curve like the Dock's
+     genie. Open runs it backwards (out of the tile), close forwards (into the tile). ---------- */
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gcv = document.createElement('canvas'); gcv.className = 'genie'; gcv.setAttribute('aria-hidden', 'true');
+  const gx = gcv.getContext('2d');
+  let origin = null, gRaf = 0;
+  const visibleRect = el => { if (!el || !el.isConnected) return null; const r = el.getBoundingClientRect();
+    return r.width > 4 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth ? r : null; };
+  function genie(img, iw, ih, from, to, dir, done) {       // dir 1: from → to (close) · dir -1: to → from (open)
+    cancelAnimationFrame(gRaf);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    gcv.width = innerWidth * dpr; gcv.height = innerHeight * dpr; gx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (gcv.parentNode !== pl) pl.appendChild(gcv);       // inside the dialog: the top layer covers everything else
+    gcv.style.display = 'block';
+    const N = 200, DUR = dir > 0 ? 560 : 520, LAG = 0.85, down = to.top + to.height / 2 > from.top + from.height / 2;
+    const e3 = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const t0 = performance.now();
+    const frame = now => {
+      let t = Math.min(1, (now - t0) / DUR); const T = dir > 0 ? t : 1 - t;
+      gx.clearRect(0, 0, innerWidth, innerHeight);
+      let prevY = null;
+      for (let k = 0; k <= N; k++) {
+        const v = k / N, near = down ? v : 1 - v;              // strips nearest the tile travel first
+        const p = e3(Math.max(0, Math.min(1, (T * (1 + LAG) - LAG * (1 - near)))));
+        const y = from.top + v * from.height + ((to.top + v * to.height) - (from.top + v * from.height)) * p;
+        const l = from.left + (to.left - from.left) * p, w = from.width + (to.width - from.width) * p;
+        if (prevY !== null && k > 0) {
+          const sy = (k - 1) / N * ih, sh = ih / N;
+          gx.drawImage(img, 0, sy, iw, sh, l, Math.min(prevY, y), w, Math.abs(y - prevY) + .75);
+        }
+        prevY = y;
+      }
+      if (t < 1) gRaf = requestAnimationFrame(frame); else { gcv.style.display = 'none'; done && done(); }
+    };
+    gRaf = requestAnimationFrame(frame);
+  }
+  function snapshot(source) {                                // the current video frame, or the poster
+    const c = document.createElement('canvas'), w = source.videoWidth || source.naturalWidth || 960, h = source.videoHeight || source.naturalHeight || 720;
+    c.width = Math.min(960, w); c.height = Math.round(c.width * h / w);
+    try { c.getContext('2d').drawImage(source, 0, 0, c.width, c.height); } catch (e) { return null; }
+    return c;
+  }
+  function genieOpen(from) {
+    const r0 = visibleRect(from); if (!r0 || reduceM) return;
+    const fv = from.querySelector('video'), src = fv && fv.readyState >= 2 ? fv : from.querySelector('img');
+    if (!src) return;
+    pl.classList.add('is-genie');
+    requestAnimationFrame(() => {
+      const r1 = vid.getBoundingClientRect(), snap = snapshot(src);
+      if (!snap) { pl.classList.remove('is-genie'); return; }
+      genie(snap, snap.width, snap.height, r1, r0, -1, () => pl.classList.remove('is-genie'));
+    });
+  }
+  function closeWithGenie() {
+    const r0 = visibleRect(origin);
+    if (!r0 || reduceM || !pl.open) return pl.close();
+    const r1 = vid.getBoundingClientRect(), snap = snapshot(vid.readyState >= 2 ? vid : Object.assign(new Image(), { src: vid.poster }));
+    if (!snap) return pl.close();
+    pl.classList.add('is-genie', 'is-closing');
+    genie(snap, snap.width, snap.height, r1, r0, 1, () => { pl.close(); pl.classList.remove('is-genie', 'is-closing'); });
+  }
+
   function load(i, k) {
-    const it = items[i]; cur = i; view = k;
+    const it = items[i]; cur = i; view = k; custom = null;
     pl.querySelector('.pl-id').textContent = it.id + (it.held ? ' · held-out' : '');
     pl.querySelector('.pl-name').textContent = it.name;
     pl.querySelector('.pl-meta').textContent = k === 'close' ? 'Close-up camera' : `${srcLabel(it)} · ${mmss(it.dur)}`;
@@ -44,19 +107,35 @@
     vid.play().catch(() => {});
     try { history.replaceState(null, '', '#v=' + it.id); } catch (e) {}
   }
-  function open(d, k = 'md') {
+  function open(d, k = 'md', from) {
     const i = items.findIndex(it => it.d === d || it.id === d); if (i < 0) return false;
-    if (!pl.open) { pl.showModal(); dispatchEvent(new Event('rondo-player-open')); }
-    load(i, k); return true;
+    const fresh = !pl.open;
+    if (fresh) { origin = from || null; pl.showModal(); dispatchEvent(new Event('rondo-player-open')); }
+    load(i, k);
+    if (fresh) genieOpen(from);
+    return true;
   }
-  const step = s => load((cur + s + items.length) % items.length, 'md');
+  // a clip that is not in the library (e.g. dexterous-hand rollouts): {id, name, meta, src, poster}
+  let custom = null;
+  function openItem(it, from) {
+    const fresh = !pl.open;
+    if (fresh) { origin = from || null; pl.showModal(); dispatchEvent(new Event('rondo-player-open')); }
+    custom = it; cur = -1;
+    pl.querySelector('.pl-id').textContent = it.id; pl.querySelector('.pl-name').textContent = it.name || '';
+    pl.querySelector('.pl-meta').textContent = it.meta || ''; views.innerHTML = ''; pl.querySelector('.pl-count').textContent = '';
+    pl.classList.add('is-single');
+    vid.poster = it.poster || ''; vid.src = it.src; vid.play().catch(() => {});
+    if (fresh) genieOpen(from);
+  }
+  const step = s => { if (custom) return; load((cur + s + items.length) % items.length, 'md'); pl.classList.remove('is-single'); };
   pl.addEventListener('close', () => {
+    origin = null; custom = null; pl.classList.remove('is-single');
     vid.pause(); vid.removeAttribute('src'); vid.load();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     dispatchEvent(new Event('rondo-player-close'));
   });
   pl.addEventListener('click', e => {
-    if (e.target === pl || e.target.closest('.pl-x')) return pl.close();
+    if (e.target === pl || e.target.closest('.pl-x')) return closeWithGenie();
     if (e.target.closest('.pl-prev')) return step(-1);
     if (e.target.closest('.pl-next')) return step(1);
     const v = e.target.closest('.pl-views .chip-btn'); if (v && v.dataset.k !== view) return load(cur, v.dataset.k);
@@ -67,11 +146,12 @@
       navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Link to this video', url)) : prompt('Link to this video', url);
     }
   });
+  pl.addEventListener('cancel', e => { e.preventDefault(); closeWithGenie(); });   // Esc → genie too
   pl.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); vid.paused ? vid.play().catch(() => {}) : vid.pause(); }
   });
-  window.RondoPlayer = { open, items };
+  window.RondoPlayer = { open, openItem, items };
 
   /* ---------- library: a 3D ring of tiles ---------- */
   const grid = document.getElementById('lib-grid'), bar = document.getElementById('lib-bar');
@@ -180,7 +260,7 @@
       const a = e.target.closest('.ring-tile'); if (!a) return;
       e.preventDefault();
       if (drag.moved) { drag.moved = false; return; }
-      open(a.dataset.d);
+      open(a.dataset.d, 'md', a);
     });
     grid.addEventListener('pointerover', e => { const a = e.target.closest('.ring-tile'); if (a && fine && !drag.on) { hover = shown.find(t => t.a === a) || null; kick(); } });
     grid.addEventListener('pointerout', e => { const a = e.target.closest('.ring-tile'); if (a && !a.contains(e.relatedTarget)) { hover = null; kick(); } });

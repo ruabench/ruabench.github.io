@@ -6,6 +6,7 @@
 <title>RUABench — The World Doesn't Wait</title>
 <meta name="description" content="RUABench is a real-time benchmark for robot manipulation: the world keeps moving while the robot thinks.">
 <link href="fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="css/site.css">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
@@ -35,8 +36,8 @@
 
   <!-- story overlay: only during the opening reel -->
   <div class="story" id="story" aria-hidden="true">
-    <div class="story-mode"><span class="rec"></span>SIMULATION · REAL-TIME&nbsp;&nbsp;ρ = 1</div>
-    <div class="story-clock"><div><span class="k">t<sub>sim</sub></span><span class="v" id="st-sim">0.00</span><span class="u">s</span></div></div>
+    <div class="story-mode"><span class="rec"></span>SIMULATION · REAL-TIME&nbsp;&nbsp;<span class="tex" data-tex="\rho = 1"></span></div>
+    <div class="story-clock"><div><span class="k"><span class="tex" data-tex="t_{\text{sim}}"></span></span><span class="v" id="st-sim">0.00</span><span class="u">s</span></div></div>
     <div class="reel-cap" id="reel-cap"></div>
     <div class="reel-id" id="reel-id"></div>
     <div class="reel-ticks" id="reel-ticks"></div>
@@ -57,18 +58,17 @@
 
 <!-- ============ STATS ============ -->
 <section class="stats reveal" id="stats" data-dots data-dots-k=".6" data-dots-pitch="11">
-  <div class="stat"><span class="n" data-count="42">0</span><span class="l">dynamic tasks<br><em>32 base · 10 held-out</em></span></div>
-  <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing regimes<br><em>offline → real-time</em></span></div>
-  <div class="stat"><span class="n" data-count="3">0</span><span class="l">embodiments<br><em>gripper · hand · bimanual</em></span></div>
-  <div class="stat"><span class="n" data-count="3">0</span><span class="l">scenarios<br><em>home · logistics · lab</em></span></div>
-  <div class="stat"><span class="n" data-count="8">0</span><span class="l">baselines<br><em>VLA · world model · agent</em></span></div>
+  <div class="stat"><span class="n" data-count="42">0</span><span class="l">dynamic tasks</span></div>
+  <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing regimes</span></div>
+  <div class="stat"><span class="n" data-count="4">0</span><span class="l">embodiments</span></div>
+  <div class="stat"><span class="n" data-count="3">0</span><span class="l">scenarios</span></div>
+  <div class="stat"><span class="n" data-count="8">0</span><span class="l">baselines</span></div>
 </section>
 
 <!-- ============ STRIP: live world vs. last observation ============ -->
 <section class="strip" id="strip" aria-label="Live footage drifting past the moment of observation">
   <div class="strip-cap reveal">
     <span class="strip-k strip-k--l">The world · live</span>
-    <p>Each clip freezes the instant it crosses the line: that frame is all the agent has seen. Everything right of the line is what it believes. Everything left of it is what is actually happening.</p>
     <span class="strip-k strip-k--r">What the agent last saw</span>
   </div>
   <div class="strip-track"><div class="strip-line"><span>observe</span></div></div>
@@ -104,7 +104,6 @@
       <p>Slow scene: spend it. Fast scene: act.</p>
     </article>
   </div>
-  <p class="tw-foot reveal">Most benchmarks pause the world while the model thinks. RUABench doesn’t.</p>
 </section>
 
 <!-- ============ 01 TIMING ============ -->
@@ -112,7 +111,7 @@
   <div class="chapter-head reveal" data-glyph="clock">
     <div class="chapter-no">01 / Timing regimes</div>
     <h2 class="chapter-title"><span class="line"><span>Same agent. Same thought.</span></span><span class="line"><span>Four clocks.</span></span></h2>
-    <p class="chapter-lede">Every task is defined in simulation time. What changes between regimes is only how fast simulation time runs while the robot is reasoning. Offline pauses the world during inference; the three online regimes let it keep moving at a target real-time factor ρ.</p>
+    <p class="chapter-lede">Every task is defined in simulation time. What changes between regimes is only how fast simulation time runs while the robot is reasoning. Offline pauses the world during inference; the three online regimes let it keep moving at a target real-time factor <span class="tex" data-tex="\rho"></span>.</p>
   </div>
 
   <div class="timing reveal" id="timing-demo">
@@ -130,7 +129,6 @@
       </div>
     </div>
     <div class="clocks" id="clocks"></div>
-    <p class="footnote">Real footage: one expert rollout of TRACK-CLEAR-01, replayed under each clock with the same reasoning latency per decision and 1 s of simulated motion per action. It shows how far the world runs while the agent reasons, not how any agent scores. ρ<sub>slow</sub> and ρ<sub>medium</sub> are placeholders pending pilot calibration.</p>
   </div>
 </section>
 
@@ -141,9 +139,7 @@
     <h2 class="chapter-title"><span class="line"><span>Things that change</span></span><span class="line"><span>without asking.</span></span></h2>
     <p class="chapter-lede">Each task is classified by what evolves on its own — objects in motion, processes running, or task information being updated — across household, logistics and laboratory workcells.</p>
   </div>
-  <div class="filters reveal" id="filters"></div>
-  <div class="task-grid" id="task-grid"></div>
-  <p class="footnote">Footage: simulated rollouts from the RUABench task suite (scene camera; click a card for the close-up). Categories are provisional.</p>
+  <div class="gal reveal" id="gal"></div>
 </section>
 
 <!-- ============ VIDEO LIBRARY ============ -->
@@ -155,7 +151,6 @@
   </div>
   <div class="lib-bar reveal" id="lib-bar"></div>
   <div class="lib-grid" id="lib-grid"></div>
-  <p class="footnote">Simulated rollouts, scene camera at 960×720 (close-ups where recorded). Expert rollouts on the single-arm gripper replace earlier captures as they are recorded.</p>
 </section>
 
 <!-- ============ 03 COMPOSITION ============ -->
@@ -186,7 +181,6 @@
       <button class="clash-replay" type="button">↻ Replay</button>
     </div>
   </div>
-  <p class="merge-note">Each skill was trained on its own. The held-out task chains them, with no compositional training data and no demos — and the state left by step 1 is what step 2 starts from.</p>
 </section>
 
 <!-- ============ 04 RESULTS ============ -->
@@ -209,7 +203,6 @@
       <tbody id="board"></tbody>
     </table>
     </div>
-    <div class="pending"><span class="pulse"></span>Experiment I is being collected · 15 paired instances per task and regime (3 scenes × 5 seeds)</div>
   </div>
 
   <div class="pareto" id="euler">
@@ -227,11 +220,11 @@
       <div class="euler-panels">
         <figure class="eu-fig">
           <svg id="eu-traj" viewBox="0 0 480 400" aria-label="Euler steps along a curved plan while the goal moves"></svg>
-          <figcaption><b>Plan.</b> Coral: the true path to where the goal was observed. Amber: the same plan integrated with fewer or more Euler steps. Square: the goal, moving while the plan is computed.</figcaption>
+          <figcaption><b>Plan</b></figcaption>
         </figure>
         <figure class="eu-fig">
           <svg id="eu-pareto" viewBox="0 0 480 400" aria-label="Toy latency versus score for five effort levels"></svg>
-          <figcaption><b>Trade-off.</b> Each dot is one effort level. The amber line is the Pareto frontier; hollow dots are dominated (slower <em>and</em> worse). Switch the clock to see the best point move.</figcaption>
+          <figcaption><b>Trade-off</b></figcaption>
         </figure>
       </div>
       <div class="eu-readout">
@@ -274,6 +267,12 @@
   <span>The world doesn't wait · 2026</span>
 </footer>
 
+<script src="vendor/katex/katex.min.js"></script>
+<script>
+/* LaTeX: tex('\\rho = 1') → typeset HTML; static markup uses <span data-tex="…"> */
+window.tex = (s, o) => { try { return katex.renderToString(s, Object.assign({ throwOnError: false }, o)); } catch (e) { return s; } };
+window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEach(e => { if (!e.dataset.done) { e.innerHTML = tex(e.dataset.tex); e.dataset.done = 1; } });
+</script>
 <script src="js/theme.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/data.js"></script>
@@ -286,8 +285,10 @@
 <script src="js/library.js"></script>
 <script src="js/why.js"></script>
 <script src="js/sections.js"></script>
+<script src="js/gallery.js"></script>
 <script src="js/dots.js"></script>
 <script src="js/euler.js"></script>
 <script src="js/strip.js"></script>
+<script>texAll();</script>
 </body>
 </html>

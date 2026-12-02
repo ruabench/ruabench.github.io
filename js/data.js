@@ -43,9 +43,9 @@ window.RONDO_TASKS = [
 
 // held-out compositional tasks shown as "A + B → C" (base tasks are training tasks)
 window.RONDO_COMPOSE = [
-  { c: 'C-EXTRACT-TITRATE', a: 'L-EXTRACT-01', b: 'L-TITRATE-01', sa: 'Extract into the receiving cup', sb: 'Titrate the collected sample', carry: 'volume · composition · elapsed t<sub>sim</sub>' },
-  { c: 'C-PICKLE-IRON-OXYGEN', a: 'R-PICKLE-01', b: 'R-IRON-OXYGEN-01', sa: 'Pickle the part, pull it out in time', sb: 'Burn it in oxygen', carry: 'surface state · elapsed t<sub>sim</sub>' },
-  { c: 'C-MOVING-CUP-WATER', a: 'W-U01', b: 'F-DEV-01', sa: 'Grasp the moving cup', sb: 'Catch the pour, deliver a full cup', carry: 'cup pose · fill level · elapsed t<sub>sim</sub>' },
+  { c: 'C-EXTRACT-TITRATE', a: 'L-EXTRACT-01', b: 'L-TITRATE-01', sa: 'Extract into the receiving cup', sb: 'Titrate the collected sample', carry: 'volume · composition · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
+  { c: 'C-PICKLE-IRON-OXYGEN', a: 'R-PICKLE-01', b: 'R-IRON-OXYGEN-01', sa: 'Pickle the part, pull it out in time', sb: 'Burn it in oxygen', carry: 'surface state · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
+  { c: 'C-MOVING-CUP-WATER', a: 'W-U01', b: 'F-DEV-01', sa: 'Grasp the moving cup', sb: 'Catch the pour, deliver a full cup', carry: 'cup pose · fill level · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
 ];
 
 window.RONDO_BASELINES = [
@@ -63,4 +63,13 @@ window.RONDO_BASELINES = [
     { name: 'DeepSeek-V4.1-Flash', fam: 'agent' },
     { name: 'Gemini-4-Argon', fam: 'agent' },
   ] },
+];
+
+// dexterous-hand expert rollouts (successful runs only; HF single-arm-dexterous). Clips under media/embod/.
+window.RONDO_HAND = [
+  { id: 'C-TR-01', name: 'Drop conveyor parcels into the basket', robot: 'FR3 + Sharpa Wave01' },
+  { id: 'W-U12', name: 'Probe an unknown button mapping and divert', robot: 'FR3 + Sharpa Wave01' },
+  { id: 'DX-SIEVE-01', name: 'Catch the balls and sieve them into bins', robot: 'ARX5 + Sharpa Wave01' },
+  { id: 'BASKET-RECOVER-01', name: 'Stop a rolling ball, set the basket upright', robot: 'FR3 + Sharpa Wave01' },
+  { id: 'D-LEAK-02', name: 'Contain several leaks at once', robot: 'FR3 + Sharpa Wave01' },
 ];
