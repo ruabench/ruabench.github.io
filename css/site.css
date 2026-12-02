@@ -615,20 +615,18 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 /* ---------- 02 tasks: three stacks that deal out into a grid (macOS Dock Stacks) ---------- */
 .gal { display: grid; margin-top: 10px; }
 .gal > * { grid-area: 1 / 1; }
-.stacks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-self: start; transition: opacity .35s ease; }
+.stacks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-self: start; transition: opacity .35s ease; }
 .gal.is-open .stacks { opacity: 0; pointer-events: none; }
-.gal.is-closing .stacks { opacity: 1; transition: opacity .45s ease .15s; }
+.gal.is-closing .stacks { opacity: 1; transition: opacity .45s ease .5s; }
 .stack { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 12px 26px; border: 0; border-radius: 22px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: background .35s ease; }
 .stack:hover, .stack:focus-visible { background: var(--panel); outline: none; }
-.stack--soon { cursor: default; }
-.stack--soon:hover { background: none; }
-.pile { position: relative; display: block; width: 62%; aspect-ratio: 4 / 3; margin-bottom: 26px; }
+.pile { position: relative; display: block; width: 72%; aspect-ratio: 4 / 3; margin-bottom: 26px; }
 .pc { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; background: var(--panel2); box-shadow: 0 1px 0 var(--line2) inset, 0 14px 30px -12px rgba(0,0,0,.7);
   transform: rotate(var(--r)); transform-origin: 50% 85%; transition: transform .6s cubic-bezier(.3,1.35,.4,1); }
 .pc img { width: 100%; height: 106%; object-fit: cover; object-position: 50% 0; display: block; }
 .stack:hover .pc, .stack:focus-visible .pc { transform: translateY(calc(var(--j) * -5px - 6px)) rotate(calc(var(--r) * 1.9)); }
 .stack.is-src .pile { visibility: hidden; }
-.stack-name { font: 600 clamp(19px, 1.7vw, 24px)/1.15 var(--display); letter-spacing: -.02em; }
+.stack-name { font: 600 clamp(16px, 1.45vw, 21px)/1.15 var(--display); letter-spacing: -.02em; text-align: center; }
 .stack-n { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
 .stack--soon .pc { background: var(--tile); box-shadow: 0 0 0 1px var(--line) inset; }
 .pile-rec { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); }
@@ -660,3 +658,15 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 @media (max-width: 1100px) { .deal-grid { grid-template-columns: repeat(min(var(--cols), 6), minmax(0, 1fr)); } }
 @media (max-width: 760px) { .stacks { gap: 6px; } .stack { padding: 22px 4px 16px; } .pile { width: 78%; margin-bottom: 16px; } .stack-name { font-size: 15px; text-align: center; }
   .deal-grid { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); gap: 8px; } .gt-cap { opacity: 1; } .gt-cap i { display: none; } }
+
+/* 77-task list: section labels in the dealt grid, and cards for tasks whose footage is not published yet */
+.deal-sec { grid-column: 1 / -1; margin: 10px 0 -2px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); transition: opacity .3s ease; }
+.deal-sec:first-child { margin-top: 0; }
+.gal.is-closing .deal-sec { opacity: 0; }
+.gt--rec { cursor: default; }
+.gt--rec .gt-in { background: var(--tile); box-shadow: inset 0 0 0 1px var(--line); }
+.gt--rec .gt-cap { opacity: 1; background: none; color: var(--ink); }
+.gt--rec .gt-cap i { color: var(--ink-faint); opacity: 1; }
+.gt-rec { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; font: 500 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+.gt-rec i { width: 5px; height: 5px; border-radius: 50%; background: var(--miss); animation: gtblink 1.2s steps(2, jump-none) infinite; }
+@media (max-width: 760px) { .stacks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; } }
