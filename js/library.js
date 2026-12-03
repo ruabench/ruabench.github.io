@@ -17,8 +17,8 @@
   /* ---------- player dialog ---------- */
   const pl = document.createElement('dialog'); pl.className = 'pl';
   pl.innerHTML = `<div class="pl-top">
-      <div class="pl-head"><span class="pl-id"></span><span class="pl-name"></span><span class="pl-meta"></span></div>
-      <div class="pl-acts"><button class="pl-link" type="button">Copy link</button><button class="pl-x" type="button" aria-label="Close">×</button></div>
+      <div class="pl-head"><span class="pl-name"></span></div>
+      <div class="pl-acts"><button class="pl-x" type="button" aria-label="Close">×</button></div>
     </div>
     <div class="pl-views"></div>
     <div class="pl-stage"><video class="pl-vid" controls playsinline preload="auto"></video>
@@ -94,9 +94,7 @@
 
   function load(i, k) {
     const it = items[i]; cur = i; view = k; custom = null;
-    pl.querySelector('.pl-id').textContent = label(it);
     pl.querySelector('.pl-name').textContent = it.name;
-    pl.querySelector('.pl-meta').textContent = k === 'close' ? 'Close-up camera' : `${srcLabel(it)} · ${mmss(it.dur)}`;
     views.innerHTML = it.close ? `<button class="chip-btn${k === 'md' ? ' is-on' : ''}" data-k="md" type="button">Scene camera</button><button class="chip-btn${k === 'close' ? ' is-on' : ''}" data-k="close" type="button">Close-up</button>` : '';
     pl.querySelector('.pl-count').textContent = `${i + 1} / ${items.length}`;
     vid.poster = F.poster(it.d);
@@ -118,8 +116,8 @@
     const fresh = !pl.open;
     if (fresh) { origin = from || null; pl.showModal(); dispatchEvent(new Event('rondo-player-open')); }
     custom = it; cur = -1;
-    pl.querySelector('.pl-id').textContent = it.id; pl.querySelector('.pl-name').textContent = it.name || '';
-    pl.querySelector('.pl-meta').textContent = it.meta || ''; views.innerHTML = ''; pl.querySelector('.pl-count').textContent = '';
+    pl.querySelector('.pl-name').textContent = it.name || '';
+    views.innerHTML = ''; pl.querySelector('.pl-count').textContent = '';
     pl.classList.add('is-single');
     vid.poster = it.poster || ''; vid.src = it.src; vid.play().catch(() => {});
     if (fresh) genieOpen(from);
@@ -136,12 +134,6 @@
     if (e.target.closest('.pl-prev')) return step(-1);
     if (e.target.closest('.pl-next')) return step(1);
     const v = e.target.closest('.pl-views .chip-btn'); if (v && v.dataset.k !== view) return load(cur, v.dataset.k);
-    const l = e.target.closest('.pl-link');
-    if (l) {
-      const url = location.origin + location.pathname + '#v=' + items[cur].d;
-      const done = () => { l.textContent = 'Link copied'; setTimeout(() => { l.textContent = 'Copy link'; }, 1600); };
-      navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Link to this video', url)) : prompt('Link to this video', url);
-    }
   });
   pl.addEventListener('cancel', e => { e.preventDefault(); closeWithGenie(); });   // Esc → genie too
   pl.addEventListener('keydown', e => {
