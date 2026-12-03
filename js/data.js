@@ -66,7 +66,7 @@ window.RONDO_BASELINES = [
 ];
 
 
-/* 02 Tasks gallery: the official grouped task list (77 items), in its order and numbering.
+/* 02 Tasks gallery: the official grouped task list (75 items; dual-arm 11/12 dropped), in its order and numbering.
    Footage = latest HF EDuoLong/tasks-show: single-arm-gripper/<ID> → media/<ID>/, single-arm-dexterous/verified/<ID> → media/hand/<ID>/ (successful runs only; the top-level hand clips are 0/100 attempts),
    dual-arm-gripper/<ID> → media/bi/<ID>/, dual-arm-dexterous/<ID> → media/bi-hand/<ID>/.
    v: 1 = footage published; tasks without footage show as "Recording" cards. */
@@ -102,8 +102,8 @@ window.RONDO_BASELINES = [
     ]) }] },
     { k: 'bi-grip', name: 'Bimanual · gripper', dir: 'bi/', secs: [{ items: L([
       ['03','W-U15-DUAL','Build Largest Number',1], ['07','D-LEAK-02-DUAL','Stop Leak',1], ['10','W-U02-DUAL','Stack Bowls',1],
-      ['13','W-U08','Stamp Sheets',1], ['17','BOOK-EXTRACT-DUAL-01','Pull Yellow Book',1], ['18','BASKET-RECOVER-DUAL-01','Catch Balls',1],
-      ['19','COLD-RETRIEVE-DUAL-01','Fetch Iced Drink',1], ['22','B-WORD-ASSEMBLY-01','Spell RONDO',1], ['25','TRACK-CLEAR-DUAL-01','Clear Track',1],
+      ['13','W-U08','Stamp Sheets',1], ['17','BOOK-EXTRACT-DUAL-01','Pull Yellow Book',1],
+      ['19','COLD-RETRIEVE-DUAL-01','Fetch Iced Drink',1], ['22','B-WORD-ASSEMBLY-01','Spell RONDO',1],
       ['26','B-CUP-SEARCH-01','Find Ball',1], ['43','B-TOOLBOX-01','Fetch Tool from Box',1], ['44','B-LABEL-UP-03','Flip Parcel',1],
       ['45','B-COFFEE-01','Brew Coffee',1], ['46','B-MATCH-LAMP-01','Light Lamp and Recycle Match',1], ['47','B-TRAY-BALL-01','Tilt Tray',1],
       ['48','B-KIT-COMPLETE-01','Complete Kit',1], ['49','B-ORDER-KIT-01','Assemble Kit',1], ['50','B-ROT-INSERT-01','Insert Pins',1],
