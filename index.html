@@ -7,7 +7,7 @@
 <meta name="description" content="RUABench is a real-time benchmark for robot manipulation: the world keeps moving while the robot thinks.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1203m">
+<link rel="stylesheet" href="css/site.css?v=1203n">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
@@ -265,22 +265,22 @@
 window.tex = (s, o) => { try { return katex.renderToString(s, Object.assign({ throwOnError: false }, o)); } catch (e) { return s; } };
 window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEach(e => { if (!e.dataset.done) { e.innerHTML = tex(e.dataset.tex); e.dataset.done = 1; } });
 </script>
-<script src="js/theme.js?v=1203m"></script>
-<script src="js/scenes.js?v=1203m"></script>
-<script src="js/data.js?v=1203m"></script>
-<script src="js/media.js?v=1203m"></script>
-<script src="js/reel.js?v=1203m"></script>
-<script src="js/footage.js?v=1203m"></script>
-<script src="js/intro.js?v=1203m"></script>
+<script src="js/theme.js?v=1203n"></script>
+<script src="js/scenes.js?v=1203n"></script>
+<script src="js/data.js?v=1203n"></script>
+<script src="js/media.js?v=1203n"></script>
+<script src="js/reel.js?v=1203n"></script>
+<script src="js/footage.js?v=1203n"></script>
+<script src="js/intro.js?v=1203n"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/timing.js?v=1203m"></script>
-<script src="js/library.js?v=1203m"></script>
-<script src="js/why.js?v=1203m"></script>
-<script src="js/sections.js?v=1203m"></script>
-<script src="js/gallery.js?v=1203m"></script>
-<script src="js/dots.js?v=1203m"></script>
-<script src="js/euler.js?v=1203m"></script>
-<script src="js/strip.js?v=1203m"></script>
+<script src="js/timing.js?v=1203n"></script>
+<script src="js/library.js?v=1203n"></script>
+<script src="js/why.js?v=1203n"></script>
+<script src="js/sections.js?v=1203n"></script>
+<script src="js/gallery.js?v=1203n"></script>
+<script src="js/dots.js?v=1203n"></script>
+<script src="js/euler.js?v=1203n"></script>
+<script src="js/strip.js?v=1203n"></script>
 <script>texAll();</script>
 </body>
 </html>
