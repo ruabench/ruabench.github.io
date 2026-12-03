@@ -7,7 +7,7 @@
 <meta name="description" content="RUABench is a real-time benchmark for robot manipulation: the world keeps moving while the robot thinks.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1203k">
+<link rel="stylesheet" href="css/site.css?v=1203m">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
 
 <!-- ============ STATS ============ -->
 <section class="stats reveal" id="stats" data-dots data-dots-k=".6" data-dots-pitch="11">
-  <div class="stat"><span class="n" data-count="42">0</span><span class="l">dynamic tasks</span></div>
+  <div class="stat"><span class="n" data-count="57">0</span><span class="l">dynamic tasks</span></div>
   <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing regimes</span></div>
   <div class="stat"><span class="n" data-count="4">0</span><span class="l">embodiments</span></div>
   <div class="stat"><span class="n" data-count="3">0</span><span class="l">scenarios</span></div>
@@ -140,9 +140,8 @@
   <div class="chapter-head reveal">
     <div class="chapter-no">Video library</div>
     <h2 class="chapter-title"><span class="line"><span>Watch every rollout.</span></span></h2>
-    <p class="chapter-lede">Every task, full length, playable right here. Spin the ring, click any video to watch it with controls — arrow keys then step through the library, and every video has its own link.</p>
+    <p class="chapter-lede">Every task, full length, playable right here. Spin the ring, click any video to watch it with controls — arrow keys then step through the library.</p>
   </div>
-  <div class="lib-bar reveal" id="lib-bar"></div>
   <div class="lib-grid" id="lib-grid"></div>
 </section>
 
@@ -266,22 +265,22 @@
 window.tex = (s, o) => { try { return katex.renderToString(s, Object.assign({ throwOnError: false }, o)); } catch (e) { return s; } };
 window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEach(e => { if (!e.dataset.done) { e.innerHTML = tex(e.dataset.tex); e.dataset.done = 1; } });
 </script>
-<script src="js/theme.js?v=1203k"></script>
-<script src="js/scenes.js?v=1203k"></script>
-<script src="js/data.js?v=1203k"></script>
-<script src="js/media.js?v=1203k"></script>
-<script src="js/reel.js?v=1203k"></script>
-<script src="js/footage.js?v=1203k"></script>
-<script src="js/intro.js?v=1203k"></script>
+<script src="js/theme.js?v=1203m"></script>
+<script src="js/scenes.js?v=1203m"></script>
+<script src="js/data.js?v=1203m"></script>
+<script src="js/media.js?v=1203m"></script>
+<script src="js/reel.js?v=1203m"></script>
+<script src="js/footage.js?v=1203m"></script>
+<script src="js/intro.js?v=1203m"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/timing.js?v=1203k"></script>
-<script src="js/library.js?v=1203k"></script>
-<script src="js/why.js?v=1203k"></script>
-<script src="js/sections.js?v=1203k"></script>
-<script src="js/gallery.js?v=1203k"></script>
-<script src="js/dots.js?v=1203k"></script>
-<script src="js/euler.js?v=1203k"></script>
-<script src="js/strip.js?v=1203k"></script>
+<script src="js/timing.js?v=1203m"></script>
+<script src="js/library.js?v=1203m"></script>
+<script src="js/why.js?v=1203m"></script>
+<script src="js/sections.js?v=1203m"></script>
+<script src="js/gallery.js?v=1203m"></script>
+<script src="js/dots.js?v=1203m"></script>
+<script src="js/euler.js?v=1203m"></script>
+<script src="js/strip.js?v=1203m"></script>
 <script>texAll();</script>
 </body>
 </html>

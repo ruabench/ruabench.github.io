@@ -2,7 +2,7 @@
    A real-time agent watches a parcel, thinks for 3.4 s while the conveyor keeps running, then grasps
    where the parcel used to be. The camera then pulls back from that shot: it was one tile in a tilted
    wall of every task. One camera transform drives everything, so the opening shot lands exactly on
-   its tile. Afterwards the wall drifts toward the viewer and leans with the pointer. */
+   its tile. Afterwards the wall drifts toward the viewer; it no longer follows the pointer. */
 (() => {
   'use strict';
   const R = window.RondoScenes, COL = R.COL, clamp = R.clamp, mod = R.mod;
@@ -301,8 +301,6 @@
 
   /* ---------- phases ---------- */
   let phaseName = 'welcome', t0 = performance.now(), pullStart = 0, raf = 0, prev = 0, storyTau = 0;
-  const pointer = { x: 0, y: 0, inside: false };
-  const sway = { pan: 0, tilt: 0, x: 0, y: 0 };
   let driftAmt = 0, lastLeave = -1, lastScroll = -1e9;
   const copy = intro.querySelector('.intro-copy'), stage = document.getElementById('stage');
   function setPhase(n) { phaseName = n; root.dataset.intro = n; }
@@ -338,7 +336,7 @@
       film.classList.toggle('is-gone', a >= 1);
       if (p >= 1) settle();
     } else {
-      // ready: drift toward the viewer and lean toward the pointer. Scrolling only fades/moves
+      // ready: drift toward the viewer. Scrolling only fades/moves
       // composited layers (copy + stage); the wall's own scale never changes, so it never re-rasters.
       const sc = clamp(window.scrollY / vh, 0, 1.2), leave = clamp(sc * 1.6, 0, 1);
       if (Math.abs(leave - lastLeave) > 0.002) {
@@ -350,12 +348,7 @@
       const scrolling = now - lastScroll < 160;
       driftAmt = Math.min(1, driftAmt + dt / 2400);
       for (let c = 0; c < COLS; c++) drift[c] += speed[c] * driftAmt * dt / 1000;
-      const ease = 1 - Math.exp(-dt / 260);
-      sway.pan += ((pointer.inside ? pointer.x : 0) * 3.2 - sway.pan) * ease;
-      sway.tilt += (-(pointer.inside ? pointer.y : 0) * 2.4 - sway.tilt) * ease;
-      sway.x += (-(pointer.inside ? pointer.x : 0) * 26 - sway.x) * ease;
-      sway.y += (-(pointer.inside ? pointer.y : 0) * 14 - sway.y) * ease;
-      apply({ sx: sway.x, sy: sway.y, fx: 0, fy: Ffinal, tilt: TILT + sway.tilt, pan: sway.pan, zoom: Zf });
+      apply({ fx: 0, fy: Ffinal, tilt: TILT, zoom: Zf });   // wall holds still: no pointer sway
       storyTau = mod(storyTau + dt / 1000, LOOP);
       if (!hero.vid && !scrolling && frameNo % 3 === 0) drawStory(hero.ctx, hero.cv.width, hero.cv.height, storyTau);
       placeTiles();
@@ -443,11 +436,6 @@
   }
 
   addEventListener('scroll', () => { lastScroll = performance.now() + AT; run(); if (window.scrollY > vh * 1.1) pickPlaying(0, true); }, { passive: true });
-  addEventListener('pointermove', e => {
-    pointer.x = e.clientX / vw * 2 - 1; pointer.y = e.clientY / vh * 2 - 1;
-    pointer.inside = e.clientY < vh;
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { pointer.inside = false; });
   addEventListener('resize', () => {
     measure(); applySizes(); placeTiles();
     if (phaseName !== 'ready') sizeFilm();

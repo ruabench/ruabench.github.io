@@ -1,51 +1,57 @@
 /* Rondo preview — task list and baselines. Categories are provisional (preview only).
    dyn: motion = objects in motion, process = process evolution, info = task-information update
-   emb: H = FR3 + dexterous hand, B = bimanual; every task runs on the Panda gripper. */
+   emb: H = FR3 + dexterous hand (10), B = bimanual gripper port (8); every task runs on the Panda gripper. */
 window.RONDO_TASKS = [
-  { id: 'C-TR-01', name: 'Pick Parcel', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'conveyor' },
+  { id: 'C-TR-01', name: 'Pick Parcel', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'conveyor' },
   { id: 'C-TR-02', name: 'Sort Parcels', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'conveyor' },
-  { id: 'W-U01', name: 'Slice Banana', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'filling' },
+  { id: 'W-U01', name: 'Slice Banana', sc: 'logistics', dyn: ['motion'], emb: ['H'], scene: 'filling' },
   { id: 'W-U02', name: 'Stack Bowls', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'turntable' },
-  { id: 'W-U03', name: 'Slot Tools', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'cabinet' },
-  { id: 'W-U07', name: 'Hang Mug', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'conveyor' },
-  { id: 'W-U08', name: 'Stamp Sheets', sc: 'logistics', dyn: ['motion'], emb: ['B'], scene: 'conveyor' },
+  { id: 'W-U03', name: 'Slot Tools', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'cabinet' },
+  { id: 'W-U07', name: 'Hang Mug', sc: 'household', dyn: ['motion'], emb: [], scene: 'conveyor' },
+  { id: 'W-U08', name: 'Stamp Sheets', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'conveyor' },
   { id: 'W-U12', name: 'Probe Buttons', sc: 'logistics', dyn: ['motion', 'info'], emb: [], scene: 'conveyor' },
-  { id: 'W-U14', name: 'Reload Order', sc: 'logistics', dyn: ['motion', 'info'], emb: ['B'], scene: 'conveyor' },
+  { id: 'W-U14', name: 'Reload Order', sc: 'logistics', dyn: ['motion', 'info'], emb: [], scene: 'conveyor' },
   { id: 'W-U15', name: 'Build Largest Number', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'turntable' },
   { id: 'W-U17', name: 'Match Rod and Groove', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'conveyor' },
-  { id: 'D-ROLL-02', name: 'Stop Rollers', sc: 'household', dyn: ['motion'], emb: [], scene: 'rolling' },
   { id: 'D-LEAK-02', name: 'Stop Leak', sc: 'household', dyn: ['process'], emb: ['H', 'B'], scene: 'filling' },
   { id: 'F-DEV-01', name: 'Fill Cup', sc: 'household', dyn: ['process', 'motion'], emb: [], scene: 'filling' },
-  { id: 'BASKET-RECOVER-01', name: 'Catch Balls', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'rolling' },
+  { id: 'BASKET-RECOVER-01', name: 'Catch Balls', sc: 'household', dyn: ['motion'], emb: [], scene: 'rolling' },
   { id: 'BALL-REFLECT-01', name: 'Bank Ball', sc: 'household', dyn: ['motion'], emb: [], scene: 'rolling' },
-  { id: 'TRACK-CLEAR-01', name: 'Clear Track', sc: 'household', dyn: ['motion'], emb: ['B'], scene: 'rolling' },
+  { id: 'TRACK-CLEAR-01', name: 'Clear Track', sc: 'household', dyn: ['motion'], emb: [], scene: 'rolling' },
   { id: 'WIND-SHIELD-01', name: 'Block Wind', sc: 'household', dyn: ['motion', 'process'], emb: [], scene: 'rolling' },
   { id: 'CUP-SEARCH-01', name: 'Find Ball', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'turntable' },
   { id: 'WORD-ASSEMBLY-01', name: 'Spell RONDO', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'turntable' },
   { id: 'BOOK-EXTRACT-01', name: 'Pull Yellow Book', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'cabinet' },
-  { id: 'COLD-RETRIEVE-01', name: 'Fetch Iced Drink', sc: 'household', dyn: ['process'], emb: ['B'], scene: 'cabinet' },
-  { id: 'LID-PROP-01', name: 'Fetch Wrench', sc: 'household', dyn: ['motion'], emb: ['H', 'B'], scene: 'cabinet' },
-  { id: 'CARTON-SHIP-01', name: 'Pack and Ship Carton', sc: 'logistics', dyn: ['motion'], emb: ['H', 'B'], scene: 'conveyor' },
-  { id: 'PANCAKE-FLIP-01', name: 'Sear Steak', sc: 'household', dyn: ['process'], emb: ['H'], scene: 'sparks' },
-  { id: 'L-TITRATE-01', name: 'Titrate Solution', sc: 'laboratory', dyn: ['process'], emb: ['H'], scene: 'titration' },
-  { id: 'L-EXTRACT-01', name: 'Separate Layers', sc: 'laboratory', dyn: ['process'], emb: ['H'], scene: 'titration' },
+  { id: 'COLD-RETRIEVE-01', name: 'Fetch Iced Drink', sc: 'household', dyn: ['process'], emb: ['H', 'B'], scene: 'cabinet' },
+  { id: 'LID-PROP-01', name: 'Fetch Wrench', sc: 'household', dyn: ['motion'], emb: [], scene: 'cabinet' },
+  { id: 'CARTON-SHIP-01', name: 'Pack and Ship Carton', sc: 'logistics', dyn: ['motion'], emb: ['H'], scene: 'conveyor' },
+  { id: 'PANCAKE-FLIP-01', name: 'Sear Steak', sc: 'household', dyn: ['process'], emb: [], scene: 'sparks' },
+  { id: 'L-TITRATE-01', name: 'Titrate Solution', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
+  { id: 'L-EXTRACT-01', name: 'Separate Layers', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
   { id: 'L-DISTILL-01', name: 'Collect Distillate', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'sparks' },
   { id: 'L-CARBONATE-01', name: 'Carbonate Limewater', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
   { id: 'R-FOAM-01', name: 'Dose Antifoam', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
   { id: 'R-PICKLE-01', name: 'Derust Plate', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
   { id: 'R-ELECTRORECOVERY-01', name: 'Plate Copper', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration' },
-  { id: 'R-IRON-OXYGEN-01', name: 'Burn Iron', sc: 'laboratory', dyn: ['process'], emb: ['H', 'B'], scene: 'sparks' },
-  // held-out compositional examples
+  { id: 'R-IRON-OXYGEN-01', name: 'Burn Iron', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'sparks' },
+  // held-out compositional tasks (the 10 official single-arm composites)
   { id: 'C-EXTRACT-TITRATE', name: 'Separate and Assay Sample', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'titration', held: true },
-  { id: 'C-MOVING-CUP-WATER', name: 'Fill Moving Cup', sc: 'household', dyn: ['motion', 'process'], emb: [], scene: 'filling', held: true },
   { id: 'C-PICKLE-IRON-OXYGEN', name: 'Process Iron Wire', sc: 'laboratory', dyn: ['process'], emb: [], scene: 'sparks', held: true },
+  { id: 'TRACK-PACK-01', name: 'Clear and Pack Obstacles', sc: 'household', dyn: ['motion'], emb: [], scene: 'rolling', held: true },
+  { id: 'CUP-BOUNCE-01', name: 'Bank Hidden Ball', sc: 'household', dyn: ['motion'], emb: [], scene: 'turntable', held: true },
+  { id: 'C-ORDER-CARTON-LAPTOP', name: 'Pack Order', sc: 'logistics', dyn: ['motion', 'info'], emb: [], scene: 'conveyor', held: true },
+  { id: 'C-BOWL-SETS', name: 'Nest Bowl Sets', sc: 'household', dyn: ['motion'], emb: [], scene: 'conveyor', held: true },
+  { id: 'DRAWER-DISPATCH-01', name: 'Dispatch Parcels', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'conveyor', held: true },
+  { id: 'W-CUP-RESCUE-01', name: 'Rack Two Mugs', sc: 'household', dyn: ['motion'], emb: [], scene: 'conveyor', held: true },
+  { id: 'C-STEAK-SERVICE', name: 'Fetch and Serve Steak', sc: 'household', dyn: ['process'], emb: [], scene: 'sparks', held: true },
+  { id: 'C-PROP-TOOL-SORT-01', name: 'Prop and Sort Tools', sc: 'logistics', dyn: ['motion'], emb: [], scene: 'cabinet', held: true },
 ];
 
 // held-out compositional tasks shown as "A + B → C" (base tasks are training tasks)
 window.RONDO_COMPOSE = [
   { c: 'C-EXTRACT-TITRATE', a: 'L-EXTRACT-01', b: 'L-TITRATE-01', sa: 'Extract into the receiving cup', sb: 'Titrate the collected sample', carry: 'volume · composition · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
   { c: 'C-PICKLE-IRON-OXYGEN', a: 'R-PICKLE-01', b: 'R-IRON-OXYGEN-01', sa: 'Pickle the part, pull it out in time', sb: 'Burn it in oxygen', carry: 'surface state · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
-  { c: 'C-MOVING-CUP-WATER', a: 'W-U01', b: 'F-DEV-01', sa: 'Grasp the moving cup', sb: 'Catch the pour, deliver a full cup', carry: 'cup pose · fill level · elapsed ' + tex(String.raw`t_{\text{sim}}`) + '' },
+  { c: 'C-STEAK-SERVICE', a: 'COLD-RETRIEVE-01', b: 'PANCAKE-FLIP-01', sa: 'Take the tray out, close the cabinet', sb: 'Sear one side, serve with the spatula', carry: 'cabinet temperature · steak doneness · elapsed ' + tex(String.raw`t_{	ext{sim}}`) + '' },
 ];
 
 window.RONDO_BASELINES = [

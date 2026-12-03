@@ -143,7 +143,7 @@
   window.RondoPlayer = { open, openItem, items };
 
   /* ---------- library: a 3D ring of tiles ---------- */
-  const grid = document.getElementById('lib-grid'), bar = document.getElementById('lib-bar');
+  const grid = document.getElementById('lib-grid');
   if (grid) {
     const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -271,15 +271,6 @@
     addEventListener('rondo-player-open', () => { playerOpen = true; stopAll(new Set()); });
     addEventListener('rondo-player-close', () => { playerOpen = false; kick(); });
 
-    const groups = [['all', 'All', () => true], ...GROUPS.map(G => [G.k, G.name, it => it.g === G.k])];
-    bar.innerHTML = groups.map(([k, l, f], i) => `<button class="chip-btn${i ? '' : ' is-on'}" data-k="${k}" type="button">${l} <span class="lib-n">${items.filter(f).length}</span></button>`).join('')
-      + `<span class="lib-total">${items.length} videos · ${mmss(items.reduce((s, it) => s + it.dur, 0))} total</span>`;
-    bar.addEventListener('click', e => {
-      const b = e.target.closest('.chip-btn'); if (!b) return;
-      const f = groups.find(g => g[0] === b.dataset.k)[2];
-      bar.querySelectorAll('.chip-btn').forEach(x => x.classList.toggle('is-on', x === b));
-      stopAll(new Set()); shown = tiles.filter(t => f(t.it)); layout(); kick();
-    });
     layout();
   }
 
