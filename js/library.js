@@ -3,19 +3,16 @@
 (() => {
   'use strict';
   const F = window.RondoFootage, M = window.RONDO_MEDIA || {};
-  const TASKS = window.RONDO_TASKS || [];
-  const byDir = {}; TASKS.forEach(t => { byDir[F.dir(t)] = t; });
-  const SC = { logistics: 'Logistics', laboratory: 'Laboratory', household: 'Household' };
-  const ORDER = { logistics: 0, laboratory: 1, household: 2 };
-
-  // every encoded task dir, named tasks first (by scenario), then the ones without a site name yet
-  const items = F.dirs.filter(d => M[d].dur).map(d => {
-    const t = byDir[d] || null;
-    return { d, t, id: t ? t.id : d, name: t ? t.name : '', sc: t ? t.sc : '', held: !!(t && t.held), dur: M[d].dur, close: !!M[d].close, sag: M[d].src === 'sag' };
-  }).sort((a, b) => (a.t ? 0 : 1) - (b.t ? 0 : 1) || (a.held - b.held) || ((ORDER[a.sc] ?? 9) - (ORDER[b.sc] ?? 9)) || a.id.localeCompare(b.id));
+  // every task of the official grouped list that has footage, in list order; d = path under media/
+  const GROUPS = window.RONDO_GROUPS || [];
+  const items = GROUPS.flatMap(G => G.secs.flatMap(sec => sec.items.filter(it => it.v && M[G.dir + it.id] && M[G.dir + it.id].dur).map(it => {
+    const d = G.dir + it.id, m = M[d];
+    return { d, g: G.k, gname: G.name, no: it.no, id: it.id, name: it.name, held: sec.name === 'Composite', dur: m.dur, close: false };   // old close-ups are 6 s clips from earlier runs: off
+  })));
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`.replace(/:60$/, ':59');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const srcLabel = it => it.sag ? 'Expert rollout · single-arm gripper' : 'Rollout · earlier capture';
+  const srcLabel = it => `Expert rollout · ${it.gname}`;
+  const label = it => `${it.no} · ${it.id}` + (it.held ? ' · composite' : '');
 
   /* ---------- player dialog ---------- */
   const pl = document.createElement('dialog'); pl.className = 'pl';
@@ -97,7 +94,7 @@
 
   function load(i, k) {
     const it = items[i]; cur = i; view = k; custom = null;
-    pl.querySelector('.pl-id').textContent = it.id + (it.held ? ' · held-out' : '');
+    pl.querySelector('.pl-id').textContent = label(it);
     pl.querySelector('.pl-name').textContent = it.name;
     pl.querySelector('.pl-meta').textContent = k === 'close' ? 'Close-up camera' : `${srcLabel(it)} · ${mmss(it.dur)}`;
     views.innerHTML = it.close ? `<button class="chip-btn${k === 'md' ? ' is-on' : ''}" data-k="md" type="button">Scene camera</button><button class="chip-btn${k === 'close' ? ' is-on' : ''}" data-k="close" type="button">Close-up</button>` : '';
@@ -105,10 +102,10 @@
     vid.poster = F.poster(it.d);
     vid.src = F.src(it.d, k);
     vid.play().catch(() => {});
-    try { history.replaceState(null, '', '#v=' + it.id); } catch (e) {}
+    try { history.replaceState(null, '', '#v=' + it.d); } catch (e) {}
   }
   function open(d, k = 'md', from) {
-    const i = items.findIndex(it => it.d === d || it.id === d); if (i < 0) return false;
+    const i = items.findIndex(it => it.d === d) >= 0 ? items.findIndex(it => it.d === d) : items.findIndex(it => it.id === d); if (i < 0) return false;
     const fresh = !pl.open;
     if (fresh) { origin = from || null; pl.showModal(); dispatchEvent(new Event('rondo-player-open')); }
     load(i, k);
@@ -141,7 +138,7 @@
     const v = e.target.closest('.pl-views .chip-btn'); if (v && v.dataset.k !== view) return load(cur, v.dataset.k);
     const l = e.target.closest('.pl-link');
     if (l) {
-      const url = location.origin + location.pathname + '#v=' + items[cur].id;
+      const url = location.origin + location.pathname + '#v=' + items[cur].d;
       const done = () => { l.textContent = 'Link copied'; setTimeout(() => { l.textContent = 'Copy link'; }, 1600); };
       navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Link to this video', url)) : prompt('Link to this video', url);
     }
@@ -165,7 +162,7 @@
     const ringEl = grid.querySelector('.ring'), cap = grid.querySelector('.ring-cap');
     const tiles = items.map(it => {
       const a = document.createElement('a');
-      a.className = 'ring-tile'; a.href = '#v=' + it.id; a.dataset.d = it.d;
+      a.className = 'ring-tile'; a.href = '#v=' + it.d; a.dataset.d = it.d;
       a.setAttribute('aria-label', `Play ${it.id}${it.name ? ' — ' + it.name : ''} (${mmss(it.dur)})`);
       a.innerHTML = `<div class="rt-f"><img alt="" decoding="async" draggable="false"><span class="rt-dur">${mmss(it.dur)}</span><div class="rt-shade"></div></div><div class="rt-b" aria-hidden="true"><img alt="" decoding="async" draggable="false"><div class="rt-shade"></div></div>`;
       const imgs = a.querySelectorAll('img');
@@ -178,15 +175,17 @@
 
     function layout() {
       const vw = innerWidth, cnt = shown.length;
-      const small = vw < 560, tw = small ? 128 : Math.max(180, Math.min(250, vw * .16)), th = tw * 3 / 4, gap = tw * .1;
+      const small = vw < 560, tw = small ? 120 : Math.max(150, Math.min(200, vw * .13)), th = tw * 3 / 4, gap = tw * .1;
       rows = small && cnt > 24 ? 4 : cnt > 20 ? 3 : cnt > 8 ? 2 : 1;      // phones: more rows, so the ring is narrower and reads as round
       const n = Math.max(3, Math.ceil(cnt / rows));
       step = 360 / n;
       R = Math.max(tw * .9, (tw + gap) * n / (2 * Math.PI));
       tiles.forEach(t => { t.a.hidden = !shown.includes(t); });
+      // each row spreads its own tiles over the full circle, so a row one tile short has no hole — just a hair more space
+      const perRow = Array.from({ length: rows }, (_, r) => Math.max(3, Math.floor(cnt / rows) + (r < cnt % rows ? 1 : 0)));
       shown.forEach((t, i) => {
-        const r = i % rows, c = Math.floor(i / rows);
-        t.row = r; t.ang = c * step + (r % 2 ? step / 2 : 0);
+        const r = i % rows, c = Math.floor(i / rows), st = 360 / perRow[r];
+        t.row = r; t.ang = c * st + (r % 2 ? st / 2 : 0);
         const y = (r - (rows - 1) / 2) * (th + gap * 1.3);
         t.a.style.width = tw + 'px'; t.a.style.height = th + 'px';
         t.a.style.transform = `translate3d(${-tw / 2}px, ${y - th / 2}px, 0) rotateY(${t.ang}deg) translateZ(${R.toFixed(1)}px)`;
@@ -198,9 +197,9 @@
     const wrap = x => ((x % 360) + 540) % 360 - 180;
     function setCap(t) {
       if (!t) return;
-      cap.querySelector('b').textContent = t.it.id + (t.it.held ? ' · held-out' : '');
+      cap.querySelector('b').textContent = label(t.it);
       cap.querySelector('span').textContent = t.it.name;
-      cap.querySelector('i').textContent = mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '');
+      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '');
     }
     function play(t) {
       if (!t.vid) { t.vid = F.video(t.it.d, 'sm', ''); t.a.querySelector('.rt-f').insertBefore(t.vid, t.a.querySelector('.rt-dur')); t.vid.addEventListener('playing', () => t.vid.classList.add('on')); }
@@ -214,7 +213,7 @@
       if (target !== null) { const d = target - rot; rot += d * (1 - Math.exp(-dt / 140)); if (Math.abs(d) < .05) { rot = target; target = null; } }
       else if (!drag.on) {
         if (Math.abs(vel) > .002) { rot += vel * dt; vel *= Math.exp(-dt / 420); }
-        else if (!hover && !reduceM) rot += dt * .0045;          // ~4.5° a second
+        else if (!hover && !reduceM) rot += dt * .0045 * Math.pow(Math.max(1, step / 14.4), .8);   // 4.5°/s for the full ring; fewer tiles → faster, so a tile still passes every few seconds
       }
       // lean with the page: the ring is seen a little from above as it scrolls up past the middle
       const b = grid.getBoundingClientRect(), k = (b.top + b.height / 2 - innerHeight / 2) / innerHeight;
@@ -280,8 +279,7 @@
     addEventListener('rondo-player-open', () => { playerOpen = true; stopAll(new Set()); });
     addEventListener('rondo-player-close', () => { playerOpen = false; kick(); });
 
-    const groups = [['all', 'All', () => true], ...Object.entries(SC).map(([k, l]) => [k, l, it => it.sc === k && !it.held]),
-      ['held', 'Held-out compositional', it => it.held]];
+    const groups = [['all', 'All', () => true], ...GROUPS.map(G => [G.k, G.name, it => it.g === G.k])];
     bar.innerHTML = groups.map(([k, l, f], i) => `<button class="chip-btn${i ? '' : ' is-on'}" data-k="${k}" type="button">${l} <span class="lib-n">${items.filter(f).length}</span></button>`).join('')
       + `<span class="lib-total">${items.length} videos · ${mmss(items.reduce((s, it) => s + it.dur, 0))} total</span>`;
     bar.addEventListener('click', e => {
@@ -294,6 +292,6 @@
   }
 
   // deep link
-  const m = /^#v=([A-Za-z0-9_-]+)/.exec(location.hash);
+  const m = /^#v=([A-Za-z0-9_\/-]+)/.exec(location.hash);
   if (m) addEventListener('load', () => setTimeout(() => open(m[1]), 60));
 })();

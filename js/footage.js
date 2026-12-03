@@ -7,7 +7,7 @@
   // pages without the opening reel (or if intro.js never runs) must still get their posters
   addEventListener('load', () => setTimeout(() => { if (!document.querySelector('.film-vid')) F.releasePosters(); }, 0));
   const F = {
-    dirs: Object.keys(M),
+    dirs: Object.keys(M).filter(d => !d.includes('/')),   // top level = single-arm gripper (reel, strip, intro)
     dir: t => t.media || t.id,
     has: d => !!M[d],
     hasClose: d => !!(M[d] && M[d].close),
