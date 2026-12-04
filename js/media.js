@@ -10,7 +10,7 @@ window.RONDO_MEDIA = {
   'C-PROP-TOOL-SORT-01': { close: false, dur: 296.1, src: 'latest' },
   'C-STEAK-SERVICE': { close: true, dur: 119.2, src: 'latest' },
   'C-TR-01': { close: true, dur: 16.4, src: 'latest' },
-  'C-TR-02': { close: true, dur: 90.6, src: 'latest' },
+  'C-TR-02': { close: true, dur: 97.0, src: 'latest' },
   'CARTON-SHIP-01': { close: true, dur: 164.2, src: 'latest' },
   'COLD-RETRIEVE-01': { close: true, dur: 82.7, src: 'sag' },
   'CUP-BOUNCE-01': { close: true, dur: 92.5, src: 'sag' },

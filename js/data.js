@@ -72,7 +72,7 @@ window.RONDO_BASELINES = [
 ];
 
 
-/* 02 Tasks gallery: the official grouped task list (75 items; dual-arm 11/12 dropped), in its order and numbering.
+/* 02 Tasks gallery: the official grouped task list (73 items = 57 tasks; RBench task spec minus 4 non-tri-embodiment variants), in its order and numbering.
    Footage = latest HF EDuoLong/tasks-show: single-arm-gripper/<ID> → media/<ID>/, single-arm-dexterous/verified/<ID> → media/hand/<ID>/ (successful runs only; the top-level hand clips are 0/100 attempts),
    dual-arm-gripper/<ID> → media/bi/<ID>/, dual-arm-dexterous/<ID> → media/bi-hand/<ID>/.
    v: 1 = footage published; tasks without footage show as "Recording" cards. */
@@ -101,10 +101,11 @@ window.RONDO_BASELINES = [
       ]) },
     ] },
     { k: 'arm-hand', name: 'Single-arm · dexterous hand', dir: 'hand/', secs: [{ items: L([
-      ['03','W-U15','Build Largest Number'], ['07','D-LEAK-02','Stop Leak',1], ['09','W-U01','Slice Banana'],
+      // 12-04: per official task spec (RBench-77项任务描述与指令, PR #164): 8 single-arm dexterous tasks (all also have single-arm + bimanual gripper versions)
+      ['03','W-U15','Build Largest Number'], ['07','D-LEAK-02','Stop Leak',1],
       ['10','W-U02','Stack Bowls'], ['13','W-U08','Stamp Sheets'], ['17','BOOK-EXTRACT-01','Pull Yellow Book'],
-      ['19','COLD-RETRIEVE-01','Fetch Iced Drink'], ['20','CARTON-SHIP-01','Pack and Ship Carton'], ['22','WORD-ASSEMBLY-01','Spell RONDO'],
-      ['26','CUP-SEARCH-01','Find Ball'],
+      ['19','COLD-RETRIEVE-01','Fetch Iced Drink'],
+      ['22','WORD-ASSEMBLY-01','Spell RONDO'], ['26','CUP-SEARCH-01','Find Ball'],
     ]) }] },
     { k: 'bi-grip', name: 'Bimanual · gripper', dir: 'bi/', secs: [{ items: L([
       ['03','W-U15-DUAL','Build Largest Number',1], ['07','D-LEAK-02-DUAL','Stop Leak',1], ['10','W-U02-DUAL','Stack Bowls',1],
