@@ -101,11 +101,11 @@ window.RONDO_BASELINES = [
       ]) },
     ] },
     { k: 'arm-hand', name: 'Single-arm · dexterous hand', dir: 'hand/', secs: [{ items: L([
-      // 12-04: per official task spec (RBench-77项任务描述与指令, PR #164): 8 single-arm dexterous tasks (all also have single-arm + bimanual gripper versions)
-      ['03','W-U15','Build Largest Number'], ['07','D-LEAK-02','Stop Leak',1],
-      ['10','W-U02','Stack Bowls'], ['13','W-U08','Stamp Sheets'], ['17','BOOK-EXTRACT-01','Pull Yellow Book'],
-      ['19','COLD-RETRIEVE-01','Fetch Iced Drink'],
-      ['22','WORD-ASSEMBLY-01','Spell RONDO'], ['26','CUP-SEARCH-01','Find Ball'],
+      // 12-04: footage = human-teleop successes (human_teleop_8_hd_1280x960, Feishu); per official task spec (RBench-77项任务描述与指令, PR #164): 8 single-arm dexterous tasks (all also have single-arm + bimanual gripper versions)
+      ['03','W-U15','Build Largest Number',1], ['07','D-LEAK-02','Stop Leak',1],
+      ['10','W-U02','Stack Bowls',1], ['13','W-U08','Stamp Sheets',1], ['17','BOOK-EXTRACT-01','Pull Yellow Book',1],
+      ['19','COLD-RETRIEVE-01','Fetch Iced Drink',1],
+      ['22','WORD-ASSEMBLY-01','Spell RONDO',1], ['26','CUP-SEARCH-01','Find Ball',1],
     ]) }] },
     { k: 'bi-grip', name: 'Bimanual · gripper', dir: 'bi/', secs: [{ items: L([
       ['03','W-U15-DUAL','Build Largest Number',1], ['07','D-LEAK-02-DUAL','Stop Leak',1], ['10','W-U02-DUAL','Stack Bowls',1],
