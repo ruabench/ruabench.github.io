@@ -12,7 +12,7 @@
 </head>
 <body>
 
-<div class="preview-flag">Preview build · sim footage · no results yet</div>
+<div class="preview-flag">Preview build · sim footage · provisional results</div>
 
 <nav class="nav" id="nav">
   <a class="wordmark" href="#top">RUABench</a>
@@ -21,7 +21,7 @@
     <a href="#tasks">Tasks</a>
     <a href="#videos">Videos</a>
     <a href="#composition">Composition</a>
-    <a href="#results">Results</a>
+    <a href="leaderboard/">Leaderboard</a>
     <a href="#cite">Cite</a>
   </div>
   <a class="nav-cta is-disabled" aria-disabled="true">Paper · soon</a>
@@ -175,27 +175,16 @@
   </div>
 </section>
 
-<!-- ============ 04 RESULTS ============ -->
+<!-- ============ 04 LEADERBOARD (12-05: results table moved to its own page, leaderboard/) ============ -->
 <section class="chapter" id="results">
   <div class="chapter-head reveal" data-glyph="bars">
-    <div class="chapter-no">04 / Results</div>
-    <h2 class="chapter-title"><span class="line"><span>Eight systems.</span></span><span class="line"><span>Four regimes.</span></span></h2>
-    <p class="chapter-lede">Final success rate (SR, %) and normalized subtask score (0–100), averaged within each task and then equally across tasks. Evaluation is running; a dash means not yet measured — never zero.</p>
+    <div class="chapter-no">04 / Leaderboard</div>
+    <h2 class="chapter-title"><span class="line"><span>Seven systems.</span></span><span class="line"><span>Four regimes.</span></span></h2>
   </div>
-  <div class="results reveal">
-    <div class="tabs" id="tabs" role="tablist">
-      <button class="tab is-on" data-mode="0" role="tab">Offline</button>
-      <button class="tab" data-mode="1" role="tab">Online-Slow</button>
-      <button class="tab" data-mode="2" role="tab">Online-Medium</button>
-      <button class="tab" data-mode="3" role="tab">Online-Real-Time</button>
-    </div>
-    <div class="table-wrap">
-    <table class="board">
-      <thead><tr><th>System</th><th>Family</th><th class="num">SR</th><th class="num">Score</th><th class="bar-col"></th></tr></thead>
-      <tbody id="board"></tbody>
-    </table>
-    </div>
-  </div>
+  <a class="lb-cta reveal" href="leaderboard/" aria-label="Open the leaderboard">
+    <img src="leaderboard/session/rt.jpg" alt="" loading="lazy">
+    <span class="lb-go">Open the leaderboard <b>→</b></span>
+  </a>
 
   <div class="pareto" id="euler">
     <div class="pareto-text reveal">

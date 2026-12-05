@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUABench · Leaderboard</title><meta name="description" content="RUABench leaderboard: seven systems across four timing regimes."><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:TW;font-weight:400;src:url(fonts/titillium-400.woff2)}
+@font-face{font-family:TW;font-weight:600;src:url(fonts/titillium-600.woff2)}
+@font-face{font-family:TW;font-weight:700;src:url(fonts/titillium-700.woff2)}
+@font-face{font-family:TW;font-weight:900;src:url(fonts/titillium-900.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}.bg.on{opacity:1}
+/* session bar */
+.sessions{position:absolute;top:1.6cqw;right:1.6cqw;display:flex;gap:.3cqw;background:#0d0d14;border:1px solid #2a2a34;padding:.3cqw;border-radius:.4cqw}
+.ses{all:unset;cursor:pointer;padding:.5cqw 1cqw;border-radius:.3cqw;text-align:center;min-width:7.6cqw;color:#b9b9c4}
+.ses b{display:block;font-weight:900;font-style:italic;font-size:1.05cqw;letter-spacing:.04em}
+.ses span{font-weight:600;font-size:.85cqw;letter-spacing:.12em}
+.ses[aria-selected=true]{background:#e10600;color:#fff}
+.ses:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* tower */
+.tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:33cqw;transition:opacity .3s}
+.head{background:#e10600;height:4.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;font-weight:900;font-style:italic;font-size:1.9cqw;border-top-right-radius:.6cqw}
+.head small{font-size:1.35cqw;font-weight:700;font-style:normal}
+.emb{display:flex;background:#0d0d14}
+.emb button{all:unset;cursor:pointer;flex:1;text-align:center;font-weight:700;font-size:.82cqw;letter-spacing:.06em;padding:.5cqw 0;color:#8f8f9c;border-bottom:.2cqw solid transparent}
+.emb button[aria-pressed=true]{color:#fff;border-bottom-color:#ffd800}
+.emb button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.cols{display:flex;justify-content:flex-end;gap:0;background:#0d0d14;font-size:.75cqw;letter-spacing:.12em;color:#8f8f9c;padding:.25cqw 0}
+.cols span{width:5.2cqw;text-align:right;padding-right:.9cqw}
+.row{display:flex;align-items:stretch;height:3.7cqw;background:#15151e;border-top:1px solid #34343f;cursor:pointer;animation:in .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes in{from{transform:translateX(-110%)}}
+.still .row{animation:none}
+.row>*{flex-shrink:0}.pos{width:2.8cqw;display:grid;place-items:center;font-weight:900;font-size:1.9cqw;background:#fff;color:#15151e}
+.row.nr .pos{background:#3a3a44;color:#c9c9d2;font-size:1.2cqw}
+.bar{width:.45cqw;background:var(--c)}
+.logo{width:6.8cqw;background:#fff;display:grid;place-items:center}
+.logo img{display:block;max-width:5.6cqw;max-height:2.3cqw}
+.name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
+.v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
+.v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
+.st{width:9cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:.85cqw;letter-spacing:.1em;color:#ffd800}
+.st.none{color:#77778a}
+.row:hover .name,.row:focus-visible .name{text-decoration:underline;text-underline-offset:.25cqw}
+.row:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.foot{margin-top:.7cqw;font-size:.85cqw;color:#d7d7de;background:rgba(10,10,14,.7);padding:.4cqw .7cqw;display:inline-block}
+.foot b{color:#ffd800}
+/* garage detail */
+.garage{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+.garage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.det .garage{opacity:1;pointer-events:auto}.det .garage img{transform:none}.det .tower,.det .sessions{opacity:0;pointer-events:none}
+.card{position:absolute;left:2.4cqw;bottom:2.6cqw;width:31cqw;background:rgba(10,10,14,.84);border-left:.5cqw solid var(--c);padding:1.5cqw 1.7cqw;transform:translateY(12%);opacity:0;transition:transform .5s .25s cubic-bezier(.2,.8,.2,1),opacity .4s .25s}
+.det .card{transform:none;opacity:1}
+.card h2{font-weight:900;font-style:italic;font-size:2.5cqw;line-height:1.05}
+.card .fam{font-weight:600;font-size:1cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:.2cqw}
+.card .embn{margin-top:1cqw;font-size:.85cqw;letter-spacing:.12em;color:#ffd800;font-weight:700;text-transform:uppercase}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.3cqw;margin-top:.5cqw}
+.strip div{background:#1d1d27;padding:.55cqw .6cqw;font-size:.75cqw;letter-spacing:.08em;color:#a9a9b6}
+.strip div.cur{outline:1px solid #ffd800}
+.strip b{display:block;font-size:1.5cqw;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}
+.strip i{display:block;font-style:normal;font-size:.75cqw;color:#c9c9d2}
+#back{all:unset;position:absolute;left:2cqw;top:2cqw;font:700 1.1cqw TW;background:#15151e;border:1px solid #55555f;padding:.5cqw 1.1cqw;cursor:pointer;display:none}.det #back{display:block}
+#back:focus-visible{outline:2px solid #fff}
+#home{position:absolute;left:2cqw;top:2cqw;font:700 1.1cqw TW;color:#fff;text-decoration:none;background:rgba(21,21,30,.85);border:1px solid #55555f;padding:.5cqw 1.1cqw;z-index:5}#home:hover{border-color:#fff}#home:focus-visible{outline:2px solid #fff}.det #home{display:none}
+@media (prefers-reduced-motion:reduce){.row{animation:none}.bg,.garage,.garage img,.card{transition:none}}
+</style></head><body>
+<div class="stage" id="stage">
+<a id="home" href="../">← RUABench</a>
+<video class="bg" data-s="offline" poster="session/offline.jpg" src="video/offline.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="slow" poster="session/slow.jpg" src="video/slow.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="medium" poster="session/medium.jpg" src="video/medium.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="rt" poster="session/rt.jpg" src="video/rt.mp4" muted playsinline preload="metadata"></video>
+<div class="sessions" role="tablist" id="ses"></div>
+<div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hrho"></small></div><div class="emb" id="emb"></div>
+<div class="cols"><span>SR %</span><span>SCORE</span></div><div id="rows"></div>
+<div class="foot" id="foot"></div></div>
+<div class="garage" id="garage" aria-hidden="true"><img id="gimg" alt=""><div class="card" id="card"><h2 id="cname"></h2><div class="fam" id="cfam"></div><div class="embn" id="cemb"></div><div class="strip" id="cstrip"></div></div></div>
+<button id="back">← Sessions</button>
+</div>
+<script>
+// Results as reported 2026-12-04 (Feishu). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[{k:'offline',n:'OFFLINE',r:'ρ = 0',d:'Sim pauses while the policy thinks'},{k:'slow',n:'ONLINE-SLOW',r:'ρ = 1/8',d:'World moves at 1/8 speed while it thinks'},{k:'medium',n:'ONLINE-MEDIUM',r:'ρ = 1/4',d:'World moves at 1/4 speed while it thinks'},{k:'rt',n:'REAL-TIME',r:'ρ = 1',d:'World never waits'}];
+const E=[{k:'sg',n:'Single-arm gripper',s:'1× GRIPPER'},{k:'bg',n:'Bimanual gripper',s:'2× GRIPPER'},{k:'sd',n:'Single-arm hand',s:'1× HAND'},{k:'bd',n:'Bimanual hand',s:'2× HAND'}];
+const M=[
+ {id:'OPENAI',n:'GPT-6.2 Astra',f:'Tool-using agent',l:'openai.svg',c:'#ffffff',r:{
+   sg:[[13.81,29.78],[8.41,22.61],[9.21,23.64],[2.22,10.76]],
+   bg:[null,[1.85,4.31],['run',96.7],['run',0]],
+   sd:[[0,3.08],[0,2.29],['run',17.5],['run',0]],
+   bd:[[0,7.63],[0,5.28],['run',80.0],['run',0]]}},
+ {id:'DEEPSEEK',n:'DeepSeek-V4.1-Flash',f:'Tool-using agent',l:'deepseek.svg',c:'#4d6bfe',r:{
+   sg:[[1.27,4.43],[0.79,3.96],[0.48,2.90],null],
+   bg:[['run',63],null,null,null],sd:[['run',53.3],null,null,null],bd:[['run',70.7],null,null,null]}},
+ {id:'PI',n:'π0.5',f:'Vision-language-action',l:'pi.png',c:'#8d9096',r:{sg:[[6,17.44],null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
+ {id:'NVIDIA',n:'GR00T N1.7',f:'Vision-language-action',l:'nvidia.svg',c:'#76b900',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
+ {id:'ANTHROPIC',n:'Claude Opus 5.5',f:'Tool-using agent',l:'anthropic.svg',c:'#d97757',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
+ {id:'MINIMAX',n:'MiniMax-M4',f:'Tool-using agent',l:'minimax.png',c:'#e41681',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},   // 12-05 added (released 2026-12-03), no runs yet
+ {id:'QWEN',n:'Qwen4-35B-A3B',f:'Tool-using agent',l:'qwen.svg',c:'#615ced',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},          // 12-05 added (released 2026-12-04), no runs yet
+];
+let si=3,ei=0;const $=id=>document.getElementById(id),st=$('stage');
+const done=x=>x&&x[0]!=='run';
+const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='run'?`<div class="st">RUNNING ${x[1]}%</div>`:'';
+$('ses').innerHTML=S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b><span>${s.r}</span></button>`).join('');
+$('emb').innerHTML=E.map((e,i)=>`<button data-i="${i}" title="${e.n}">${e.s}</button>`).join('');
+/* 12-05b: the camera move plays ONCE per page load (first session shown). Every other session
+   is pre-seeked to its last frame, so switching sessions never replays anything.
+   Switching embodiment never touches the video; the rows slide in only on first paint. */
+let played=false,curK=null,drawn=false;
+function toEnd(b){const go=()=>{try{b.currentTime=Math.max(0,b.duration-.04)}catch(_){}};b.readyState>=1?go():b.addEventListener('loadedmetadata',go,{once:true})}
+function showBg(k){document.querySelectorAll('.bg').forEach(b=>{const on=b.dataset.s===k;b.classList.toggle('on',on);
+  if(!on){b.pause();if(!(b.duration-b.currentTime<.1))setTimeout(()=>{if(!b.classList.contains('on'))toEnd(b)},800);return}
+  if(!RM&&!played){played=true;try{b.currentTime=0}catch(_){}b.play().catch(()=>toEnd(b))}else{b.pause();toEnd(b)}})}
+function draw(){
+  const s=S[si],e=E[ei];
+  if(s.k!==curK){curK=s.k;showBg(s.k)}
+  document.querySelectorAll('.ses').forEach((b,i)=>b.setAttribute('aria-selected',i===si));
+  document.querySelectorAll('.emb button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ei));
+  $('hname').textContent=s.n;$('hrho').textContent=s.r;
+  const L=M.map((m,i)=>({m,i,x:m.r[e.k][si]})).sort((a,b)=>(done(b.x)-done(a.x))||(done(a.x)?b.x[1]-a.x[1]:a.i-b.i));
+  let p=0;
+  $('rows').classList.toggle('still',drawn);drawn=true;
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
+  $('foot').innerHTML=`${s.d} · ${e.n} · <b>provisional</b>`;
+}
+function open_(mi){const m=M[mi],e=E[ei];$('gimg').src='garage/'+m.id+'.jpg';$('garage').style.setProperty('--c',m.c);
+  $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=e.n+' · all four sessions';
+  $('cstrip').innerHTML=S.map((s,i)=>{const x=m.r[e.k][i];return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(1):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(1)+'%':!x?'not yet run':'running '+x[1]+'%'}</i></div>`}).join('');
+  st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
+const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
+$('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
+$('emb').onclick=ev=>{const b=ev.target.closest('button');if(b){ei=+b.dataset.i;draw()}};
+$('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
+$('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
+$('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
+M.forEach(m=>{const p=new Image();p.src='garage/'+m.id+'.jpg'});
+const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');draw();if(q.has('m'))open_(+q.get('m'));
+</script></body></html>

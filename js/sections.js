@@ -176,6 +176,7 @@
 
   /* ---------- results ---------- */
   const board = document.getElementById('board');
+  if (board) {   // 12-05: the table moved to leaderboard/; keep this only if the markup comes back
   board.innerHTML = window.RONDO_BASELINES.map(g =>
     `<tr class="group"><td colspan="5">${g.group}</td></tr>` +
     g.rows.map(r => `<tr><td>${r.name}</td><td class="fam">${r.fam}</td><td class="num">—</td><td class="num">—</td><td><div class="bar" data-dots data-dots-k="1" data-dots-pitch="5" data-dots-origin="left" title="not yet measured"></div></td></tr>`).join('')
@@ -185,4 +186,5 @@
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('is-on', x === b));
     board.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 400, easing: 'ease' });
   });
+  }
 })();

@@ -666,3 +666,12 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 .gt-rec i { width: 5px; height: 5px; border-radius: 50%; background: var(--miss); animation: gtblink 1.2s steps(2, jump-none) infinite; }
 @media (max-width: 760px) { .stacks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; } }
 .lib-grid { margin-top: 34px; }
+
+/* 12-05: homepage jump to the standalone leaderboard page */
+.lb-cta { position: relative; display: block; max-width: 1200px; margin: clamp(28px, 3vw, 48px) auto 0; aspect-ratio: 16 / 7; overflow: hidden; border: 1px solid var(--line2); border-radius: 6px; color: var(--ink); text-decoration: none; }
+.lb-cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform 1.2s var(--ease); }
+.lb-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.05) 60%); }
+.lb-go { position: absolute; z-index: 1; left: clamp(20px, 3vw, 44px); bottom: clamp(20px, 3vw, 40px); font: 500 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 16px 22px; border-radius: 99px; background: var(--ink); color: #000; }
+.lb-go b { font-weight: 600; margin-left: 6px; }
+.lb-cta:hover img { transform: scale(1.03); }
+.lb-cta:focus-visible { outline: 2px solid var(--time); outline-offset: 3px; }
