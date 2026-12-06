@@ -3,7 +3,7 @@
   /* surfaces */
   --night: #000; --deep: #070708; --tile: #0c0c0d; --panel: #111113; --panel2: #18181a;
   /* ink + roles: time = time being spent, ok = on time / live, miss = missed, alt + info = secondary series */
-  --ink: #f5f5f7; --time: #ffb23f; --ok: #3fd6c4; --miss: #ff6a5c; --alt: #a99cff; --info: #7fbcff;
+  --ink: #f5f5f7; --time: #ffb3a1; --ok: #3fd6c4; --miss: #ff6a5c; --alt: #a99cff; --info: #7fbcff;
   --ink-dim: color-mix(in srgb, var(--ink) 62%, transparent);
   --ink-faint: color-mix(in srgb, var(--ink) 38%, transparent);
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
@@ -30,6 +30,9 @@ sub { font-size: .7em; }
 .nav.is-solid { background: rgba(0,0,0,.9); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
 html[data-intro="welcome"] .nav { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 .wordmark { font: 700 19px/1 var(--display); letter-spacing: -.02em; }
+.wordmark { display: inline-flex; align-items: center; }
+.wordmark img { display: block; height: 30px; width: auto; }
+.foot .wordmark img { height: 22px; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
 .nav-links a { transition: color .25s ease; }
 .nav-links a:hover { color: var(--ink); }
@@ -675,3 +678,30 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 .lb-go b { font-weight: 600; margin-left: 6px; }
 .lb-cta:hover img { transform: scale(1.03); }
 .lb-cta:focus-visible { outline: 2px solid var(--time); outline-offset: 3px; }
+
+/* hero: "The world doesn't wait." hands over to the logo, which animates once and then stays */
+.hero-logo { position: absolute; left: 50%; top: 50%; width: min(78vw, 980px); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+.hero-logo svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 28px rgba(0,0,0,.75)) drop-shadow(0 4px 60px rgba(0,0,0,.6)); }
+.intro-copy .display { transition: opacity .55s ease, transform .7s var(--ease), visibility 0s linear 0s; }
+html.logo-on .intro-copy .display { opacity: 0; visibility: hidden; transform: translate3d(0, -24px, 0); transition: opacity .55s ease, transform .7s var(--ease), visibility 0s linear .7s; }
+html.logo-static .intro-copy .display { transition: none; }
+html.logo-on .hero-logo { opacity: 1; transition: opacity .2s ease .25s; }
+html.logo-static .hero-logo { transition: none; }
+.rb-logo.play .rb-sweep { animation: rb-sweep .95s cubic-bezier(.55,.05,.35,1) .25s both; }
+.rb-logo.play .rb-fixed { animation: rb-pop .45s cubic-bezier(.3,1.5,.5,1) .7s both; }
+.rb-logo.play .rb-fore  { animation: rb-swing .85s cubic-bezier(.3,1.25,.45,1) .85s both; }
+.rb-logo.play .rb-grip  { animation: rb-snap .3s cubic-bezier(.3,1.6,.5,1) 1.6s both; }
+.rb-logo.play .rb-l     { animation: rb-slide .6s cubic-bezier(.2,.9,.3,1) calc(1.05s + var(--i) * .055s) both; }
+.rb-logo.play .rb-d     { animation: rb-dot .38s cubic-bezier(.3,1.7,.5,1) calc(1.75s + var(--i) * .24s) both; }
+.rb-logo.play .rb-d:nth-last-of-type(1) path { animation: rb-glow .9s ease calc(1.75s + 2 * .24s) both; }
+@keyframes rb-sweep { from { stroke-dashoffset: 2011; } to { stroke-dashoffset: 0; } }
+@keyframes rb-pop   { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes rb-swing { 0% { opacity: 0; transform: rotate(-120deg); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes rb-snap  { from { transform: rotate(-28deg); } to { transform: none; } }
+@keyframes rb-slide { from { opacity: 0; transform: translate3d(-90px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes rb-dot   { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes rb-glow  { 0% { filter: none; } 40% { filter: drop-shadow(0 0 22px #ff2a2a) drop-shadow(0 0 6px #ff2a2a); } 100% { filter: none; } }
+@media (prefers-reduced-motion: reduce) { .rb-logo.play * { animation: none !important; } }
+
+/* stats strip now sits inside the Tasks chapter, under its heading */
+.stats.stats--in { max-width: none; margin: 0 0 clamp(40px, 6vh, 72px); padding: 0 0 110px; }

@@ -60,7 +60,7 @@
     if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
     x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(0, 0, W, H);
-    const amber = css('--time') || '#f5b041', ink = css('--ink') || '#eee';
+    const amber = css('--time') || '#ffb3a1', ink = css('--ink') || '#eee';
     const step = TMAX / W;                                         // one pixel of wall time
     for (let px = 0; px < W * Math.min(1, tau / TMAX); px++) {
       const p = at(L, ln.m.rho, px * step);

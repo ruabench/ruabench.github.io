@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUABench · Leaderboard</title><meta name="description" content="RUABench leaderboard: seven systems across four timing regimes."><link rel="icon" href="data:,">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUABench · Leaderboard</title><meta name="description" content="RUABench leaderboard: seven systems across four timing regimes."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
 @font-face{font-family:TW;font-weight:400;src:url(fonts/titillium-400.woff2)}
 @font-face{font-family:TW;font-weight:600;src:url(fonts/titillium-600.woff2)}
@@ -21,7 +21,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .head small{font-size:1.35cqw;font-weight:700;font-style:normal}
 .emb{display:flex;background:#0d0d14}
 .emb button{all:unset;cursor:pointer;flex:1;text-align:center;font-weight:700;font-size:.82cqw;letter-spacing:.06em;padding:.5cqw 0;color:#8f8f9c;border-bottom:.2cqw solid transparent}
-.emb button[aria-pressed=true]{color:#fff;border-bottom-color:#ffd800}
+.emb button[aria-pressed=true]{color:#fff;border-bottom-color:#ffb3a1}
 .emb button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .cols{display:flex;justify-content:flex-end;gap:0;background:#0d0d14;font-size:.75cqw;letter-spacing:.12em;color:#8f8f9c;padding:.25cqw 0}
 .cols span{width:5.2cqw;text-align:right;padding-right:.9cqw}
@@ -36,12 +36,12 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
 .v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
 .v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
-.st{width:9cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:.85cqw;letter-spacing:.1em;color:#ffd800}
+.st{width:9cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:.85cqw;letter-spacing:.1em;color:#ffb3a1}
 .st.none{color:#77778a}
 .row:hover .name,.row:focus-visible .name{text-decoration:underline;text-underline-offset:.25cqw}
 .row:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .foot{margin-top:.7cqw;font-size:.85cqw;color:#d7d7de;background:rgba(10,10,14,.7);padding:.4cqw .7cqw;display:inline-block}
-.foot b{color:#ffd800}
+.foot b{color:#ffb3a1}
 /* garage detail */
 .garage{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
 .garage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -50,10 +50,10 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .det .card{transform:none;opacity:1}
 .card h2{font-weight:900;font-style:italic;font-size:2.5cqw;line-height:1.05}
 .card .fam{font-weight:600;font-size:1cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:.2cqw}
-.card .embn{margin-top:1cqw;font-size:.85cqw;letter-spacing:.12em;color:#ffd800;font-weight:700;text-transform:uppercase}
+.card .embn{margin-top:1cqw;font-size:.85cqw;letter-spacing:.12em;color:#ffb3a1;font-weight:700;text-transform:uppercase}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.3cqw;margin-top:.5cqw}
 .strip div{background:#1d1d27;padding:.55cqw .6cqw;font-size:.75cqw;letter-spacing:.08em;color:#a9a9b6}
-.strip div.cur{outline:1px solid #ffd800}
+.strip div.cur{outline:1px solid #ffb3a1}
 .strip b{display:block;font-size:1.5cqw;color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}
 .strip i{display:block;font-style:normal;font-size:.75cqw;color:#c9c9d2}
 #back{all:unset;position:absolute;left:2cqw;top:2cqw;font:700 1.1cqw TW;background:#15151e;border:1px solid #55555f;padding:.5cqw 1.1cqw;cursor:pointer;display:none}.det #back{display:block}

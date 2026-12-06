@@ -224,7 +224,7 @@
   }
   /* The reel is always the 1080p cut. It is downloaded completely before it starts, so it can never stall
      mid-shot on a slow link; meanwhile the first frame is on screen with a progress bar. */
-  const REEL_SRC = 'media/reel.mp4';
+  const REEL_SRC = 'media/reel.mp4?v=1206';
   function reelFail() {                                  // cannot be loaded or played at all: go straight to the wall
     if (phaseName !== 'welcome') return;
     elLoad && elLoad.classList.remove('is-on');
@@ -334,6 +334,7 @@
       if (reel && reelStarted && elSim) elSim.textContent = reel.currentTime.toFixed(2);
       if (!reel && a > .5) drawStory(hero.ctx, hero.cv.width, hero.cv.height, storyTau);
       film.classList.toggle('is-gone', a >= 1);
+      if (p >= .75) logoPlay();           // the wall is leaning back: hand the tagline over to the logo now
       if (p >= 1) settle();
     } else {
       // ready: drift toward the viewer. Scrolling only fades/moves
@@ -378,7 +379,18 @@
     setPhase('wall');
     run();
   }
+  /* the tagline hands over to the logo: it animates once, then stays as a still */
+  const heroLogo = document.querySelector('#hero-logo svg');
+  function logoStill() { root.classList.add('logo-on', 'logo-static'); }
+  let logoDone = false;
+  function logoPlay() {
+    if (logoDone) return; logoDone = true;
+    if (!heroLogo || reduce) return logoStill();
+    heroLogo.classList.add('play');
+    root.classList.add('logo-on');
+  }
   function settle() {
+    logoPlay();
     setPhase('ready');
     film.classList.add('is-gone');
     fcv.width = fcv.height = 1;                       // free the big film texture
@@ -414,6 +426,7 @@
   paintTiles(0, true);
   if (skipWelcome) {
     root.classList.add('no-delay');
+    logoStill();
     film.classList.add('is-gone'); fcv.width = fcv.height = 1;
     freeReel();
     F.releasePosters();
