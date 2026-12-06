@@ -7,7 +7,7 @@
   const GROUPS = window.RONDO_GROUPS || [];
   const items = GROUPS.flatMap(G => G.secs.flatMap(sec => sec.items.filter(it => it.v && M[G.dir + it.id] && M[G.dir + it.id].dur).map(it => {
     const d = G.dir + it.id, m = M[d];
-    return { d, g: G.k, gname: G.name, no: it.no, id: it.id, name: it.name, held: sec.name === 'Composite', dur: m.dur, close: false };   // old close-ups are 6 s clips from earlier runs: off
+    return { d, g: G.k, gname: G.name, no: it.no, id: it.id, name: it.name, held: sec.name === 'Composite', dur: m.dur, close: false, wrist: !!m.wrist };   // old close-ups are 6 s clips from earlier runs: off
   })));
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`.replace(/:60$/, ':59');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -95,7 +95,10 @@
   function load(i, k) {
     const it = items[i]; cur = i; view = k; custom = null;
     pl.querySelector('.pl-name').textContent = it.name;
-    views.innerHTML = it.close ? `<button class="chip-btn${k === 'md' ? ' is-on' : ''}" data-k="md" type="button">Scene camera</button><button class="chip-btn${k === 'close' ? ' is-on' : ''}" data-k="close" type="button">Close-up</button>` : '';
+    const V = [['md', 'Scene camera']];
+    if (it.close) V.push(['close', 'Close-up']);
+    if (it.wrist) V.push(['wl', 'Left wrist'], ['wr', 'Right wrist']);
+    views.innerHTML = V.length > 1 ? V.map(([key, txt]) => `<button class="chip-btn${k === key ? ' is-on' : ''}" data-k="${key}" type="button">${txt}</button>`).join('') : '';
     pl.querySelector('.pl-count').textContent = `${i + 1} / ${items.length}`;
     vid.poster = F.poster(it.d);
     vid.src = F.src(it.d, k);
@@ -191,7 +194,7 @@
       if (!t) return;
       cap.querySelector('b').textContent = label(t.it);
       cap.querySelector('span').textContent = t.it.name;
-      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '');
+      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '') + (t.it.wrist ? ' · + wrist cams' : '');
     }
     function play(t) {
       if (!t.vid) { t.vid = F.video(t.it.d, 'sm', ''); t.a.querySelector('.rt-f').insertBefore(t.vid, t.a.querySelector('.rt-dur')); t.vid.addEventListener('playing', () => t.vid.classList.add('on')); }

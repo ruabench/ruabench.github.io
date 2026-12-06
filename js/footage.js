@@ -11,8 +11,10 @@
     dir: t => t.media || t.id,
     has: d => !!M[d],
     hasClose: d => !!(M[d] && M[d].close),
-    src: (d, k = 'sm') => `media/${d}/${k}.mp4`,
-    poster: d => `media/${d}/poster.jpg`,
+    ver: d => (M[d] && M[d].v ? `?v=${M[d].v}` : ''),            // file mtime: a re-encoded clip gets a fresh URL
+    hasWrist: d => !!(M[d] && M[d].wrist),
+    src: (d, k = 'sm') => `media/${d}/${k}.mp4` + F.ver(d),
+    poster: d => `media/${d}/poster.jpg` + F.ver(d),
     video(d, k = 'sm', cls = '') {
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
