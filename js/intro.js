@@ -227,9 +227,9 @@
     const RT = parseFloat(params.get('reelt') || '0');                  // debug: start the reel part-way
     if (RT) reel.addEventListener('loadedmetadata', () => { reel.currentTime = RT; }, { once: true });
   }
-  /* The reel is always the 1080p cut. It is downloaded completely before it starts, so it can never stall
+  /* The reel is always the 1440p cut. It is downloaded completely before it starts, so it can never stall
      mid-shot on a slow link; meanwhile the first frame is on screen with a progress bar. */
-  const REEL_SRC = 'media/reel.mp4?v=1206';
+  const REEL_SRC = 'media/reel.mp4?v=1206b';
   function reelFail() {                                  // cannot be loaded or played at all: go straight to the wall
     if (phaseName !== 'welcome') return;
     elLoad && elLoad.classList.remove('is-on');
