@@ -16,7 +16,12 @@
   const POOL = F.dirs.length ? F.dirs.map(d => window.RONDO_TASKS.find(t => F.dir(t) === d) || { id: d, name: '', scene: 'conveyor', media: d }) : TASKS;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(location.search);
-  const skipWelcome = reduce || params.has('nointro') || (location.hash && location.hash !== '#top') || window.scrollY > 10;
+  // the opening shot plays once per tab session: coming back from the leaderboard must not replay it
+  const ss = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : (sessionStorage.setItem(k, v), v); } catch (e) { return null; } };
+  const seen = ss('rua-seen') === '1';
+  const backY = parseFloat(ss('rua-y') || '0') || 0;
+  const skipWelcome = reduce || params.has('nointro') || (location.hash && location.hash !== '#top') || window.scrollY > 10 || seen;
+  addEventListener('pagehide', () => { ss('rua-y', String(window.scrollY)); ss('rua-seen', '1'); });
   const DPR = Math.min(2, window.devicePixelRatio || 1);
   // debug: ?at=8.5 starts the intro clock 8.5 s in (used for screenshots)
   const AT = parseFloat(params.get('at') || '0') * 1000;
@@ -390,6 +395,7 @@
     root.classList.add('logo-on');
   }
   function settle() {
+    ss('rua-seen', '1');
     logoPlay();
     setPhase('ready');
     film.classList.add('is-gone');
@@ -425,6 +431,11 @@
   placeTiles();
   paintTiles(0, true);
   if (skipWelcome) {
+    ss('rua-seen', '1');
+    if (seen && backY > 10 && !location.hash) {          // returning from another page: land where we left
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, backY)));
+    }
     root.classList.add('no-delay');
     logoStill();
     film.classList.add('is-gone'); fcv.width = fcv.height = 1;
