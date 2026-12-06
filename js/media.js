@@ -65,7 +65,7 @@ window.RONDO_MEDIA = {
   'bi/BOOK-EXTRACT-DUAL-01': { close: false, wrist: true, dur: 35.8, v: '566371', src: 'latest' },
   'bi/COLD-RETRIEVE-DUAL-01': { close: false, wrist: true, dur: 47.7, v: '263892', src: 'latest' },
   'bi/D-LEAK-02-DUAL': { close: false, wrist: true, dur: 24.4, v: '263894', src: 'latest' },
-  'bi/W-U02-DUAL': { close: false, wrist: true, dur: 77.4, v: '263902', src: 'latest' },
+  'bi/W-U02-DUAL': { close: false, wrist: true, dur: 50.9, v: '573308', src: 'latest' },
   'bi/W-U08': { close: false, wrist: true, dur: 66.5, v: '263906', src: 'latest' },
   'bi/W-U15-DUAL': { close: false, wrist: true, dur: 83.3, v: '566374', src: 'latest' },
   'bi-hand/DX-EGG-01': { close: false, wrist: true, dur: 67.0, v: '566353', src: 'latest' },
