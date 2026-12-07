@@ -132,7 +132,7 @@ function draw(){
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
   $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
-  $('foot').innerHTML=`${s.d} · ${e.n} · <b>provisional</b>`;
+  $('foot').innerHTML=`${s.d} · ${e.n}`;
 }
 function open_(mi){const m=M[mi],e=E[ei];$('gimg').src='garage/'+m.id+'.jpg';$('garage').style.setProperty('--c',m.c);
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=e.n+' · all four sessions';

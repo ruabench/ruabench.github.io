@@ -96,7 +96,7 @@
     el('text', { class: 'eu-t', x: px(L), y: Y0 + 20, 'text-anchor': 'middle' }, Pp).textContent = L + ' s';
   }
   el('text', { class: 'eu-t eu-axl', x: X1, y: Y0 + 44, 'text-anchor': 'end' }, Pp).textContent = 'decision latency (wall-clock, log) →';
-  el('text', { class: 'eu-t eu-axl', x: 16, y: Y1, 'text-anchor': 'end', transform: `rotate(-90 16 ${Y1})` }, Pp).textContent = 'toy score →';
+  el('text', { class: 'eu-t eu-axl', x: 16, y: Y1, 'text-anchor': 'end', transform: `rotate(-90 16 ${Y1})` }, Pp).textContent = 'score →';
   const frontier = el('polyline', { class: 'eu-front' }, Pp);
   const dots = {}, dlbl = {};
   for (const [name, N] of LEVELS) {

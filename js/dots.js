@@ -136,7 +136,7 @@
       x.lineWidth = 1.4; x.beginPath(); x.moveTo(W * .79, H * .4); x.lineTo(W * .79, H * .58);        // state carried over
       x.moveTo(W * .76, H * .54); x.lineTo(W * .79, H * .58); x.lineTo(W * .82, H * .54); x.stroke();
     } },
-    bars: { what: 'a bar chart — scores still being measured', draw(x, W, H) {
+    bars: { what: 'a bar chart — scores across four clocks', draw(x, W, H) {
       x.strokeStyle = '#0f0'; x.lineWidth = 1.5; x.lineCap = 'round';
       x.beginPath(); x.moveTo(W * .1, H * .04); x.lineTo(W * .1, H * .92); x.lineTo(W * .98, H * .92); x.stroke();
       x.beginPath(); x.moveTo(W * .07, H * .09); x.lineTo(W * .1, H * .04); x.lineTo(W * .13, H * .09); x.stroke();

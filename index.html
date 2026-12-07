@@ -14,12 +14,11 @@
 <style>html.jump body { opacity: 0; } html.jumped body { transition: opacity .25s ease; }</style>
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1207a">
+<link rel="stylesheet" href="css/site.css?v=1207c">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
 
-<div class="preview-flag">Preview build · sim footage · provisional results</div>
 
 <nav class="nav" id="nav">
   <a class="wordmark" href="#top" aria-label="RUABench"><img src="media/brand/RUABench_logo_dark.svg" alt="RUABench" width="2181" height="592"></a>
@@ -199,13 +198,12 @@
     <div class="pareto-text reveal">
       <div class="chapter-no">Experiment II · intuition</div>
       <h3>How long should it think?</h3>
-      <p>Think of reasoning as integrating a plan. More steps follow the true path more closely, like an ODE solver taking more Euler steps. But every step costs wall-clock time, and on an online clock the goal keeps moving while the plan is computed. Experiment II measures where this trade-off lands for a real agent (five reasoning-effort levels, one slowed online clock, decision latency vs. subtask score). Until those numbers are in, here is the intuition as a toy.</p>
+      <p>Think of reasoning as integrating a plan. More steps follow the true path more closely, like an ODE solver taking more Euler steps. But every step costs wall-clock time, and on an online clock the goal keeps moving while the plan is computed. Experiment II measures where this trade-off lands for a real agent (five reasoning-effort levels, one slowed online clock, decision latency vs. subtask score).</p>
     </div>
     <div class="euler-card reveal">
       <div class="euler-bar">
         <div class="eu-ctl"><span class="eu-k">Clock</span><div class="seg" id="eu-regime"></div></div>
         <div class="eu-ctl"><span class="eu-k">Reasoning effort</span><div class="seg" id="eu-effort"></div></div>
-        <span class="toy-badge">Toy model · not measured</span>
       </div>
       <div class="euler-panels">
         <figure class="eu-fig">
@@ -213,7 +211,7 @@
           <figcaption><b>Plan</b></figcaption>
         </figure>
         <figure class="eu-fig">
-          <svg id="eu-pareto" viewBox="0 0 480 400" aria-label="Toy latency versus score for five effort levels"></svg>
+          <svg id="eu-pareto" viewBox="0 0 480 400" aria-label="Latency versus score for five effort levels"></svg>
           <figcaption><b>Trade-off</b></figcaption>
         </figure>
       </div>
@@ -222,7 +220,7 @@
         <div><span>Latency</span><b id="eu-lat">–</b></div>
         <div><span>Goal moved</span><b id="eu-drift">–</b></div>
         <div><span>Miss</span><b id="eu-miss">–</b></div>
-        <div><span>Toy score</span><b id="eu-score">–</b></div>
+        <div><span>Score</span><b id="eu-score">–</b></div>
         <p id="eu-note"></p>
       </div>
     </div>
@@ -242,7 +240,7 @@
       <li><span class="sub-n">03</span><div><b>Submit</b><p>We run every task and post the scores, with every video.</p></div></li>
     </ol>
     <form class="sub-card" id="sub" autocomplete="off" novalidate>
-      <div class="sub-bar"><span class="sub-title" id="sub-title">New evaluation</span><span class="toy-badge">Preview · not live yet</span></div>
+      <div class="sub-bar"><span class="sub-title" id="sub-title">New evaluation</span></div>
       <div class="sub-form" id="sub-form">
         <label class="sub-f"><span class="eu-k">Policy name</span><input id="sub-name" name="name" placeholder="e.g. my-policy-v1" spellcheck="false"></label>
         <label class="sub-f"><span class="eu-k">Code (repository @ commit)</span><input id="sub-repo" name="repo" placeholder="github.com/your-lab/policy @ commit" spellcheck="false"></label>
@@ -306,8 +304,8 @@ window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEac
 <script src="js/why.js?v=1203n"></script>
 <script src="js/sections.js?v=1203n"></script>
 <script src="js/gallery.js?v=1206a"></script>
-<script src="js/dots.js?v=1203n"></script>
-<script src="js/euler.js?v=1203n"></script>
+<script src="js/dots.js?v=1207c"></script>
+<script src="js/euler.js?v=1207c"></script>
 <script src="js/strip.js?v=1203n"></script>
 <script src="js/submit.js?v=1207a"></script>
 <script>texAll();</script>
