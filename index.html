@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1206f">
+<link rel="stylesheet" href="css/site.css?v=1207a">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
@@ -25,6 +25,7 @@
     <a href="#videos">Videos</a>
     <a href="#composition">Composition</a>
     <a href="leaderboard/">Leaderboard</a>
+    <a href="#submit">Submit</a>
     <a href="#cite">Cite</a>
   </div>
   <a class="nav-cta is-disabled" aria-disabled="true">Paper · soon</a>
@@ -224,10 +225,40 @@
   </div>
 </section>
 
+<!-- ============ SUBMIT ============ -->
+<section class="chapter" id="submit">
+  <div class="chapter-head reveal">
+    <div class="chapter-no">05 / Submit</div>
+    <h2 class="chapter-title"><span class="line"><span>Bring your policy.</span></span><span class="line"><span>We bring the clock.</span></span></h2>
+  </div>
+  <div class="sub-grid reveal">
+    <ol class="sub-steps">
+      <li><span class="sub-n">01</span><div><b>Wrap your policy</b><p>One adapter: observations in, actions out.</p></div></li>
+      <li><span class="sub-n">02</span><div><b>Pick the clocks</b><p>From offline to real-time, on any of four robots.</p></div></li>
+      <li><span class="sub-n">03</span><div><b>Submit</b><p>We run every task and post the scores, with every video.</p></div></li>
+    </ol>
+    <form class="sub-card" id="sub" autocomplete="off" novalidate>
+      <div class="sub-bar"><span class="sub-title" id="sub-title">New evaluation</span><span class="toy-badge">Preview · not live yet</span></div>
+      <div class="sub-form" id="sub-form">
+        <label class="sub-f"><span class="eu-k">Policy name</span><input id="sub-name" name="name" placeholder="e.g. my-policy-v1" spellcheck="false"></label>
+        <label class="sub-f"><span class="eu-k">Code (repository @ commit)</span><input id="sub-repo" name="repo" placeholder="github.com/your-lab/policy @ commit" spellcheck="false"></label>
+        <div class="sub-f"><span class="eu-k">Embodiment</span><div class="seg" id="sub-emb"></div></div>
+        <div class="sub-f"><span class="eu-k">Clocks</span><div class="seg sub-clocks" id="sub-clk"></div></div>
+        <div class="sub-act"><span class="sub-est" id="sub-est"></span><button class="btn sub-go" id="sub-go" type="submit">Submit for evaluation <b>→</b></button></div>
+      </div>
+      <div class="sub-ok" id="sub-ok" aria-live="polite">
+        <span class="sub-tick"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Submitted.</b> <span id="sub-ok-t"></span><small>We run every task on the clocks you picked. Results and videos go on the leaderboard.</small></div>
+        <a class="sub-lb" href="leaderboard/">Leaderboard <b>→</b></a>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ============ CITE ============ -->
 <section class="chapter cite" id="cite">
   <div class="chapter-head reveal">
-    <div class="chapter-no">05 / Cite</div>
+    <div class="chapter-no">06 / Cite</div>
     <h2 class="chapter-title"><span class="line"><span>RUABench.</span></span></h2>
   </div>
   <div class="cite-grid reveal">
@@ -274,6 +305,7 @@ window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEac
 <script src="js/dots.js?v=1203n"></script>
 <script src="js/euler.js?v=1203n"></script>
 <script src="js/strip.js?v=1203n"></script>
+<script src="js/submit.js?v=1207a"></script>
 <script>texAll();</script>
 </body>
 </html>
