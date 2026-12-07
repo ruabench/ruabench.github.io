@@ -8,6 +8,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* arriving with an anchor, or coming back to a saved scroll position (e.g. from the leaderboard): keep the page hidden until it has jumped there, so nothing flashes */
+(function () { var back = false; try { back = sessionStorage.getItem('rua-seen') === '1' && parseFloat(sessionStorage.getItem('rua-y') || '0') > 10; } catch (e) {}
+  if ((location.hash && location.hash !== '#top') || back) { var h = document.documentElement; h.classList.add('jump'); setTimeout(function () { h.classList.remove('jump'); }, 1500); } })();</script>
+<style>html.jump body { opacity: 0; } html.jumped body { transition: opacity .25s ease; }</style>
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="css/site.css?v=1207a">
@@ -295,7 +299,7 @@ window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEac
 <script src="js/media.js?v=1207a"></script>
 <script src="js/reel.js?v=1206b"></script>
 <script src="js/footage.js?v=1206a"></script>
-<script src="js/intro.js?v=1206e"></script>
+<script src="js/intro.js?v=1207b"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/timing.js?v=1206d"></script>
 <script src="js/library.js?v=1206a"></script>

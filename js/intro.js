@@ -430,12 +430,23 @@
   /* ---------- start ---------- */
   placeTiles();
   paintTiles(0, true);
+  // show the page once it sits where it should (the head script hid it); a short wait lets smooth-scroll settle
+  const reveal = () => setTimeout(() => { const h = document.documentElement; h.classList.add('jumped'); h.classList.remove('jump'); }, 140);
   if (skipWelcome) {
     ss('rua-seen', '1');
     if (seen && backY > 10 && !location.hash) {          // returning from another page: land where we left
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, backY)));
+      requestAnimationFrame(() => requestAnimationFrame(() => { scrollTo(0, backY); reveal(); }));
     }
+    const target = location.hash && location.hash !== '#top' && document.querySelector(location.hash);
+    if (target) {                                         // arriving with an anchor: jump there before the page is shown
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 10);
+        reveal();
+      }));
+    }
+    else if (!(seen && backY > 10 && !location.hash)) reveal();   // nothing to jump to: never leave the page hidden
     root.classList.add('no-delay');
     logoStill();
     film.classList.add('is-gone'); fcv.width = fcv.height = 1;
