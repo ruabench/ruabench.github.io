@@ -292,8 +292,7 @@
   document.querySelectorAll('[data-glyph]').forEach(host => {
     const fig = document.createElement('figure'); fig.className = 'glyph'; fig.setAttribute('aria-hidden', 'true');
     const what = GLYPHS[host.dataset.glyph]?.what || '';
-    fig.innerHTML = '<div class="glyph-screen"></div><figcaption><div class="g-row"><span class="g-t">t = 0.00</span><span class="g-eq">' + tex(String.raw`x_t = (1-t)\,x_0 + t\,x_1`) + '</span><span class="g-state"></span></div>'
-      + `<div class="g-what"><span>${tex('x_1')}</span>${what}</div></figcaption>`;
+    fig.innerHTML = '<div class="glyph-screen"></div>';   // no caption: the glyph speaks for itself
     host.appendChild(fig);
     items.push(Flow(fig, host.dataset.glyph, 4000 + 131 * seedN++));
   });
