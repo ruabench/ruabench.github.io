@@ -72,23 +72,41 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 <button id="back">← Sessions</button>
 </div>
 <script>
-// Results as reported 2026-12-04 (Feishu). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
+// Results as reported 2026-12-07 (Feishu). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S=[{k:'offline',n:'OFFLINE',r:'ρ = 0',d:'Sim pauses while the policy thinks'},{k:'slow',n:'ONLINE-SLOW',r:'ρ = 1/8',d:'World moves at 1/8 speed while it thinks'},{k:'medium',n:'ONLINE-MEDIUM',r:'ρ = 1/4',d:'World moves at 1/4 speed while it thinks'},{k:'rt',n:'REAL-TIME',r:'ρ = 1',d:'World never waits'}];
 const E=[{k:'sg',n:'Single-arm gripper',s:'1× GRIPPER'},{k:'bg',n:'Bimanual gripper',s:'2× GRIPPER'},{k:'sd',n:'Single-arm hand',s:'1× HAND'},{k:'bd',n:'Bimanual hand',s:'2× HAND'}];
 const M=[
  {id:'OPENAI',n:'GPT-6.2 Astra',f:'Tool-using agent',l:'openai.svg',c:'#ffffff',r:{
    sg:[[13.81,29.78],[8.41,22.61],[9.21,23.64],[2.22,10.76]],
-   bg:[null,[1.85,4.31],['run',96.7],['run',0]],
-   sd:[[0,3.08],[0,2.29],['run',17.5],['run',0]],
-   bd:[[0,7.63],[0,5.28],['run',80.0],['run',0]]}},
+   bg:[[4.12,16.06],[1.85,7.59],[0.37,4.19],[0,1.89]],
+   sd:[[6.09,14.43],[0,5.29],[0,5.54],['run',26.7]],
+   bd:[[1.33,10.17],[0,6.04],[0,5.08],[0,0]]}},
  {id:'DEEPSEEK',n:'DeepSeek-V4.1-Flash',f:'Tool-using agent',l:'deepseek.svg',c:'#4d6bfe',r:{
-   sg:[[1.27,4.43],[0.79,3.96],[0.48,2.90],null],
-   bg:[['run',63],null,null,null],sd:[['run',53.3],null,null,null],bd:[['run',70.7],null,null,null]}},
- {id:'PI',n:'π0.5',f:'Vision-language-action',l:'pi.png',c:'#8d9096',r:{sg:[[6,17.44],null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
- {id:'NVIDIA',n:'GR00T N1.7',f:'Vision-language-action',l:'nvidia.svg',c:'#76b900',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
- {id:'ANTHROPIC',n:'Claude Opus 5.5',f:'Tool-using agent',l:'anthropic.svg',c:'#d97757',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},
- {id:'MINIMAX',n:'MiniMax-M4',f:'Tool-using agent',l:'minimax.png',c:'#e41681',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},   // 12-05 added (released 2026-12-03), no runs yet
+   sg:[[1.27,4.43],[0.79,3.96],[0.48,2.9],[0,1.29]],
+   bg:[['run',63],null,null,null],
+   sd:[['run',53.3],null,null,null],
+   bd:[['run',70.7],null,null,null]}},
+ {id:'PI',n:'π0.5',f:'Vision-language-action',l:'pi.png',c:'#8d9096',r:{
+   sg:[[6.0,17.44],[6.41,17.49],[4.61,16.84],[5.7,15.81]],
+   bg:[[8.18,23.08],[7.41,22.61],[6.3,21.28],[5.12,18.49]],
+   sd:[null,null,null,null],
+   bd:[null,null,null,null]}},
+ {id:'NVIDIA',n:'GR00T N1.7',f:'Vision-language-action',l:'nvidia.svg',c:'#76b900',r:{
+   sg:[[1.27,6.63],[1.59,7.07],[1.75,6.92],[1.11,6.36]],
+   bg:[null,null,null,null],
+   sd:[null,null,null,null],
+   bd:[null,null,null,null]}},
+ {id:'ANTHROPIC',n:'Claude Opus 5.5',f:'Tool-using agent',l:'anthropic.svg',c:'#d97757',r:{
+   sg:[[2.44,16.98],[0,10.98],[2.44,10.39],['run',28.6]],
+   bg:[[0,4.72],[11.11,16.94],[0,6.61],['run',61.1]],
+   sd:[[0,1.25],[0,7.5],[0,0],['run',0]],
+   bd:[[0,2.6],[0,2.0],[0,2.0],['run',60]]}},
+ {id:'MINIMAX',n:'MiniMax-M4',f:'Tool-using agent',l:'minimax.png',c:'#e41681',r:{
+   sg:[[2.22,10.32],[1.43,6.32],[0.48,4.5],[0.63,2.51]],
+   bg:[['run',81.9],null,null,null],
+   sd:[[0,3.06],[0,2.44],[0,1.57],['run',35.8]],
+   bd:[['run',96],null,null,null]}},   // 12-05 added (released 2026-12-03); 12-07 first results
  {id:'QWEN',n:'Qwen4-35B-A3B',f:'Tool-using agent',l:'qwen.svg',c:'#615ced',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},          // 12-05 added (released 2026-12-04), no runs yet
 ];
 let si=3,ei=0;const $=id=>document.getElementById(id),st=$('stage');
