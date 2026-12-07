@@ -437,13 +437,13 @@ html[data-intro="wall"] .tile-vid--hero, html[data-intro="ready"] .tile-vid--her
 .cl-card .cl-name { flex-basis: 100%; font: 500 clamp(13px, 1.25vw, 17px)/1.3 var(--body); color: #fff; }
 .cl-plus { position: absolute; left: 50%; top: 50%; z-index: 3; font: 300 clamp(40px, 5vw, 72px)/1 var(--display); color: var(--ink); transform: translate(-50%, -54%) scale(.4); opacity: 0; pointer-events: none; text-shadow: 0 0 40px rgba(0,0,0,.8); }
 .cl-c { position: absolute; inset: 0; z-index: 4; margin: 0; border-radius: 16px; overflow: hidden; clip-path: inset(0 50% 0 50% round 16px); visibility: hidden;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(90deg, var(--ok), var(--alt)) border-box; border: 2px solid transparent; }
+  background: #000; border: 2px solid var(--time); }
 .cl-c.is-vert { clip-path: inset(50% 0 50% 0 round 16px); }
 .cl-c .cl-screen { inset: 0; }
 .cl-over { position: absolute; inset: auto 0 0 0; padding: clamp(18px, 3vw, 40px); background: linear-gradient(transparent, rgba(0,0,0,.55) 30%, rgba(0,0,0,.85)); color: #fff; }
 .cl-over > * { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
 .cl-over > .is-in { opacity: 1; transform: none; }
-.cl-tag--c { color: #fff; background: linear-gradient(90deg, color-mix(in srgb, var(--ok) 70%, transparent), color-mix(in srgb, var(--alt) 70%, transparent)); }
+.cl-tag--c { color: var(--night); background: var(--time); }
 .cl-title { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .cl-title .cl-id { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: rgba(255,255,255,.65); }
 .cl-title .cl-name { margin: 0; font: var(--display-w) clamp(24px, 3.4vw, 50px)/1.05 var(--display); letter-spacing: -.02em; }
