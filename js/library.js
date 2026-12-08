@@ -7,7 +7,7 @@
   const GROUPS = window.RONDO_GROUPS || [];
   const items = GROUPS.flatMap(G => G.secs.flatMap(sec => sec.items.filter(it => it.v && M[G.dir + it.id] && M[G.dir + it.id].dur).map(it => {
     const d = G.dir + it.id, m = M[d];
-    return { d, g: G.k, gname: G.name, no: it.no, id: it.id, name: it.name, held: sec.name === 'Composite', dur: m.dur, close: false, wrist: !!m.wrist };   // old close-ups are 6 s clips from earlier runs: off
+    return { d, g: G.k, gname: G.name, no: it.no, id: it.id, name: it.name, held: sec.name === 'Composite', dur: m.dur, close: false, wrist: m.wrist === true ? 2 : (+m.wrist || 0) };   // old close-ups are 6 s clips from earlier runs: off
   })));
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`.replace(/:60$/, ':59');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -97,7 +97,8 @@
     pl.querySelector('.pl-name').textContent = it.name;
     const V = [['md', 'Scene camera']];
     if (it.close) V.push(['close', 'Close-up']);
-    if (it.wrist) V.push(['wl', 'Left wrist'], ['wr', 'Right wrist']);
+    if (it.wrist === 2) V.push(['wl', 'Left wrist'], ['wr', 'Right wrist']);
+    else if (it.wrist === 1) V.push(['w', 'Wrist']);
     views.innerHTML = V.length > 1 ? V.map(([key, txt]) => `<button class="chip-btn${k === key ? ' is-on' : ''}" data-k="${key}" type="button">${txt}</button>`).join('') : '';
     pl.querySelector('.pl-count').textContent = `${i + 1} / ${items.length}`;
     vid.poster = F.poster(it.d);
@@ -194,7 +195,7 @@
       if (!t) return;
       cap.querySelector('b').textContent = label(t.it);
       cap.querySelector('span').textContent = t.it.name;
-      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '') + (t.it.wrist ? ' · + wrist cams' : '');
+      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '') + (t.it.wrist === 2 ? ' · + wrist cams' : t.it.wrist === 1 ? ' · + wrist cam' : '');
     }
     function play(t) {
       if (!t.vid) { t.vid = F.video(t.it.d, 'sm', ''); t.a.querySelector('.rt-f').insertBefore(t.vid, t.a.querySelector('.rt-dur')); t.vid.addEventListener('playing', () => t.vid.classList.add('on')); }
