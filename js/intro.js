@@ -114,12 +114,43 @@
     for (const t of tiles) {
       const x = (t.c - 3) * (tileW + gap) - tileW / 2;
       const y = yTop + mod(t.r * S + phase[t.c] + drift[t.c] * S, Ltot);
+      t.y = y;
       t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    }
+    cull();
+  }
+  /* 12-09 fix "black flicker on the wall": with the 56° tilt the lower end of the tile band comes toward the viewer
+     and passes the 1300 px perspective plane (8–28 tiles behind the camera at common screen sizes). Those tiles are
+     below the screen anyway, but the GPU compositor still draws them as huge quads and they flash black; they also
+     won the play slots in pickPlaying (huge bounding boxes). Hide every tile whose top edge is below the screen. */
+  let camNow = null, PERSP = 1300, POY = .32;
+  function readStage() {
+    const cs = getComputedStyle(stageEl);
+    PERSP = parseFloat(cs.perspective) || 1300;
+    const o = (cs.perspectiveOrigin || '').split(' ')[1];
+    POY = o && o.endsWith('%') ? parseFloat(o) / 100 : (o ? parseFloat(o) / (stageEl.clientHeight || vh) : .32);
+  }
+  readStage();
+  function cutoffU(cam) {                 // wall-local y (after the -fy shift) that projects onto the screen's bottom edge
+    const th = cam.tilt * Math.PI / 180, sn = Math.sin(th), cs = Math.cos(th);
+    if (sn < 1e-3) return Infinity;
+    const H = stageEl.clientHeight || vh, oy = POY * H;
+    return (H / 2) * PERSP / (cam.zoom * cs * PERSP + (H - oy) * sn);
+  }
+  function cull() {
+    if (!camNow) return;
+    const u0 = cutoffU(camNow), fy = camNow.fy || 0;
+    for (const t of tiles) {
+      if (t.y === undefined) continue;
+      const hide = t.y - fy > u0 + 2;
+      if (hide !== !!t.culled) { t.culled = hide; t.el.style.visibility = hide ? 'hidden' : ''; if (hide && t.vid) F.pause(t.vid); }
     }
   }
 
   /* ---------- camera ---------- */
   function apply(cam) {
+    const moved = !camNow || camNow.tilt !== cam.tilt || camNow.zoom !== cam.zoom || camNow.fy !== cam.fy;
+    camNow = cam; if (moved) cull();
     wall.style.transform =
       `translate3d(${(cam.sx || 0).toFixed(2)}px, ${(cam.sy || 0).toFixed(2)}px, 0) scale(${cam.zoom.toFixed(5)}) ` +
       `rotateX(${cam.tilt.toFixed(3)}deg) rotateY(${(cam.pan || 0).toFixed(3)}deg) translate3d(${(-cam.fx).toFixed(2)}px, ${(-cam.fy).toFixed(2)}px, 0)`;
@@ -419,6 +450,7 @@
     if (phaseName === 'welcome' || window.scrollY > vh * 1.1 || document.hidden) { vtiles.forEach(t => F.pause(t.vid)); return; }
     const cx = vw / 2, cy = vh * .5, vis = [];
     for (const t of vtiles) {
+      if (t.culled) { F.pause(t.vid); continue; }
       const b = t.el.getBoundingClientRect();
       if (b.right < 0 || b.left > vw || b.bottom < 0 || b.top > vh || b.width < 40) { F.pause(t.vid); continue; }
       vis.push([Math.hypot((b.left + b.right) / 2 - cx, (b.top + b.bottom) / 2 - cy) / Math.sqrt(b.width), t]);
@@ -472,7 +504,7 @@
 
   addEventListener('scroll', () => { lastScroll = performance.now() + AT; run(); if (window.scrollY > vh * 1.1) pickPlaying(0, true); }, { passive: true });
   addEventListener('resize', () => {
-    measure(); applySizes(); placeTiles();
+    measure(); applySizes(); readStage(); placeTiles();
     if (phaseName !== 'ready') sizeFilm();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
