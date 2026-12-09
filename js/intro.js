@@ -220,7 +220,7 @@
     reel = document.createElement('video');
     reel.className = 'film-vid'; reel.muted = true; reel.playsInline = true; reel.preload = 'auto';
     reel.setAttribute('muted', ''); reel.setAttribute('playsinline', '');
-    reel.poster = 'media/reel-first.jpg';
+    reel.poster = 'media/reel-first.jpg?v=1209a';
     film.appendChild(reel);
     if (elTicks) elTicks.innerHTML = REEL.cuts.map(c => `<i style="flex:${(REEL.cuts[REEL.cuts.indexOf(c) + 1]?.t ?? REEL.dur) - c.t}"></i>`).join('');
     reel.addEventListener('playing', () => { reelStarted = true; }, { once: true });
@@ -229,7 +229,7 @@
   }
   /* The reel is always the 1440p cut. It is downloaded completely before it starts, so it can never stall
      mid-shot on a slow link; meanwhile the first frame is on screen with a progress bar. */
-  const REEL_SRC = 'media/reel.mp4?v=1206b';
+  const REEL_SRC = 'media/reel.mp4?v=1209a';
   function reelFail() {                                  // cannot be loaded or played at all: go straight to the wall
     if (phaseName !== 'welcome') return;
     elLoad && elLoad.classList.remove('is-on');

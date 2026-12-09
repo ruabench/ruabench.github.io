@@ -351,7 +351,7 @@ html.static *, html.static *::before { transition: none !important; }
 }
 
 /* opening shot: its own layer, shrinks onto the hero tile (never scaled above ~1) */
-.film { position: absolute; z-index: 1; overflow: hidden; transform-origin: 0 0; background: var(--tile) url(../media/reel-first.jpg) center / cover no-repeat; will-change: transform; pointer-events: none; }
+.film { position: absolute; z-index: 1; overflow: hidden; transform-origin: 0 0; background: var(--tile) url(../media/reel-first.jpg?v=1209a) center / cover no-repeat; will-change: transform; pointer-events: none; }
 .film canvas { display: block; width: 100%; height: 100%; }
 .film.is-gone { visibility: hidden; }
 .tile-vid { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; background: var(--tile); }
@@ -514,7 +514,7 @@ html[data-intro="wall"] .tile-vid--hero, html[data-intro="ready"] .tile-vid--her
 @keyframes flash { from { opacity: .28; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .reel-cap span, .reel-flash.go { animation: none; } }
 /* first frame of the reel as a no-JS backdrop, so the opening never starts on black */
-html[data-intro="welcome"] .intro { background: #000 url(../media/reel-first.jpg) center / cover no-repeat; }
+html[data-intro="welcome"] .intro { background: #000 url(../media/reel-first.jpg?v=1209a) center / cover no-repeat; }
 
 /* ================= themes =================
    classic = the first preview (black + amber). exam / signal / paper = candidates. */
