@@ -32,7 +32,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .row.nr .pos{background:#3a3a44;color:#c9c9d2;font-size:1.2cqw}
 .bar{width:.45cqw;background:var(--c)}
 .logo{width:6.8cqw;background:#fff;display:grid;place-items:center}
-.logo img{display:block;max-width:5.6cqw;max-height:2.3cqw}
+.logo img{display:block;width:var(--lw,4cqw);height:auto}
 .name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
 .v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
 .v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
@@ -63,19 +63,22 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 </style></head><body>
 <div class="stage" id="stage">
 <a id="home" href="../#results">← RUABench</a>
-<video class="bg" data-s="offline" poster="session/offline.jpg" src="video/offline.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="slow" poster="session/slow.jpg" src="video/slow.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="medium" poster="session/medium.jpg" src="video/medium.mp4" muted playsinline preload="metadata"></video><video class="bg" data-s="rt" poster="session/rt.jpg" src="video/rt.mp4" muted playsinline preload="metadata"></video>
+<video class="bg" data-s="offline" poster="session/offline.jpg?v=1209b" src="video/offline.mp4?v=1209b" muted playsinline preload="metadata"></video><video class="bg" data-s="slow" poster="session/slow.jpg?v=1209b" src="video/slow.mp4?v=1209b" muted playsinline preload="metadata"></video><video class="bg" data-s="medium" poster="session/medium.jpg?v=1209b" src="video/medium.mp4?v=1209b" muted playsinline preload="metadata"></video><video class="bg" data-s="rt" poster="session/rt.jpg?v=1209b" src="video/rt.mp4?v=1209b" muted playsinline preload="metadata"></video>
 <div class="sessions" role="tablist" id="ses"></div>
-<div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hrho"></small></div><div class="emb" id="emb"></div>
+<div class="tower" id="tower"><div class="head"><span id="hname"></span></div><div class="emb" id="emb"></div>
 <div class="cols"><span>SR %</span><span>SCORE</span></div><div id="rows"></div>
-<div class="foot" id="foot"></div></div>
+</div>
 <div class="garage" id="garage" aria-hidden="true"><img id="gimg" alt=""><div class="card" id="card"><h2 id="cname"></h2><div class="fam" id="cfam"></div><div class="embn" id="cemb"></div><div class="strip" id="cstrip"></div></div></div>
 <button id="back">← Sessions</button>
 </div>
 <script>
-// Results as reported 2026-12-07 (Feishu). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
+// Results as reported 2026-12-08 (Feishu). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S=[{k:'offline',n:'OFFLINE',r:'ρ = 0',d:'Sim pauses while the policy thinks'},{k:'slow',n:'ONLINE-SLOW',r:'ρ = 1/8',d:'World moves at 1/8 speed while it thinks'},{k:'medium',n:'ONLINE-MEDIUM',r:'ρ = 1/4',d:'World moves at 1/4 speed while it thinks'},{k:'rt',n:'REAL-TIME',r:'ρ = 1',d:'World never waits'}];
+const S=[{k:'offline',n:'OFFLINE',d:'Sim pauses while the policy thinks'},{k:'slow',n:'ONLINE-SLOW',d:'World moves at 1/8 speed while it thinks'},{k:'medium',n:'ONLINE-MEDIUM',d:'World moves at 1/4 speed while it thinks'},{k:'rt',n:'REAL-TIME',d:'World never waits'}];
 const E=[{k:'sg',n:'Single-arm gripper',s:'1× GRIPPER'},{k:'bg',n:'Bimanual gripper',s:'2× GRIPPER'},{k:'sd',n:'Single-arm hand',s:'1× HAND'},{k:'bd',n:'Bimanual hand',s:'2× HAND'}];
+// one optical size for every logo: widths tuned by eye per file (ink weight and padding differ); anything new falls back to h ∝ aspect^-0.25
+const LW={'pi.png':1.45,'openai.svg':4.3,'nvidia.svg':4.9,'minimax.png':5.3,'deepseek.svg':5.1,'anthropic.svg':5.7,'qwen.svg':4.7,'zai.svg':2.5};
+const lw=im=>{const k=im.getAttribute('src').split('/').pop(),ar=im.naturalWidth/im.naturalHeight||3;im.style.setProperty('--lw',(LW[k]||Math.min(5.7,1.5*Math.pow(ar,.75))).toFixed(2)+'cqw')};
 const M=[
  {id:'OPENAI',n:'GPT-6.2 Astra',f:'Tool-using agent',l:'openai.svg',c:'#ffffff',r:{
    sg:[[13.81,29.78],[8.41,22.61],[9.21,23.64],[2.22,10.76]],
@@ -84,11 +87,11 @@ const M=[
    bd:[[1.33,10.17],[0,6.04],[0,5.08],[0,0]]}},
  {id:'DEEPSEEK',n:'DeepSeek-V4.1-Flash',f:'Tool-using agent',l:'deepseek.svg',c:'#4d6bfe',r:{
    sg:[[1.27,4.43],[0.79,3.96],[0.48,2.9],[0,1.29]],
-   bg:[['run',63],null,null,null],
-   sd:[['run',53.3],null,null,null],
-   bd:[['run',70.7],null,null,null]}},
+   bg:[['run',83.7],null,null,null],
+   sd:[[0,0.77],['run',89.2],[0,1.03],['run',46.7]],
+   bd:[[0,1.2],null,['run',90.7],null]}},
  {id:'PI',n:'π0.5',f:'Vision-language-action',l:'pi.png',c:'#8d9096',r:{
-   sg:[[6.0,17.44],[6.41,17.49],[4.61,16.84],[5.7,15.81]],
+   sg:[[5.75,17.12],[6.23,17.17],[4.49,16.43],[5.48,15.92]],
    bg:[[8.18,23.08],[7.41,22.61],[6.3,21.28],[5.12,18.49]],
    sd:[null,null,null,null],
    bd:[null,null,null,null]}},
@@ -98,43 +101,45 @@ const M=[
    sd:[null,null,null,null],
    bd:[null,null,null,null]}},
  {id:'ANTHROPIC',n:'Claude Opus 5.5',f:'Tool-using agent',l:'anthropic.svg',c:'#d97757',r:{
-   sg:[[2.44,16.98],[0,10.98],[2.44,10.39],['run',28.6]],
-   bg:[[0,4.72],[11.11,16.94],[0,6.61],['run',61.1]],
-   sd:[[0,1.25],[0,7.5],[0,0],['run',0]],
-   bd:[[0,2.6],[0,2.0],[0,2.0],['run',60]]}},
+   sg:[[2.44,16.98],[0,10.98],[2.44,10.39],[2.44,7.68]],
+   bg:[[0,4.72],[11.11,16.94],[0,6.61],[0,5.83]],
+   sd:[[0,1.25],[0,7.5],[0,0],[0,3.12]],
+   bd:[[0,2.6],[0,2.0],[0,2.0],[0,0]]}},
  {id:'MINIMAX',n:'MiniMax-M4',f:'Tool-using agent',l:'minimax.png',c:'#e41681',r:{
    sg:[[2.22,10.32],[1.43,6.32],[0.48,4.5],[0.63,2.51]],
-   bg:[['run',81.9],null,null,null],
-   sd:[[0,3.06],[0,2.44],[0,1.57],['run',35.8]],
-   bd:[['run',96],null,null,null]}},   // 12-05 added (released 2026-12-03); 12-07 first results
+   bg:[['run',88.9],['run',57],['run',18.1],['run',56.7]],
+   sd:[[0,3.06],[0,2.44],[0,1.57],['run',44.2]],
+   bd:[[0,7.4],['run',92],[0,3.93],[0,0]]}},   // 12-05 added (released 2026-12-03); 12-07 first results
  {id:'QWEN',n:'Qwen4-35B-A3B',f:'Tool-using agent',l:'qwen.svg',c:'#615ced',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},          // 12-05 added (released 2026-12-04), no runs yet
+ {id:'GLM',n:'GLM-5.4',f:'Tool-using agent',l:'zai.svg',c:'#3859ff',r:{sg:[null,null,null,null],bg:[null,null,null,null],sd:[null,null,null,null],bd:[null,null,null,null]}},          // 12-08 added (Z.ai, released 2026-11-23), no runs yet
 ];
 let si=3,ei=0;const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>x&&x[0]!=='run';
 const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='run'?`<div class="st">RUNNING ${x[1]}%</div>`:'';
-$('ses').innerHTML=S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b><span>${s.r}</span></button>`).join('');
+$('ses').innerHTML=S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b></button>`).join('');
 $('emb').innerHTML=E.map((e,i)=>`<button data-i="${i}" title="${e.n}">${e.s}</button>`).join('');
-/* 12-05b: the camera move plays ONCE per page load (first session shown). Every other session
-   is pre-seeked to its last frame, so switching sessions never replays anything.
+/* 12-05b: the camera move plays ONCE per page load (first session shown).
+   12-09: every other switch shows a still <img> of the session's final frame (= its poster) instead of
+   seeking a <video> to the end -- browsers kept showing frame 0 (the close-up) while/if the seek never landed.
    Switching embodiment never touches the video; the rows slide in only on first paint. */
 let played=false,curK=null,drawn=false;
-function toEnd(b){const go=()=>{try{b.currentTime=Math.max(0,b.duration-.04)}catch(_){}};b.readyState>=1?go():b.addEventListener('loadedmetadata',go,{once:true})}
-function showBg(k){document.querySelectorAll('.bg').forEach(b=>{const on=b.dataset.s===k;b.classList.toggle('on',on);
-  if(!on){b.pause();if(!(b.duration-b.currentTime<.1))setTimeout(()=>{if(!b.classList.contains('on'))toEnd(b)},800);return}
-  if(!RM&&!played){played=true;try{b.currentTime=0}catch(_){}b.play().catch(()=>toEnd(b))}else{b.pause();toEnd(b)}})}
+document.querySelectorAll('video.bg').forEach(v=>{const i=new Image();i.className='bg still';i.alt='';i.dataset.s=v.dataset.s;i.src=v.getAttribute('poster');v.after(i)});
+function showBg(k){let vid=false;
+  if(!RM&&!played){const v=document.querySelector(`video.bg[data-s="${k}"]`);played=true;vid=true;
+    try{v.currentTime=0}catch(_){}v.play().catch(()=>{v.classList.remove('on');document.querySelector(`img.bg[data-s="${k}"]`).classList.add('on')})}
+  document.querySelectorAll('.bg').forEach(b=>{const on=b.dataset.s===k&&(b.tagName==='VIDEO')===vid;b.classList.toggle('on',on);if(b.tagName==='VIDEO'&&!on)b.pause()})}
 function draw(){
   const s=S[si],e=E[ei];
   if(s.k!==curK){curK=s.k;showBg(s.k)}
   document.querySelectorAll('.ses').forEach((b,i)=>b.setAttribute('aria-selected',i===si));
   document.querySelectorAll('.emb button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ei));
-  $('hname').textContent=s.n;$('hrho').textContent=s.r;
+  $('hname').textContent=s.n;
   const L=M.map((m,i)=>({m,i,x:m.r[e.k][si]})).sort((a,b)=>(done(b.x)-done(a.x))||(done(a.x)?b.x[1]-a.x[1]:a.i-b.i));
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
-  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
-  $('foot').innerHTML=`${s.d} · ${e.n}`;
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
 }
-function open_(mi){const m=M[mi],e=E[ei];$('gimg').src='garage/'+m.id+'.jpg';$('garage').style.setProperty('--c',m.c);
+function open_(mi){const m=M[mi],e=E[ei];$('gimg').src='garage/'+m.id+'.jpg?v=1209b';$('garage').style.setProperty('--c',m.c);
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=e.n+' · all four sessions';
   $('cstrip').innerHTML=S.map((s,i)=>{const x=m.r[e.k][i];return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(1):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(1)+'%':!x?'not yet run':'running '+x[1]+'%'}</i></div>`}).join('');
   st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
@@ -144,6 +149,6 @@ $('emb').onclick=ev=>{const b=ev.target.closest('button');if(b){ei=+b.dataset.i;
 $('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
 $('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
 $('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
-M.forEach(m=>{const p=new Image();p.src='garage/'+m.id+'.jpg'});
+M.forEach(m=>{const p=new Image();p.src='garage/'+m.id+'.jpg?v=1209b'});
 const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');draw();if(q.has('m'))open_(+q.get('m'));
 </script></body></html>
