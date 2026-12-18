@@ -173,7 +173,7 @@ const PAPER={
 const paperv=(m,ss,es)=>{const t=PAPER[es.join()],r=t&&t[m.id];if(!r)return null;const j=ss.length===4?0:ss.length===1?ss[0]+1:-1;return r[j]||null};
 function agg(m,ss,es){es=es||esel();
   /* 12-18 (user): Skydive goes on the board with its current numbers (mean over the tasks it has run), no more 2/73 */
-  if(m.cua){const T=m.cua.filter(t=>es.includes(t.k));if(!T.length)return null;let a=0,b=0;for(const t of T)for(const s of ss){a+=t.r[s][0];b+=t.r[s][1]}const n=T.length*ss.length;return[a/n,b/n]}
+  if(m.cua){if(es.length>1)return null;/* 12-18 (user): Skydive only on its own embodiment boards, not on ALL */const T=m.cua.filter(t=>es.includes(t.k));if(!T.length)return null;let a=0,b=0;for(const t of T)for(const s of ss){a+=t.r[s][0];b+=t.r[s][1]}const n=T.length*ss.length;return[a/n,b/n]}
   {const v=paperv(m,ss,es);if(v)return v.slice()}const N=ntasks(es);let w=0,a=0,b=0,any=false;
   for(const k of es)for(const s of ss){const x=m.r[k][s];if(x)any=true;if(done(x)){w+=W[k];a+=W[k]*x[0];b+=W[k]*x[1]}}
   if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
