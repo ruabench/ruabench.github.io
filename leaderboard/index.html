@@ -171,7 +171,10 @@ const PAPER={
                 DEEPSEEK:[[0.37,2.87],[0.73,3.75],[0.46,3.59],[0.27,2.59],[0,1.54]]},
  'sg':{OPENAI:[[8.41,21.89]],ANTHROPIC:[[8.33,19.25]],MINIMAX:[[1.19,6.12]],QWEN:[[1.47,6.44]],GLM:[[0.75,3.63]],DEEPSEEK:[[0.63,3.31]]}};
 const paperv=(m,ss,es)=>{const t=PAPER[es.join()],r=t&&t[m.id];if(!r)return null;const j=ss.length===4?0:ss.length===1?ss[0]+1:-1;return r[j]||null};
-function agg(m,ss,es){es=es||esel();{const v=paperv(m,ss,es);if(v)return v.slice()}const N=ntasks(es);let w=0,a=0,b=0,any=false;
+function agg(m,ss,es){es=es||esel();
+  /* 12-18 (user): Skydive goes on the board with its current numbers (mean over the tasks it has run), no more 2/73 */
+  if(m.cua){const T=m.cua.filter(t=>es.includes(t.k));if(!T.length)return null;let a=0,b=0;for(const t of T)for(const s of ss){a+=t.r[s][0];b+=t.r[s][1]}const n=T.length*ss.length;return[a/n,b/n]}
+  {const v=paperv(m,ss,es);if(v)return v.slice()}const N=ntasks(es);let w=0,a=0,b=0,any=false;
   for(const k of es)for(const s of ss){const x=m.r[k][s];if(x)any=true;if(done(x)){w+=W[k];a+=W[k]*x[0];b+=W[k]*x[1]}}
   if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>!!x&&typeof x[0]==='number';
@@ -199,14 +202,12 @@ function draw(){
   const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||b.x[0]-a.x[0]||a.i-b.i);
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
-  const CU=M.map((m,i)=>({m,i,n:m.cua?m.cua.filter(t=>es.includes(t.k)).length:0})).filter(o=>o.n);
-  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sr">${x[0].toFixed(2)}</div><div class="v">${x[1].toFixed(2)}</div>`:stat(x)}</div>`}).join('')
-    +CU.map(({m,i,n},j)=>`<div class="row nr" role="button" tabindex="0" data-m="${i}" style="--i:${L.length+j};--c:${m.c}"><div class="pos">–</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1217b" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div><div class="st" style="width:10.4cqw">${n}/${N} TASKS</div></div>`).join('');
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sr">${x[0].toFixed(2)}</div><div class="v">${x[1].toFixed(2)}</div>`:stat(x)}</div>`}).join('');
 }
 function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
   if(m.cua){const T=m.cua.filter(t=>esel().includes(t.k)),mean=(i,j)=>T.reduce((a,t)=>a+t.r[i][j],0)/T.length;
     $('cname').textContent=m.n;$('cfam').textContent=m.f;
-    $('cemb').textContent=`${T.map(t=>t.n).join(' + ')} · ${T.length} of ${ntasks(esel())} tasks · preliminary, 6–7 episodes per mode`;
+    $('cemb').textContent=`${T.map(t=>t.n).join(' + ')} · preliminary, 6–7 episodes per mode`;
     $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,1).toFixed(2)}</b><i>SR ${mean(i,0).toFixed(2)}%</i></div>`).join('');
     st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus();return}
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
