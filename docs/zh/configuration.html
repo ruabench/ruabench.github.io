@@ -378,7 +378,7 @@
 <div class="codebox"><div class="codebar"><span>Bash · 打印合并配置</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span></code></pre></div>
 <h2 id="offline-and-realtime-settings"><a aria-hidden="true" class="anchor" href="#offline-and-realtime-settings">#</a>离线与实时运行配置</h2>
 <p>四种时间档位的倍率与实时阈值见<a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a>。单集评测默认离线，通过 <code>--mode realtime</code> 或 <code>--difficulty low|medium|realtime</code> 切换在线档位；套件评测通过 <code>--speeds offline,low,medium,realtime</code> 指定档位。在线评测时，建议将策略地址设为同端口 <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code>，以二进制图像帧免去 PNG/base64 编解码开销。</p>
-<p><strong>默认渲染配置（按模式自动切换，常规评测无需手动修改）</strong>：</p>
+<p><strong>默认渲染配置（按模式自动切换，无需手动修改）</strong>：</p>
 <div class="table-wrap"><table aria-label="模式与任务类型 默认渲染 YAML 核心设置" class="data"><thead><tr><th scope="col">模式与任务类型</th><th scope="col">默认渲染 YAML</th><th scope="col">核心设置</th></tr></thead><tbody>
 <tr><td>离线模式（全部任务）</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>画质优先：DLAA，开启反射、全局光照与半透明。</td></tr>
 <tr><td>实时 · 单臂任务（42 项夹爪、8 项灵巧手）</td><td><code>ruabench/configs/rendering/realtime_single.yaml</code></td><td>性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，<strong>开启环境光遮蔽（AO）</strong>。</td></tr>
@@ -411,7 +411,7 @@
 <tr><td>双臂夹爪</td><td><code>dual_arx5_gripper</code></td><td>18</td></tr>
 <tr><td>双臂灵巧手</td><td><code>dual_arx5_sharpa</code></td><td>5</td></tr>
 </tbody></table></div>
-<p>请在<a href="task-id-map.html">任务 ID 与名称对照表</a>中选择与本体对应的任务 ID。按任务 ID 运行单集 <code>eval</code> 时，如需指定适配器支持的非默认本体，请传入 <code>--embodiment</code>（例如 <code>--embodiment dual_arx5_gripper</code>）。</p>
+<p>请在<a href="task-id-map.html">任务 ID 与名称对照表</a>中选择与本体对应的任务 ID。按任务 ID 运行单集 <code>eval</code> 时会自动推断任务原生本体；仅在覆写本体（例如镜像运行 <code>fr3_sharpa</code>）时传入 <code>--embodiment</code>。</p>
 <h2 id="configuration-use-a-frozen-layout"><a aria-hidden="true" class="anchor" href="#configuration-use-a-frozen-layout">#</a>使用固定布局</h2>
 <p>单集评测通过 <code>--layout</code> 指向已保存的 <code>eval_layout.json</code>。布局已固定任务、场景与种子，因此省略 <code>--task</code>、<code>--scene</code> 和 <code>--seed</code>。<a href="evaluation-protocol.html#quick-evaluation">在同一布局下对比不同时间模式</a>时，请分别写入新的输出目录。批量评测请使用<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">完整套件评测</a>。</p>
 <h2 id="cli-reference"><a aria-hidden="true" class="anchor" href="#cli-reference">#</a>命令行参数速查</h2>
@@ -425,7 +425,7 @@
 <div class="codebox"><div class="codebar"><span>Bash · 查看子命令帮助</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench list <span class="tok-option">--help</span>
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--help</span>
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 <span class="tok-option">--help</span>
-<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 <span class="tok-option">--suite</span> <span class="tok-option">--help</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 <span class="tok-option">--suite</span> DIR <span class="tok-option">--help</span>
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench metrics <span class="tok-option">--help</span></code></pre></div>
 <details class="setup-notes command-options" data-jump="" id="cli-eval" open=""><summary>单集评测 · eval</summary><div class="table-wrap" tabindex="0"><table aria-label="单集评测 · eval" class="data guide-table flag-table"><thead><tr><th scope="col">参数</th><th scope="col">用法</th></tr></thead><tbody>
 <tr><th scope="row"><code>KIND POLICY</code> / <code>--spec MODULE</code></th><td data-label="用法">指定内置适配器（如 <code>vla pi05</code>、<code>vla gr00t</code>、<code>vla pi05-wave01</code>、<code>vla gr00t-wave01</code>、<code>wam fastwam</code>、<code>agent rpent</code>），或传入定义 <code>SPEC</code> 的模块。</td></tr>
@@ -450,12 +450,12 @@
 <tr><th scope="row"><code>--difficulty custom</code> · <code>--time-scale</code></th><td data-label="用法">自定义仿真倍率，仅用于本地诊断；正式对比请使用四档官方模式。</td></tr>
 </tbody></table></div></details>
 <details class="setup-notes command-options" data-jump="" id="cli-suite"><summary>固定套件 · eval --suite</summary><div class="table-wrap" tabindex="0"><table aria-label="固定套件 · eval --suite" class="data guide-table flag-table"><thead><tr><th scope="col">参数</th><th scope="col">用法</th></tr></thead><tbody>
-<tr><th scope="row"><code>--suite [DIR_OR_SHA]</code></th><td data-label="用法">不传值时使用默认固定套件。也可传入 40 位布局版本 SHA，或包含 <code>version.json</code> 与本体清单的本地目录。</td></tr>
-<tr><th scope="row"><code>--embodiment</code></th><td data-label="用法">选择本体赛道：<code>panda_gripper</code>、<code>fr3_sharpa</code>、<code>dual_arx5_gripper</code> 或 <code>dual_arx5_sharpa</code>。</td></tr>
+<tr><th scope="row"><code>--suite DIR</code></th><td data-label="用法">目录中应包含 <code>version.json</code>、<code>embodiments/&lt;embodiment&gt;/manifest.json</code> 和清单中列出的布局文件。文件路径相对于清单所在的目录。</td></tr>
+<tr><th scope="row"><code>--embodiment</code></th><td data-label="用法">选择本体赛道：<code>panda_gripper</code>、<code>fr3_sharpa</code>、<code>dual_arx5_gripper</code> 或 <code>dual_arx5_sharpa</code>（按所选任务自动推断，否则默认 <code>panda_gripper</code>）。</td></tr>
 <tr><th scope="row"><code>--speeds</code></th><td data-label="用法">逗号分隔时间档位，例如 <code>offline,low,medium,realtime</code>（默认 <code>offline</code>）。</td></tr>
 <tr><th scope="row"><code>--endpoint URL</code> · <code>--port PORT</code> · <code>--checkpoint TAG</code></th><td data-label="用法">指定策略服务地址或端口和权重标识。π₀.₅、GR00T（含 Wave01 版本）及 FastWAM 在运行与汇总套件时均须传入相同的 <code>--checkpoint</code> 标识，权重由服务端加载。</td></tr>
 <tr><th scope="row"><code>--output DIR</code> · <code>--gpu N</code></th><td data-label="用法">指定套件输出根目录和渲染 GPU 物理编号（默认 0）。同目录重跑时仅跳过身份匹配且通过校验的已完成试验。</td></tr>
-<tr><th scope="row"><code>--asset-root DIR</code> · <code>--cache DIR</code></th><td data-label="用法">远程套件默认缓存到 <code>~/.cache/ruabench</code>。使用本地布局运行或预检时，用 <code>--asset-root</code> 指定已有资产，或用 <code>--cache</code> 指定下载缓存。</td></tr>
+<tr><th scope="row"><code>--asset-root DIR</code> · <code>--cache DIR</code></th><td data-label="用法">资产依次按 <code>--asset-root</code> → <code>RUABENCH_USD_ASSETS</code> → 本地 <code>./assets</code>（未显式传 <code>--cache</code> 时）→ 从 Hugging Face 下载至 <code>--cache</code>（默认 <code>~/.cache/ruabench</code>）解析。</td></tr>
 <tr><th scope="row"><code>--tasks</code> · <code>--scene</code> · <code>--layout-index</code></th><td data-label="用法">可重复指定任务编号、场景或布局索引（0–4），仅评测所选子集。</td></tr>
 <tr><th scope="row"><code>--shards N</code> · <code>--shard i</code></th><td data-label="用法">将套件按确定顺序拆分为 <code>N</code> 个分片并行执行，分片号 <code>i</code> 从 0 开始。</td></tr>
 <tr><th scope="row"><code>--summary</code> · <code>--check-config</code> · <code>--dry-run</code></th><td data-label="用法">套件默认自动运行并生成汇总表。VLA 和 WAM 套件多卡分片跑完后，去掉 <code>--shards</code>/<code>--shard</code> 并加上 <code>--summary</code> 合并总表。VLA 和 WAM 套件可用 <code>--check-config</code> 校验配置。RPent 套件不支持 <code>--check-config</code>、<code>--summary</code> 或 <code>--run</code>。所有套件均可用 <code>--dry-run</code> 预览命令。</td></tr>

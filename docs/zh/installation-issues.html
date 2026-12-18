@@ -374,9 +374,9 @@
 <h2 id="installation-issues-access"><a aria-hidden="true" class="anchor" href="#installation-issues-access">#</a>Hugging Face 返回 401、403 或 404</h2>
 <p>在执行下载的终端运行 <code>uvx --from huggingface_hub hf auth whoami</code>，然后用同一账号登录 Hugging Face，核对仓库 ID 和版本。无权访问私有仓库时可能会看到 404。</p><ul>
 <li><strong>场景资产。</strong> <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a>（<code>asset/</code> 目录）为公开仓库，无需申请权限；若下载报错，请检查网络连接、镜像配置或本地 Hugging Face 令牌是否过期。</li>
-<li><strong>模型权重。</strong> 基线权重暂未公开发布，请使用自有训练权重，或先用<a href="policy-integration.html#policy-mock">模拟服务</a>验证接口连通性。</li>
-<li><strong>固定套件。</strong> 确认当前账号具有套件布局与资产仓库的读取权限；如无权限，可先使用本地快照或单集资产<a href="evaluation-protocol.html#quick-evaluation">运行单集快速验证</a>。</li>
-</ul><p>如果已有本地套件快照，在<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">套件示例</a>中将 <code>--suite</code> 设为快照目录的绝对路径（确认含 <code>version.json</code> 与对应本体的 <code>manifest.json</code>），并通过 <code>--asset-root</code> 指定本地 <code>assets/</code> 路径。运行器直接使用指定的本地资产，请自行核对 <code>version.json</code> 中的版本。</p>
+<li><strong>模型权重。</strong>按<a href="policy-integration.html#released-policies">公开模型安装指南</a>运行一次真实推理，或先用<a href="policy-integration.html#policy-mock">模拟服务</a>检查连接。</li>
+<li>用 <code>--task</code> 指定任务，用 <code>--seed</code> 设置生成场景的随机种子。要复用一组固定布局，可以用 <code>--suite DIR</code> 指定本地目录，例如 <code>--suite ./my-layouts</code>。目录中应包含 <code>version.json</code>、<code>embodiments/&lt;embodiment&gt;/manifest.json</code> 和清单中列出的布局文件。文件路径相对于清单所在的目录。</li>
+</ul><p>运行<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">套件示例</a>时，可用 <code>--asset-root</code> 指定本地资产目录。请核对资产版本是否与 <code>version.json</code> 一致。</p>
 <h2 id="installation-issues-the-task-registry-works-but-assets-are-missing"><a aria-hidden="true" class="anchor" href="#installation-issues-the-task-registry-works-but-assets-are-missing">#</a>任务列表正常，但找不到 YAML 文件</h2>
 <p>执行 <code>--check-config</code> 时缺少 <code>parameters.yaml</code>，通常是因为资产不完整或路径错误。在仓库根目录检查资产标记文件。使用共享资产时，<code>RUABENCH_USD_ASSETS</code> 需要指向直接包含该文件的目录。</p>
 <div class="codebox"><div class="codebar"><span>Bash · 检查资产根目录</span><button class="copy" type="button">复制</button></div>

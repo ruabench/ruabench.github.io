@@ -359,13 +359,13 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Evaluation</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">Protocol &amp; Timing</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">Metrics</a></li><li class="lvl2"><a href="#quick-evaluation">Single-Episode Quick Check</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">Full Suite Evaluation</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">Output Files</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Evaluation</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">Protocol &amp; Timing</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">Metrics</a></li><li class="lvl2"><a href="#quick-evaluation">Single-Episode Quick Check</a></li><li class="lvl3"><a href="#save-and-replay">Save and replay one layout</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">Full Suite Evaluation</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">Output Files</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Evaluation</h1>
 <p class="lead">Evaluate policies on fixed initial layouts across four timing modes, and report completion rate, milestone score, and anytime progress.</p>
 <h2 id="evaluation-protocol-match-the-trial-conditions"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-match-the-trial-conditions">#</a>Protocol &amp; Timing</h2>
-<p>RUABench spans 73 task configurations across 3 scenes (<code>home</code>, <code>laboratory</code>, <code>warehouse</code>), with 15 fixed initial layouts per configuration (1,095 layouts in total). Keep the layout set, embodiment, and timing tier fixed when comparing methods, and reuse the same layout and checkpoint when comparing timing modes.</p>
+<p>RUABench spans 73 task configurations across 3 scenes (<code>home</code>, <code>laboratory</code>, <code>warehouse</code>). A local plan with five layouts per scene gives 15 fixed initial layouts per configuration (1,095 layouts in total). Keep the layout set, embodiment, and timing tier fixed when comparing methods, and reuse the same layout and checkpoint when comparing timing modes.</p>
 <p>For <a href="parallel-environments.html">parallel evaluation on one GPU</a>, all environments must use the same speed. Wait for every environment to finish before switching speeds.</p>
 <div class="table-wrap"><table aria-label="Evaluation timing modes and online thresholds" class="data centered"><thead><tr><th scope="col">Tier</th><th scope="col">Time Scale</th><th scope="col">Physics Lag Limit</th><th scope="col">Image Age Limit</th></tr></thead><tbody>
 <tr><th scope="row"><code>offline</code></th><td>Paused</td><td>—</td><td>—</td></tr>
@@ -389,7 +389,15 @@
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
   <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01</code></pre></div>
-<p>Check <code>result.json</code>, <code>env_0/episodes/*/episode_metrics.json</code>, <code>review.mp4</code>, and <code>wrist.mp4</code> under <code>runs/ct01</code>. To compare timing tiers from the exact same initial state, pass a saved <code>eval_layout.json</code> with <code>--layout</code> and use <code>ws://</code> for online tiers:</p>
+<p>Check <code>result.json</code>, <code>env_0/episodes/*/episode_metrics.json</code>, <code>review.mp4</code>, and <code>wrist.mp4</code> under <code>runs/ct01</code>.</p>
+<h3 id="save-and-replay">Save and replay one layout</h3>
+<p>Use <code>--task</code> to select the task, <code>--scene</code> to choose the scene and <code>--seed</code> to set the random seed. Capture requires a single environment. <code>--save-layout</code> saves the initial state and stops. Run these commands in the same shell with fresh output directories. Replay reads the task, scene and seed from <code>eval_layout.json</code>, so omit <code>--task</code>, <code>--scene</code> and <code>--seed</code>.</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> <span class="tok-option">--save-layout</span> <span class="tok-option">--output</span> runs/capture
+LAYOUT=runs/capture/eval_layout.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
+<p>Check that <code>runs/capture/result.json</code> reports <code>outcome</code> as <code>layout_captured</code>, that <code>runs/replay/result.json</code> has <code>valid</code> set to <code>true</code> and that both reports have the same <code>layout_id</code>. For an initial state mismatch, inspect <code>runs/replay/differences.json</code>. This check runs only five physics steps. An unfinished task can report <code>outcome</code> as <code>failure</code> even when the layout checks pass. Use <code>--suite DIR</code> for a local suite directory with an existing manifest.</p>
+<p>To compare timing tiers from the exact same initial state, pass a saved <code>eval_layout.json</code> with <code>--layout</code> and use <code>ws://</code> for online tiers:</p>
 <div class="codebox"><div class="codebar"><span>Bash · Optional offline vs. online comparison on one layout</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline \
@@ -399,10 +407,11 @@
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> medium \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-medium</code></pre></div>
 <h2 id="leaderboard-evaluate-a-pinned-suite"><a aria-hidden="true" class="anchor" href="#leaderboard-evaluate-a-pinned-suite">#</a>Full Suite Evaluation</h2>
+<p>To run a suite of fixed layouts, specify a local directory with <code>--suite DIR</code>, for example <code>--suite ./my-layouts</code>. Include <code>version.json</code>, <code>embodiments/&lt;embodiment&gt;/manifest.json</code> and the layout files listed relative to each manifest.</p>
 <p>Run a full four-tier suite from the repository root with a running policy endpoint (mock endpoints are rejected for suite runs):</p>
 <div class="codebox"><div class="codebar"><span>Bash · Evaluate all four tiers</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> ./my-layouts <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span> \
   <span class="tok-option">--speeds</span> offline,low,medium,realtime \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
@@ -411,7 +420,7 @@
 <ul>
 <li><strong>Subset filtering.</strong> Repeat <code>--tasks</code>, <code>--scene</code> (<code>home</code>, <code>laboratory</code>, <code>warehouse</code>), or <code>--layout-index</code> (<code>0..4</code>) to run a targeted slice.</li>
 <li><strong>Checkpoint tag.</strong> Pass the same <code>--checkpoint &lt;tag&gt;</code> identifier for suite runs, resumes, and summaries (required for π₀.₅, GR00T, their Wave01 variants, and FastWAM; optional for <code>--dry-run</code> and <code>--check-config</code>).</li>
-<li><strong>Local paths.</strong> Pass <code>--asset-root &lt;dir&gt;</code> for pre-downloaded USD assets and <code>--suite &lt;local-dir&gt;</code> for a local layout snapshot.</li>
+<li><strong>Layout &amp; asset paths.</strong> Assets resolve in order: <code>--asset-root</code>, <code>RUABENCH_USD_ASSETS</code>, local <code>./assets</code> (when <code>--cache</code> is omitted), or Hugging Face download into <code>--cache</code> (default <code>~/.cache/ruabench</code>).</li>
 <li><strong>Preflight checks.</strong> Add <code>--dry-run</code> to print worker commands without launching, or use <code>--check-config</code> for VLA and WAM suites to validate resolved trial configs before starting Isaac Sim.</li>
 <li><strong>Automatic resume.</strong> Re-running the same command against an existing <code>--output</code> directory skips completed trials after matching <code>completed.json</code> and validating the results.</li>
 <li><strong>Multi-GPU sharding.</strong> Split work across GPUs with <code>--shards 4 --shard 0 --gpu 0</code> (through <code>--shard 3 --gpu 3</code>). For VLA and WAM suites, once all shards finish, rerun with the same filters and <code>--summary</code> (omitting <code>--shard</code> and <code>--shards</code>) to merge the tables.</li>
