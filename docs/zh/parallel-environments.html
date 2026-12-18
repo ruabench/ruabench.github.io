@@ -391,11 +391,12 @@ done</code></pre></div>
 <p>示例：使用前面预热并复制好的缓存，在 GPU 0 上启动 2 个实时环境，各自绑定同一 NUMA 节点内互不重叠的物理 CPU 核（若为轻量任务每路 4 核即可；重物理任务可按机器核心数分配 8–12 核并同步调高 <code>--cpu-threads</code>）：</p>
 <div class="codebox"><div class="codebar"><span>Bash · 单卡并行评测</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>speed=realtime
+layouts=./my-layouts
 checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?请设置 PI05_CHECKPOINT_ID}"</span>
 for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
   taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
   <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-    <span class="tok-option">--suite</span> \
+    <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> \
     <span class="tok-option">--embodiment</span> panda_gripper \
     <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> \
     <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
@@ -409,7 +410,7 @@ wait
 
 <span class="tok-comment"># 多分片全部跑完后合并汇总表</span>
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
   <span class="tok-option">--output</span> runs/pi05_eval <span class="tok-option">--summary</span></code></pre></div>
 <p>多档位评测须按档位分批进行。各进程独立执行 <code>--speeds</code> 列表，因此每批仅指定一个档位。使用 <code>wait</code> 等待本批次所有进程结束后，再修改 <code>speed</code> 并重新执行循环。</p>

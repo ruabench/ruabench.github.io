@@ -359,12 +359,12 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">策略接入</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">选择适配器</a></li><li class="lvl2"><a href="#supported-baselines">支持的基线与本体</a></li><li class="lvl2"><a href="#policy-mock">无权重连接检查</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">启动策略服务</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">注册自定义策略</a></li><li class="lvl2"><a href="#embodiment-contracts">本体接口规范</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">策略接入</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">选择适配器</a></li><li class="lvl2"><a href="#supported-baselines">支持的基线与本体</a></li><li class="lvl2"><a href="#policy-mock">无权重连接检查</a></li><li class="lvl2"><a href="#released-policies">测试已发布的 VLA 或 WAM</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">启动策略服务</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">注册自定义策略</a></li><li class="lvl2"><a href="#embodiment-contracts">本体接口规范</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>策略接入</h1>
 <p class="lead">仿真器向策略发送相机图像、机器人状态和任务指令，策略返回动作。先用内置模拟服务验证接口一致，再切换至真实权重服务或自定义策略。</p>
-<nav aria-label="快速跳转" class="guide-jump"><a href="#policy-mock">连接检查 ↓</a><a href="#policy-integration-start-a-0-5-endpoint">启动策略服务 ↓</a><a href="#embodiment-contracts">本体接口规范 ↓</a></nav>
+<nav aria-label="快速跳转" class="guide-jump"><a href="#released-policies">公开权重 ↓</a><a href="#policy-mock">连接检查 ↓</a><a href="#policy-integration-start-a-0-5-endpoint">启动策略服务 ↓</a><a href="#embodiment-contracts">本体接口规范 ↓</a></nav>
 <h2 id="policy-integration-choose-an-adapter"><a aria-hidden="true" class="anchor" href="#policy-integration-choose-an-adapter">#</a>选择适配器</h2>
 <p>视觉语言动作模型（VLA）和世界动作模型（WAM）在独立服务进程中推理，仿真客户端通过 HTTP 或 WebSocket 通信；其中 FastWAM 会在连续请求之间维护内部状态。RPent 控制器则由评测启动器直接拉起，并通过工具异步获取观测与执行动作。</p>
 <h2 id="supported-baselines"><a aria-hidden="true" class="anchor" href="#supported-baselines">#</a>支持的基线与本体</h2>
@@ -384,27 +384,78 @@
 <div class="codebox"><div class="codebar"><span>终端二 · 读取服务元数据</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>curl <span class="tok-option">-fsS</span> http://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span>/metadata | <span class="tok-command">python</span> <span class="tok-option">-m</span> json.tool</code></pre></div>
 <p>确认返回的 <code>backend</code> 为 <code>mock</code>、<code>protocol</code> 为 <code>ruabench.pi05.v1</code>、<code>contract.control_hz</code> 为 <code>20</code>，且仅包含一条 <code>arm_id</code> 为 <code>panda</code> 的机械臂。保持该服务运行即可直接执行<a href="evaluation-protocol.html#quick-evaluation">单集快速验证</a>；正式评测前按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止模拟服务，换用真实权重服务。</p>
+<h2 id="released-policies"><a aria-hidden="true" class="anchor" href="#released-policies">#</a>测试已发布的 VLA 或 WAM</h2>
+<p><a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/ckpt">八组公开权重</a>涵盖下列三种本体的 π0.5、GR00T N1.7 以及两种夹爪的 FastWAM。新开终端，按<a href="https://github.com/RLinf/RUABench-Policy#run-a-released-policy">安装步骤</a>配置启动器和所选模型。夹爪回放还需安装转换器。GR00T 需要 Cosmos 访问权限，FastWAM 需要 Wan VAE、文本编码器和分词器。</p>
+<ul>
+<li><code>panda_gripper</code> / <code>dual_arx5_gripper</code> — <code>pi05</code>, <code>gr00t</code>, <code>fastwam</code></li>
+<li><code>fr3_sharpa</code> — <code>pi05</code>, <code>gr00t</code></li>
+</ul>
+<div class="codebox"><div class="codebar"><span>RUABench-Policy · Panda</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> infra.replay panda_gripper/pi05</code></pre></div>
+<p>在 RUABench-Policy 根目录运行上述命令，查看输出的 <code>inference.json</code> 中的 <code>shape</code> 和 <code>execute_steps</code>。保留当前终端，将 <code>POLICY_ROOT</code> 和 <code>SIM_ROOT</code> 分别设为模型和仿真仓库根目录，将 <code>CHECKPOINT_DIR</code> 设为该文件中的 <code>checkpoint</code> 值。</p>
 <h2 id="policy-integration-start-a-0-5-endpoint"><a aria-hidden="true" class="anchor" href="#policy-integration-start-a-0-5-endpoint">#</a>启动策略服务</h2>
-<p>后续模型权重将在 <a href="https://huggingface.co/datasets/RLinf/RUABench">RLinf/RUABench</a> 中发布。在对应策略环境中进入 RUABench 根目录启动服务。服务默认监听本机地址，评测端可通过 <code>--port</code> 或 <code>--endpoint</code> 指定地址。<strong>在线实时评测时，建议传入 <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code></strong>，直接通过同端口 WebSocket 传输原始二进制图像帧，省去 PNG/base64 编解码开销。</p>
-<div class="codebox"><div class="codebar"><span>Bash · π₀.₅</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
+<p>在对应策略环境中进入 RUABench 根目录启动服务。服务默认监听本机地址，评测端可通过 <code>--port</code> 或 <code>--endpoint</code> 指定地址。<strong>在线实时评测时，建议传入 <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code></strong>，直接通过同端口 WebSocket 传输原始二进制图像帧，省去 PNG/base64 编解码开销。</p>
+<p>只运行对应模型的命令。双臂 ARX5 使用自己的回放结果，并将 <code>panda_gripper</code> 和 <code>panda_8dof.yaml</code> 分别替换为 <code>dual_arx5_gripper</code> 和 <code>arx5_dual_14dof.yaml</code>。切换本体时先停止占用同一端口的服务。</p>
+<p>夹爪服务使用 OpenPI 中注册的配置。下列命令在本地回放目录中为归一化统计文件创建链接。</p>
+<details><summary>展开 OpenPI 配置和启动命令</summary>
+<div class="codebox"><div class="codebar"><span>π0.5</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$POLICY_ROOT"</span>
+BUNDLE=panda_gripper/pi05
+<span class="tok-command">export</span> XLA_PYTHON_CLIENT_PREALLOCATE=<span class="tok-command">false</span>
+<span class="tok-command">export</span> OPENPI_DATA_HOME=<span class="tok-string">"${OPENPI_DATA_HOME:-$PWD/.cache/openpi}"</span>
+OPENPI_CONFIG=$(<span class="tok-string">"$RUA_OPENPI_PYTHON"</span> - <span class="tok-string">"$BUNDLE"</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> &lt;&lt;<span class="tok-string">'PY'</span>
+<span class="tok-command">import</span> json
+<span class="tok-command">import</span> sys
+<span class="tok-command">from</span> importlib <span class="tok-command">import</span> import_module
+<span class="tok-command">from</span> pathlib <span class="tok-command">import</span> Path
+<span class="tok-command">from</span> infra.sources <span class="tok-command">import</span> repo
+<span class="tok-command">from</span> shared.gripper.openpi <span class="tok-command">import</span> recipe_package
+
+recipe = json.loads((Path(sys.argv[<span class="tok-number">1</span>]) / <span class="tok-string">"recipe.json"</span>).read_text())
+module = import_module(f<span class="tok-string">"{recipe_package(repo('openpi'))}.{recipe['config']}"</span>)
+spec = module.recipe()
+data = spec[<span class="tok-string">"data"</span>]
+assets = Path(sys.argv[<span class="tok-number">2</span>]) / <span class="tok-string">"assets"</span>
+expected = assets / (data.assets.asset_id or data.repo_id)
+if not expected.exists():
+    expected.symlink_to(recipe[<span class="tok-string">"asset_id"</span>], target_is_directory=True)
+print(spec[<span class="tok-string">"name"</span>])
+PY
+)
+<span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-string">"$RUA_OPENPI_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
   <span class="tok-option">--contract</span> policy/vla/pi05/panda_8dof.yaml \
-  <span class="tok-option">--backend</span> openpi <span class="tok-option">--openpi-config</span> <span class="tok-string">"$OPENPI_CONFIG"</span> \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
-<div class="codebox"><div class="codebar"><span>Bash · GR00T N1.7</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.gr00t.server \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
-  <span class="tok-option">--contract</span> policy/vla/gr00t/panda_8dof.yaml \
-  <span class="tok-option">--port</span> <span class="tok-number">8779</span></code></pre></div>
-<div class="codebox"><div class="codebar"><span>Bash · FastWAM</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.wam.fastwam.server \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8781</span></code></pre></div>
+  <span class="tok-option">--openpi-config</span> <span class="tok-string">"$OPENPI_CONFIG"</span> <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
+</details>
+<p>保留安装时的 <code>GR00T_COSMOS_ROOT</code>，指向 <code>nvidia/</code> 的上级目录。</p>
+<div class="codebox"><div class="codebar"><span>GR00T N1.7</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+PYTHONPATH=<span class="tok-string">"${RUA_GR00T_ROOT:-$POLICY_ROOT/upstream_deps/gr00t}${PYTHONPATH:+:$PYTHONPATH}"</span> \
+  <span class="tok-string">"$RUA_GR00T_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.gr00t.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--cosmos-root</span> <span class="tok-string">"$GR00T_COSMOS_ROOT"</span> \
+  <span class="tok-option">--contract</span> policy/vla/gr00t/panda_8dof.yaml <span class="tok-option">--port</span> <span class="tok-number">8779</span></code></pre></div>
+<p>使用 <code>fastwam.pt</code> 文件，并保留指向 Wan 缓存根目录的 <code>DIFFSYNTH_MODEL_BASE_PATH</code>。</p>
+<div class="codebox"><div class="codebar"><span>FastWAM</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> <span class="tok-string">"$RUA_FASTWAM_PYTHON"</span> opencv-<span class="tok-command">python</span>-headless==<span class="tok-number">4.11</span>.<span class="tok-number">0.86</span>
+<span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+FASTWAM_SRC=<span class="tok-string">"${RUA_FASTWAM_ROOT:-$POLICY_ROOT/upstream_deps/fastwam}/src"</span>
+PYTHONPATH=<span class="tok-string">"$FASTWAM_SRC${PYTHONPATH:+:$PYTHONPATH}"</span> \
+  DIFFSYNTH_SKIP_DOWNLOAD=<span class="tok-command">true</span> <span class="tok-string">"$RUA_FASTWAM_PYTHON"</span> <span class="tok-option">-m</span> policy.wam.fastwam.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--encode-missing-text</span> <span class="tok-option">--port</span> <span class="tok-number">8781</span></code></pre></div>
+<p>两种 Wave01 服务均使用回放导出的 SDK 目录。请保留指向权重和源码的链接。</p>
+<div class="codebox"><div class="codebar"><span>Wave01 · π0.5</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> <span class="tok-string">"$RUA_DEXHAND_PYTHON"</span> omegaconf==<span class="tok-number">2.3</span>.<span class="tok-number">0</span>
+<span class="tok-string">"$RUA_DEXHAND_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.pi05_wave01.server <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8787</span></code></pre></div>
+<div class="codebox"><div class="codebar"><span>Wave01 · GR00T N1.7</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-string">"$RUA_WAVE_GR00T_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.gr00t_wave01.server <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8786</span></code></pre></div>
+<p>在另一终端进入仿真仓库根目录，激活 <code>.venv-isaac</code> 并查询对应端口的 <code>/metadata</code>。<a href="evaluation-protocol.html#quick-evaluation">Panda π0.5 快速验证</a> 使用端口 8780。</p>
 <div class="codebox"><div class="codebar"><span>Bash · RPent 智能体</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval agent rpent \
   <span class="tok-option">--rpent-bin</span> <span class="tok-string">"$RPENT_BIN"</span> \
   <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
   <span class="tok-option">--output</span> runs/rpent-ct01</code></pre></div>
-<p>切换到双臂 ARX5 夹爪赛道时，将 <code>--contract</code> 替换为对应目录下的 <code>arx5_dual_14dof.yaml</code>；运行 FR3 + Sharpa 赛道时，分别使用 <code>python -m policy.vla.pi05_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8787</code> 或 <code>python -m policy.vla.gr00t_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8786</code> 启动服务。启动对应服务后，在仿真终端检查 <code>/metadata</code> 并执行<a href="evaluation-protocol.html#quick-evaluation">单集快速验证</a>。</p>
 <h2 id="policy-integration-register-a-custom-policy"><a aria-hidden="true" class="anchor" href="#policy-integration-register-a-custom-policy">#</a>注册自定义策略</h2>
 <p>在模块顶层定义由 <code>PolicySpec</code> 创建的 <code>SPEC</code>：VLA 或 WAM 需在 <code>entries</code> 中将支持的本体映射到可导入的工作进程工厂，工具型智能体需提供控制器命令构造函数。可参考仓库中的 <a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/pi05" rel="noopener noreferrer" target="_blank">π₀.₅ 实现</a>与 <a href="https://github.com/RLinf/RUABench/tree/main/policy/agent/rpent" rel="noopener noreferrer" target="_blank">RPent 实现</a>。</p>
 <p>将 <code>my_pkg.my_policy</code> 替换为定义 <code>SPEC</code> 的模块名，在正式启动前用 <code>--dry-run</code> 预览工作进程命令：</p>

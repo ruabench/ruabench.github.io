@@ -359,12 +359,12 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Policy Integration</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">Choose an Adapter</a></li><li class="lvl2"><a href="#supported-baselines">Built-in Adapters and Default Ports</a></li><li class="lvl2"><a href="#policy-mock">Check the Connection Without Weights</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">Start a Policy Service</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">Register a Custom Policy</a></li><li class="lvl2"><a href="#embodiment-contracts">Embodiment Contracts</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Policy Integration</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">Choose an Adapter</a></li><li class="lvl2"><a href="#supported-baselines">Built-in Adapters and Default Ports</a></li><li class="lvl2"><a href="#policy-mock">Check the Connection Without Weights</a></li><li class="lvl2"><a href="#released-policies">Test a Released VLA or WAM</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">Start a Policy Service</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">Register a Custom Policy</a></li><li class="lvl2"><a href="#embodiment-contracts">Embodiment Contracts</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Policy Integration</h1>
 <p class="lead">The simulator sends camera views, robot state, and the task instruction to a policy service, and the policy returns actions. Verify the interface with the mock server first, then connect trained weights or a custom adapter.</p>
-<nav aria-label="Quick links" class="guide-jump"><a href="#supported-baselines">Built-in adapters ↓</a><a href="#policy-mock">Mock check ↓</a><a href="#embodiment-contracts">Embodiment contracts ↓</a></nav>
+<nav aria-label="Quick links" class="guide-jump"><a href="#supported-baselines">Built-in adapters ↓</a><a href="#released-policies">Released weights ↓</a><a href="#policy-mock">Mock check ↓</a><a href="#embodiment-contracts">Embodiment contracts ↓</a></nav>
 <h2 id="policy-integration-choose-an-adapter"><a aria-hidden="true" class="anchor" href="#policy-integration-choose-an-adapter">#</a>Choose an Adapter</h2>
 <p>VLA and world-action policies run inference in a separate server process over HTTP or WebSocket. VLAs return action chunks, WAMs also maintain internal state across steps, and the RPent agent issues observation and action tools directly through its own controller.</p>
 <h2 id="supported-baselines"><a aria-hidden="true" class="anchor" href="#supported-baselines">#</a>Built-in Adapters and Default Ports</h2>
@@ -384,29 +384,73 @@
 <div class="codebox"><div class="codebar"><span>Terminal 2 · inspect metadata</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>curl <span class="tok-option">-fsS</span> http://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span>/metadata | <span class="tok-command">python</span> <span class="tok-option">-m</span> json.tool</code></pre></div>
 <p>Confirm that <code>backend</code> is <code>mock</code>, <code>protocol</code> is <code>ruabench.pi05.v1</code>, and <code>contract</code> reports <code>control_hz: 20</code> with a single <code>panda</code> arm. Keep the server running for a <a href="evaluation-protocol.html#quick-evaluation">single-episode quick check</a>, or stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd> before launching trained weights on port <code>8780</code>.</p>
+<h2 id="released-policies"><a aria-hidden="true" class="anchor" href="#released-policies">#</a>Test a Released VLA or WAM</h2>
+<p>The <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/ckpt">eight public checkpoints</a> cover π0.5 and GR00T N1.7 on all three robots below, plus FastWAM on the two grippers. In a separate terminal, follow the <a href="https://github.com/RLinf/RUABench-Policy#run-a-released-policy">launcher and model installation steps</a>. Gripper replay needs the converter. GR00T requires Cosmos access and FastWAM needs the Wan VAE, text encoder and tokenizer.</p>
+<ul>
+<li><code>panda_gripper</code> / <code>dual_arx5_gripper</code> — <code>pi05</code>, <code>gr00t</code>, <code>fastwam</code></li>
+<li><code>fr3_sharpa</code> — <code>pi05</code>, <code>gr00t</code></li>
+</ul>
+<div class="codebox"><div class="codebar"><span>RUABench-Policy · Panda</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> infra.replay panda_gripper/pi05</code></pre></div>
+<p>Run this command from RUABench-Policy. Check <code>shape</code> and <code>execute_steps</code> in the printed <code>inference.json</code>. Keep the same shell open. Set <code>POLICY_ROOT</code> to the RUABench-Policy root, <code>SIM_ROOT</code> to the simulator root, and <code>CHECKPOINT_DIR</code> to the <code>checkpoint</code> value in that file.</p>
 <h2 id="policy-integration-start-a-0-5-endpoint"><a aria-hidden="true" class="anchor" href="#policy-integration-start-a-0-5-endpoint">#</a>Start a Policy Service</h2>
-<p>Future model weights will be published in <a href="https://huggingface.co/datasets/RLinf/RUABench">RLinf/RUABench</a>. Run the server for your model in its own policy environment from the RUABench root. For online tiers (<code>low</code>, <code>medium</code>, <code>realtime</code>), pass <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code> to <code>ruabench eval</code> on the same port to stream binary image frames without PNG/base64 encoding overhead.</p>
-<h3>π₀.₅</h3>
-<p>Point <code>--openpi-config</code> to your registered OpenPI training config and <code>--checkpoint</code> to your local checkpoint directory. Use <code>policy/vla/pi05/arx5_dual_14dof.yaml</code> for dual ARX5 grippers, or <code>python -m policy.vla.pi05_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8787</code> for FR3 + Sharpa.</p>
-<div class="codebox"><div class="codebar"><span>Bash · π₀.₅</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
+<p>Run the server for your model in its own policy environment from the RUABench root. For online tiers (<code>low</code>, <code>medium</code>, <code>realtime</code>), pass <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code> to <code>ruabench eval</code> on the same port to stream binary image frames without PNG/base64 encoding overhead.</p>
+<p>Choose one command for your model. For dual ARX5, use its replay result and replace <code>panda_gripper</code> and <code>panda_8dof.yaml</code> with <code>dual_arx5_gripper</code> and <code>arx5_dual_14dof.yaml</code>. Stop any service already using the same port.</p>
+<p>The gripper server uses the registered OpenPI config. The commands below link its normalization statistics in the local replay directory.</p>
+<details><summary>Show OpenPI setup and launch command</summary>
+<div class="codebox"><div class="codebar"><span>π0.5</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$POLICY_ROOT"</span>
+BUNDLE=panda_gripper/pi05
+<span class="tok-command">export</span> XLA_PYTHON_CLIENT_PREALLOCATE=<span class="tok-command">false</span>
+<span class="tok-command">export</span> OPENPI_DATA_HOME=<span class="tok-string">"${OPENPI_DATA_HOME:-$PWD/.cache/openpi}"</span>
+OPENPI_CONFIG=$(<span class="tok-string">"$RUA_OPENPI_PYTHON"</span> - <span class="tok-string">"$BUNDLE"</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> &lt;&lt;<span class="tok-string">'PY'</span>
+<span class="tok-command">import</span> json
+<span class="tok-command">import</span> sys
+<span class="tok-command">from</span> importlib <span class="tok-command">import</span> import_module
+<span class="tok-command">from</span> pathlib <span class="tok-command">import</span> Path
+<span class="tok-command">from</span> infra.sources <span class="tok-command">import</span> repo
+<span class="tok-command">from</span> shared.gripper.openpi <span class="tok-command">import</span> recipe_package
+
+recipe = json.loads((Path(sys.argv[<span class="tok-number">1</span>]) / <span class="tok-string">"recipe.json"</span>).read_text())
+module = import_module(f<span class="tok-string">"{recipe_package(repo('openpi'))}.{recipe['config']}"</span>)
+spec = module.recipe()
+data = spec[<span class="tok-string">"data"</span>]
+assets = Path(sys.argv[<span class="tok-number">2</span>]) / <span class="tok-string">"assets"</span>
+expected = assets / (data.assets.asset_id or data.repo_id)
+if not expected.exists():
+    expected.symlink_to(recipe[<span class="tok-string">"asset_id"</span>], target_is_directory=True)
+print(spec[<span class="tok-string">"name"</span>])
+PY
+)
+<span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-string">"$RUA_OPENPI_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
   <span class="tok-option">--contract</span> policy/vla/pi05/panda_8dof.yaml \
-  <span class="tok-option">--backend</span> openpi \
-  <span class="tok-option">--openpi-config</span> <span class="tok-string">"$OPENPI_CONFIG"</span> \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
-  <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
-<h3>GR00T N1.7</h3>
-<p>Use <code>policy/vla/gr00t/arx5_dual_14dof.yaml</code> for dual ARX5 grippers, or <code>python -m policy.vla.gr00t_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8786</code> for FR3 + Sharpa.</p>
-<div class="codebox"><div class="codebar"><span>Bash · GR00T N1.7</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.gr00t.server \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
-  <span class="tok-option">--contract</span> policy/vla/gr00t/panda_8dof.yaml \
-  <span class="tok-option">--port</span> <span class="tok-number">8779</span></code></pre></div>
-<h3>FastWAM</h3>
-<div class="codebox"><div class="codebar"><span>Bash · FastWAM</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.wam.fastwam.server \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
-  <span class="tok-option">--port</span> <span class="tok-number">8781</span></code></pre></div>
+  <span class="tok-option">--openpi-config</span> <span class="tok-string">"$OPENPI_CONFIG"</span> <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
+</details>
+<p>Keep <code>GR00T_COSMOS_ROOT</code> set to the parent of <code>nvidia/</code>.</p>
+<div class="codebox"><div class="codebar"><span>GR00T N1.7</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+PYTHONPATH=<span class="tok-string">"${RUA_GR00T_ROOT:-$POLICY_ROOT/upstream_deps/gr00t}${PYTHONPATH:+:$PYTHONPATH}"</span> \
+  <span class="tok-string">"$RUA_GR00T_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.gr00t.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--cosmos-root</span> <span class="tok-string">"$GR00T_COSMOS_ROOT"</span> \
+  <span class="tok-option">--contract</span> policy/vla/gr00t/panda_8dof.yaml <span class="tok-option">--port</span> <span class="tok-number">8779</span></code></pre></div>
+<p>Use the <code>fastwam.pt</code> file and keep <code>DIFFSYNTH_MODEL_BASE_PATH</code> set to the Wan cache root.</p>
+<div class="codebox"><div class="codebar"><span>FastWAM</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> <span class="tok-string">"$RUA_FASTWAM_PYTHON"</span> opencv-<span class="tok-command">python</span>-headless==<span class="tok-number">4.11</span>.<span class="tok-number">0.86</span>
+<span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+FASTWAM_SRC=<span class="tok-string">"${RUA_FASTWAM_ROOT:-$POLICY_ROOT/upstream_deps/fastwam}/src"</span>
+PYTHONPATH=<span class="tok-string">"$FASTWAM_SRC${PYTHONPATH:+:$PYTHONPATH}"</span> \
+  DIFFSYNTH_SKIP_DOWNLOAD=<span class="tok-command">true</span> <span class="tok-string">"$RUA_FASTWAM_PYTHON"</span> <span class="tok-option">-m</span> policy.wam.fastwam.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--encode-missing-text</span> <span class="tok-option">--port</span> <span class="tok-number">8781</span></code></pre></div>
+<p>Both Wave01 servers use the exported SDK directory from replay. Keep its links to the weights and source code intact.</p>
+<div class="codebox"><div class="codebar"><span>Wave01 · π0.5</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> <span class="tok-string">"$RUA_DEXHAND_PYTHON"</span> omegaconf==<span class="tok-number">2.3</span>.<span class="tok-number">0</span>
+<span class="tok-string">"$RUA_DEXHAND_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.pi05_wave01.server <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8787</span></code></pre></div>
+<div class="codebox"><div class="codebar"><span>Wave01 · GR00T N1.7</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">cd</span> <span class="tok-string">"$SIM_ROOT"</span>
+<span class="tok-string">"$RUA_WAVE_GR00T_PYTHON"</span> <span class="tok-option">-m</span> policy.vla.gr00t_wave01.server <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> <span class="tok-option">--port</span> <span class="tok-number">8786</span></code></pre></div>
+<p>In a second terminal, activate <code>.venv-isaac</code> at the simulator root and query <code>/metadata</code> on the selected port. For the <a href="evaluation-protocol.html#quick-evaluation">Panda π0.5 quick check</a> use port 8780.</p>
 <h3>RPent Agent</h3>
 <p>RPent supports all four embodiments (including <code>dual_arx5_sharpa</code>) and manages the environment connection directly without a separate HTTP server. Pass the controller binary with <code>--rpent-bin</code>:</p>
 <div class="codebox"><div class="codebar"><span>Bash · RPent Agent</span><button class="copy" type="button">Copy</button></div>
@@ -414,7 +458,6 @@
   <span class="tok-option">--rpent-bin</span> <span class="tok-string">"$RPENT_BIN"</span> \
   <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
   <span class="tok-option">--output</span> runs/rpent-ct01</code></pre></div>
-<p>Once your policy service is up, run a <a href="evaluation-protocol.html#quick-evaluation">single-episode quick check</a> before launching a full suite.</p>
 <h2 id="policy-integration-register-a-custom-policy"><a aria-hidden="true" class="anchor" href="#policy-integration-register-a-custom-policy">#</a>Register a Custom Policy</h2>
 <p>Expose a module-level <code>SPEC</code> built with <code>PolicySpec</code>. For a VLA or WAM, map each supported embodiment to an importable worker factory in <code>entries</code>; for a tool-use agent, provide a controller command builder. Use the <a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/pi05" rel="noopener noreferrer" target="_blank">π₀.₅ adapter</a> or <a href="https://github.com/RLinf/RUABench/tree/main/policy/agent/rpent" rel="noopener noreferrer" target="_blank">RPent adapter</a> as a template.</p>
 <p>Preview the resolved worker command with <code>--dry-run</code> before launching Isaac Sim:</p>

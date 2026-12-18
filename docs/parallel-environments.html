@@ -391,11 +391,12 @@ done</code></pre></div>
 <p>Example: launch two real-time workers on GPU 0 using the prewarmed cache copies, pinned to disjoint physical CPU cores on the same NUMA node (4 cores per worker suffice for light tasks; allocate 8–12 cores and raise <code>--cpu-threads</code> for heavy physics tasks):</p>
 <div class="codebox"><div class="codebar"><span>Bash · Parallel evaluation on one GPU</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>speed=realtime
+layouts=./my-layouts
 checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span>
 for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
   taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
   <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-    <span class="tok-option">--suite</span> \
+    <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> \
     <span class="tok-option">--embodiment</span> panda_gripper \
     <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> \
     <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
@@ -409,7 +410,7 @@ wait
 
 <span class="tok-comment"># Merge summaries once all shards finish</span>
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
   <span class="tok-option">--output</span> runs/pi05_eval <span class="tok-option">--summary</span></code></pre></div>
 <p>Run a separate batch for each speed. Each worker processes its <code>--speeds</code> list independently, so specify only one speed per batch and use <code>wait</code> to ensure all workers have finished before changing <code>speed</code> and rerunning the loop.</p>

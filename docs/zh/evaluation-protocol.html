@@ -359,13 +359,13 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">模型评测</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">评分指标</a></li><li class="lvl2"><a href="#quick-evaluation">单集快速验证</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">完整套件评测</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">输出文件</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">模型评测</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">评分指标</a></li><li class="lvl2"><a href="#quick-evaluation">单集快速验证</a></li><li class="lvl3"><a href="#save-and-replay">保存并回放单个布局</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">完整套件评测</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">输出文件</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>模型评测</h1>
 <p class="lead">在固定初始布局上横向对比不同策略与时间模式，统一衡量任务完成率、阶段得分与在线时间进度。</p>
 <h2 id="evaluation-protocol-match-the-trial-conditions"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-match-the-trial-conditions">#</a>评测协议与计时</h2>
-<p>RUABench 包含 73 项任务配置，每项配置在 3 种场景（<code>home</code>、<code>laboratory</code>、<code>warehouse</code>）下共固定 15 个初始布局，合计 1,095 个评测布局。横向对比不同策略时固定布局、本体与时间模式；对比时间模式时复用同一布局和同一份权重。</p>
+<p>RUABench 包含 73 项任务配置，若为每项配置的 3 种场景（<code>home</code>、<code>laboratory</code>、<code>warehouse</code>）各准备 5 个布局，每项配置就有 15 个初始布局，共计 1,095 个。横向对比不同策略时固定布局、本体与时间模式；对比时间模式时复用同一布局和同一份权重。</p>
 <p>在<a href="parallel-environments.html">同一张 GPU 上并行评测</a>时，所有环境必须使用相同的速度档位；等当前批次全部环境结束后再切换档位。</p>
 <div class="table-wrap"><table aria-label="时间模式与实时时序阈值" class="data centered"><thead><tr><th scope="col">时间档位</th><th scope="col">实时倍率</th><th scope="col">物理落后阈值</th><th scope="col">画面延迟阈值</th></tr></thead><tbody><tr><th scope="row"><code>offline</code></th><td>暂停仿真</td><td>—</td><td>—</td></tr><tr><th scope="row"><code>low</code></th><td><code>0.125x</code></td><td>0.25 s</td><td>2.0 s</td></tr><tr><th scope="row"><code>medium</code></th><td><code>0.25x</code></td><td>0.25 s</td><td>1.0 s</td></tr><tr><th scope="row"><code>realtime</code></th><td><code>1.0x</code></td><td>0.25 s</td><td>0.25 s</td></tr></tbody></table></div>
 <p id="evaluation-protocol-interpret-invalid-trials">在线模式每步监测物理时钟滞后与相机画面延迟（默认宽限期 0.25 s）。主机负载导致超限（<code>realtime_clock_overrun</code> 或 <code>realtime_image_timeout</code>）时，该试验记为基础设施无效（<code>infra_invalid</code>），不计入平均分。固定布局套件不会自动重试，请按<a href="evaluation-issues.html">评测问题</a>中的步骤排查并续跑。策略自身超时或动作被拒按正常失败计入统计。</p>
@@ -375,22 +375,31 @@
 <math aria-label="AT-Score = (1/H) ∫₀ᴴ h(t) dt" display="block"><mtext>AT-Score</mtext><mo>=</mo><mfrac><mn>1</mn><mi>H</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>H</mi></msubsup><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width="0.2em"></mspace><mi mathvariant="normal">d</mi><mi>t</mi></math>
 <p>例如，两次在线试验的墙钟时间预算都是 100 秒，得分从 0 跃升到 50 后保持到结束：第 20 秒达成时 AT-Score 为 40.0，第 80 秒达成时为 10.0，而两者的最终阶段得分同为 50。</p>
 <h2 id="quick-evaluation"><a aria-hidden="true" class="anchor" href="#quick-evaluation">#</a>单集快速验证</h2>
-<p>启动<a href="policy-integration.html#policy-mock">模拟服务或真实权重服务</a>后，先在包裹分拣任务（<code>C-TR-01</code>）上跑通单个回合（默认 <code>offline</code> 模式；附加 <code>--dry-run</code> 可仅预览命令不启动仿真）：</p>
+<p>在运行完整评测套件之前，先通过单个回合验证仿真器和<a href="policy-integration.html#policy-integration-start-a-0-5-endpoint">策略服务</a>（添加 <code>--dry-run</code> 可预览工作进程的启动命令，无需启动 Isaac Sim）：</p>
 <div class="codebox" id="quick-evaluation-run-one-episode"><div class="codebar"><span>Bash · 单集快速验证</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
   <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01</code></pre></div>
-<p>运行结束后，在 <code>runs/ct01/</code> 下查看 <code>result.json</code>、<code>env_0/episodes/*/episode_metrics.json</code>，以及 <code>review.mp4</code> 和 <code>wrist.mp4</code> 录像。若需在同一初始状态下对比离线与在线表现，用 <code>--layout</code> 指定已保存的 <code>eval_layout.json</code>（省略 <code>--task</code>、<code>--scene</code>、<code>--seed</code>）并输出到不同目录；在线档建议改用 <code>--endpoint ws://127.0.0.1:8780</code>：</p>
+<p>运行结束后，在 <code>runs/ct01/</code> 下查看 <code>result.json</code>、<code>env_0/episodes/*/episode_metrics.json</code>，以及 <code>review.mp4</code> 和 <code>wrist.mp4</code> 录像。</p>
+<h3 id="save-and-replay">保存并回放单个布局</h3>
+<p>用 <code>--task</code> 指定任务，用 <code>--scene</code> 选择场景，用 <code>--seed</code> 设置随机种子。<code>--save-layout</code> 仅支持单环境运行。程序保存初始状态后立即结束。请在同一终端依次运行以下命令，为保存和回放分别指定新的输出目录。回放时，程序从 <code>eval_layout.json</code> 读取任务、场景和种子，请省略 <code>--task</code>、<code>--scene</code> 和 <code>--seed</code>。</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> <span class="tok-option">--save-layout</span> <span class="tok-option">--output</span> runs/capture
+LAYOUT=runs/capture/eval_layout.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
+<p>检查 <code>runs/capture/result.json</code> 中的 <code>outcome</code> 是否为 <code>layout_captured</code>，再确认 <code>runs/replay/result.json</code> 中的 <code>valid</code> 为 <code>true</code>，且两份报告的 <code>layout_id</code> 一致。若初始状态校验失败，请查看 <code>runs/replay/differences.json</code>。本例只回放 5 个物理步，任务可能尚未完成，因此即使布局校验通过，<code>outcome</code> 也可能为 <code>failure</code>。若已有包含清单的本地套件目录，可用 <code>--suite DIR</code> 批量评测。</p>
+<p>若需在同一初始状态下对比离线与在线表现，用 <code>--layout</code> 指定已保存的 <code>eval_layout.json</code>并输出到不同目录；在线档建议改用 <code>--endpoint ws://127.0.0.1:8780</code>：</p>
 <div class="codebox"><div class="codebar"><span>Bash · 同布局对比离线与在线档</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-offline
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> medium <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-medium</code></pre></div>
 <h2 id="leaderboard-evaluate-a-pinned-suite"><a aria-hidden="true" class="anchor" href="#leaderboard-evaluate-a-pinned-suite">#</a>完整套件评测</h2>
+<p>要批量评测一组固定布局，可以用 <code>--suite DIR</code> 指定本地目录，例如 <code>--suite ./my-layouts</code>。目录中应包含 <code>version.json</code>、<code>embodiments/&lt;embodiment&gt;/manifest.json</code> 和清单中列出的布局文件。文件路径相对于清单所在的目录。</p>
 <p>使用 <code>python -m ruabench eval</code> 运行固定套件评测。以 <code>panda_gripper</code> 赛道上的 π₀.₅ 为例，以下命令依次评测四个时间档位并自动打印汇总表：</p>
 <div class="codebox"><div class="codebar"><span>Bash · 四档模型评测</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> ./my-layouts <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?请设置 PI05_CHECKPOINT_ID}"</span> \
   <span class="tok-option">--speeds</span> offline,low,medium,realtime \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
@@ -399,7 +408,7 @@
 <li><strong>策略类型与自定义入口。</strong> 内置支持 <code>vla</code>（<code>pi05</code>、<code>gr00t</code>、<code>pi05-wave01</code>、<code>gr00t-wave01</code>）、<code>wam</code>（<code>fastwam</code>）和 <code>agent</code>（<code>rpent</code>）；接入自定义策略模块可传入 <code>--spec &lt;module&gt;</code>。</li>
 <li><strong>本体赛道（<code>--embodiment</code>）。</strong> 支持四条赛道：<code>panda_gripper</code>（42 项）、<code>fr3_sharpa</code>（8 项）、<code>dual_arx5_gripper</code>（18 项）和 <code>dual_arx5_sharpa</code>（5 项）。</li>
 <li><strong>子集筛选与预检。</strong> 可重复传入 <code>--tasks</code>、<code>--scene</code>、<code>--layout-index</code> 仅评测指定子集；VLA 和 WAM 套件可用 <code>--check-config</code> 校验配置或 <code>--dry-run</code> 预览运行命令。</li>
-<li><strong>权重标识与本地路径。</strong> π₀.₅、GR00T（含 Wave01 版本）及 FastWAM 在运行、续跑与汇总套件时均须传入相同的 <code>--checkpoint</code> 权重标识（<code>--dry-run</code> 与 <code>--check-config</code> 可省略）；已有本地资产或布局目录时，传入 <code>--asset-root &lt;本地资产目录&gt;</code> 和 <code>--suite &lt;本地目录&gt;</code> 直接加载本地文件。</li>
+<li><strong>权重标识与布局/资产路径。</strong> π₀.₅、GR00T（含 Wave01 版本）及 FastWAM 在运行、续跑与汇总套件时请传入相同的 <code>--checkpoint</code> 权重标识（<code>--dry-run</code> 与 <code>--check-config</code> 可省略）。资产依次按 <code>--asset-root</code> → <code>RUABENCH_USD_ASSETS</code> → 本地 <code>./assets</code>（未显式传 <code>--cache</code> 时）→ 下载至 <code>--cache</code>（默认 <code>~/.cache/ruabench</code>）解析。</li>
 <li><strong>断点续跑与多卡分片。</strong> 中断后以相同参数和输出目录重跑会自动跳过 <code>completed.json</code> 身份匹配且通过结果校验的试验。VLA 和 WAM 套件可按分片启动（例如 <code>--shards 4 --shard 0 --gpu 0</code>），全部分片完成后去掉 <code>--shards</code> 与 <code>--shard</code> 并加上 <code>--summary</code> 合并生成总表。</li>
 </ul>
 <p>RPent 套件自动汇总。请省略 <code>--run</code>、<code>--summary</code> 和 <code>--check-config</code>，用 <code>--dry-run</code> 预览命令。新试验写入 <code>&lt;output&gt;/&lt;embodiment&gt;/&lt;task&gt;/&lt;scene&gt;/&lt;seed&gt;/&lt;tier&gt;/</code>，各档汇总位于 <code>&lt;output&gt;/&lt;embodiment&gt;/&lt;tier&gt;/</code>。</p>
