@@ -1,192 +1,1073 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulation Tasks | RUABench Wiki</title>
-<meta name="description" content="RUABench simulation task suite: 73 dynamic task configurations.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=5">
-<link rel="stylesheet" href="assets/portal.css?v=9">
-<link rel="alternate" hreflang="en" href="simulation.html">
-<link rel="alternate" hreflang="zh-Hans" href="zh/simulation.html">
-<link rel="stylesheet" href="assets/readability.css?v=2">
-<script src="assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation Tasks | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="simulation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/simulation.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-  <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <a class="brand" href="index.html" aria-label="RUABench Wiki home"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span class="brand-sub">Wiki</span></a>
-  <button class="search-btn" type="button" aria-label="Search guides and tasks"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z"/></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
-  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-  <a class="doc-locale" href="zh/simulation.html" hreflang="zh-Hans" lang="zh-Hans" aria-label="切换至简体中文">中文</a>
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/simulation.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><nav class="tower" aria-label="Main"><details class="tw-group doc-group"><summary><span class="tw-cap">Home</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Usage</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
-<li><a href="installation.html">Install &amp; Download</a></li>
-<li><a href="policy-integration.html">Policy Integration</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Evaluation</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
-<li><a href="evaluation-protocol.html">Protocol &amp; Timing</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Common Issues</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
-<li><a href="installation-issues.html">Installation Issues</a></li>
-<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
-<details class="tw-group simulation-group" open=""><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html" aria-current="page">Overview</a></li>
-<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
-
-<li><a href="domain-randomization.html">Domain Randomization</a></li>
-<li><a href="parallel-environments.html">Parallel Environments</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">Community</a>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Leaderboard</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
-
-
-
-
-
-
-
-</nav></aside>
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >Policy Integration</a>
+          </li>
+          <li>
+            <a href="configuration.html" >Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group" open>
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" aria-current="page">Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
   <div class="main-frame">
-    <aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Simulation Tasks</a></li><li class="lvl2"><a href="#scenes">Scenes</a></li><li class="lvl2"><a href="#task-catalog">Task catalog</a></li><li class="lvl2"><a href="#related-topics">Related topics</a></li></ul></div></aside>
-    <main id="content">
-      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Simulation</span></div><h1>Simulation Tasks</h1>
-      <div class="markdown">
-<p class="lead">RUABench evaluates robot-use agents and end-to-end policies on <strong>dynamic</strong> manipulation tasks in Isaac Sim, where parcels keep moving, liquids keep flowing and goals change while the model is still thinking. Tasks are set in three scenes: a home, a warehouse and a laboratory. Each task page shows rollout videos, the language instruction, task description, embodiment, capability, split, and the source of time pressure.</p>
-<div class="stats"><div><b>73</b><span>Task configurations</span></div><div><b>57</b><span>Workflows</span></div><div><b>4</b><span>Embodiments</span></div><div><b>3</b><span>Scenes</span></div><div><b>5</b><span>Capabilities</span></div><div><b>4</b><span>Timing modes</span></div></div>
-<h2 id="scenes"><a class="anchor" href="#scenes" aria-hidden="true">#</a>Scenes</h2>
-<div class="scenes"><a class="scene" href="fetch-iced-drink.html"><img src="assets/scenes/home.jpg" alt="Home scene: Fetch Iced Drink" loading="lazy"><span><b>Home</b>Fetch Iced Drink</span></a><a class="scene" href="pick-parcel.html"><img src="assets/scenes/warehouse.jpg" alt="Warehouse scene: Pick Parcel" loading="lazy"><span><b>Warehouse</b>Pick Parcel</span></a><a class="scene" href="collect-distillate.html"><img src="assets/scenes/laboratory.jpg" alt="Laboratory scene: Collect Distillate" loading="lazy"><span><b>Laboratory</b>Collect Distillate</span></a></div>
-<p class="muted small">Every task configuration is evaluated in all three scenes. Images show one example task per scene.</p>
-<h2 id="task-catalog"><a class="anchor" href="#task-catalog" aria-hidden="true">#</a>Task catalog</h2>
-<div class="table-wrap"><table class="data "><thead><tr><th>Group</th><th>Configs</th><th>Pages</th><th>Focus</th></tr></thead><tbody><tr><td><a class="tag cap ts" href="simulation.html#ts">Target Selection</a></td><td><span class="num">18</span></td><td><span class="num">15</span></td><td>Find the right target under ambiguity, hidden information, or changing goals.</td></tr><tr><td><a class="tag cap pe" href="simulation.html#pe">Precise Execution</a></td><td><span class="num">15</span></td><td><span class="num">13</span></td><td>Contact-rich manipulation under tight alignment and stability tolerances.</td></tr><tr><td><a class="tag cap mp" href="simulation.html#mp">Motion Prediction</a></td><td><span class="num">11</span></td><td><span class="num">10</span></td><td>Predict where moving objects will be and intercept them in time.</td></tr><tr><td><a class="tag cap rc" href="simulation.html#rc">Reactive Control</a></td><td><span class="num">21</span></td><td><span class="num">19</span></td><td>Watch continuous processes and intervene at the right moment.</td></tr><tr><td><a class="tag cap lh" href="simulation.html#lh">Long-Horizon Planning</a></td><td><span class="num">8</span></td><td><span class="num">8</span></td><td>Chain dependent stages whose state carries forward.</td></tr><tr><td><strong>Total</strong></td><td><span class="num"><strong>73</strong></span></td><td><span class="num"><strong>65</strong></span></td><td>57 workflows on 4 embodiments</td></tr></tbody></table></div>
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Simulation Tasks</a></li><li class="lvl2"><a href="#task-catalog">Task catalog</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers >
+      <h1>Simulation Tasks</h1>
+<div class="markdown">
+<p>Choose a capability, then a robot badge. If you know the ID or name, use the <a href="task-id-map.html">task lookup</a>.</p>
+<h2 id="task-catalog">Task catalog</h2>
+<nav aria-label="Task catalog" class="cap-links">
+<a href="#ts">Target Selection <b>18</b></a>
+<a href="#pe">Precise Execution <b>15</b></a>
+<a href="#mp">Motion Prediction <b>11</b></a>
+<a href="#rc">Reactive Control <b>21</b></a>
+<a href="#lh">Long-Horizon Planning <b>8</b></a>
+</nav>
 <div class="legend-row"><span><i class="mk sg" title="Single-arm gripper">1G</i> Single-arm gripper</span><span><i class="mk sd" title="Single-arm dexterous hand">1D</i> Single-arm dexterous hand</span><span><i class="mk dg" title="Dual-arm gripper">2G</i> Dual-arm gripper</span><span><i class="mk dd" title="Dual-arm dexterous hands">2D</i> Dual-arm dexterous hands</span></div>
-<h3 id="ts" class="banner ts"><a class="anchor" href="#ts" aria-hidden="true">#</a><span class="b-name">Target Selection</span><span class="b-meta">18 configs · 15 pages</span></h3>
-<div class="card-grid"><a class="task-card ts" href="pick-parcel.html"><span class="tc-img"><img src="assets/thumbs/pick-parcel--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pick Parcel</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card ts" href="sort-parcels.html"><span class="tc-img"><img src="assets/thumbs/sort-parcels--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Sort Parcels</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card ts" href="build-largest-number.html"><span class="tc-img"><img src="assets/thumbs/build-largest-number--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Build Largest Number (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="build-largest-number-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/build-largest-number-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Build Largest Number (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="probe-buttons.html"><span class="tc-img"><img src="assets/thumbs/probe-buttons--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Probe Buttons</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card ts" href="reload-order.html"><span class="tc-img"><img src="assets/thumbs/reload-order--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Reload Order</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card ts" href="spell-rondo.html"><span class="tc-img"><img src="assets/thumbs/spell-rondo--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Spell RONDO (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="spell-rondo-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/spell-rondo-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Spell RONDO (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="find-ball.html"><span class="tc-img"><img src="assets/thumbs/find-ball--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Find Ball (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="find-ball-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/find-ball-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Find Ball (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card ts" href="pack-order.html"><span class="tc-img"><img src="assets/thumbs/pack-order--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pack Order</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card ts" href="dispatch-parcels.html"><span class="tc-img"><img src="assets/thumbs/dispatch-parcels--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Dispatch Parcels</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card ts" href="flip-parcel.html"><span class="tc-img"><img src="assets/thumbs/flip-parcel--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Flip Parcel</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card ts" href="complete-kit.html"><span class="tc-img"><img src="assets/thumbs/complete-kit--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Complete Kit</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card ts" href="assemble-kit.html"><span class="tc-img"><img src="assets/thumbs/assemble-kit--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Assemble Kit</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a></div>
-<h3 id="pe" class="banner pe"><a class="anchor" href="#pe" aria-hidden="true">#</a><span class="b-name">Precise Execution</span><span class="b-meta">15 configs · 13 pages</span></h3>
-<div class="card-grid"><a class="task-card pe" href="match-rod-and-groove.html"><span class="tc-img"><img src="assets/thumbs/match-rod-and-groove--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Match Rod and Groove</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card pe" href="slice-banana.html"><span class="tc-img"><img src="assets/thumbs/slice-banana--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Slice Banana</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card pe" href="stack-bowls.html"><span class="tc-img"><img src="assets/thumbs/stack-bowls--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stack Bowls (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card pe" href="stack-bowls-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/stack-bowls-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stack Bowls (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card pe" href="slot-tools.html"><span class="tc-img"><img src="assets/thumbs/slot-tools--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Slot Tools</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card pe" href="pull-yellow-book.html"><span class="tc-img"><img src="assets/thumbs/pull-yellow-book--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pull Yellow Book (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card pe" href="pull-yellow-book-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/pull-yellow-book-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pull Yellow Book (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card pe" href="fetch-wrench.html"><span class="tc-img"><img src="assets/thumbs/fetch-wrench--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fetch Wrench</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card pe" href="block-wind.html"><span class="tc-img"><img src="assets/thumbs/block-wind--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Block Wind</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card pe" href="nest-bowl-sets.html"><span class="tc-img"><img src="assets/thumbs/nest-bowl-sets--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Nest Bowl Sets</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card pe" href="rack-two-mugs.html"><span class="tc-img"><img src="assets/thumbs/rack-two-mugs--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Rack Two Mugs</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card pe" href="harvest-tomato.html"><span class="tc-img"><img src="assets/thumbs/harvest-tomato--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Harvest Tomato</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card pe" href="build-pyramid.html"><span class="tc-img"><img src="assets/thumbs/build-pyramid--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Build Pyramid</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a></div>
-<h3 id="mp" class="banner mp"><a class="anchor" href="#mp" aria-hidden="true">#</a><span class="b-name">Motion Prediction</span><span class="b-meta">11 configs · 10 pages</span></h3>
-<div class="card-grid"><a class="task-card mp" href="hang-mug.html"><span class="tc-img"><img src="assets/thumbs/hang-mug--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Hang Mug</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card mp" href="stamp-sheets.html"><span class="tc-img"><img src="assets/thumbs/stamp-sheets--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stamp Sheets (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card mp" href="stamp-sheets-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/stamp-sheets-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stamp Sheets (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card mp" href="catch-balls.html"><span class="tc-img"><img src="assets/thumbs/catch-balls--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Catch Balls</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card mp" href="bank-ball.html"><span class="tc-img"><img src="assets/thumbs/bank-ball--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Bank Ball</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card mp" href="clear-track.html"><span class="tc-img"><img src="assets/thumbs/clear-track--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Clear Track</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card mp" href="bank-hidden-ball.html"><span class="tc-img"><img src="assets/thumbs/bank-hidden-ball--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Bank Hidden Ball</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card mp" href="fetch-tool-from-box.html"><span class="tc-img"><img src="assets/thumbs/fetch-tool-from-box--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fetch Tool from Box</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card mp" href="insert-pins.html"><span class="tc-img"><img src="assets/thumbs/insert-pins--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Insert Pins</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card mp" href="load-eggs.html"><span class="tc-img"><img src="assets/thumbs/load-eggs--dd.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Load Eggs</strong><span class="tc-tags"><i class="mk dd" title="Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span></span></a></div>
-<h3 id="rc" class="banner rc"><a class="anchor" href="#rc" aria-hidden="true">#</a><span class="b-name">Reactive Control</span><span class="b-meta">21 configs · 19 pages</span></h3>
-<div class="card-grid"><a class="task-card rc" href="fill-cup.html"><span class="tc-img"><img src="assets/thumbs/fill-cup--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fill Cup</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="stop-leak.html"><span class="tc-img"><img src="assets/thumbs/stop-leak--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stop Leak (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card rc" href="stop-leak-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/stop-leak-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Stop Leak (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card rc" href="collect-distillate.html"><span class="tc-img"><img src="assets/thumbs/collect-distillate--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Collect Distillate</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="titrate-solution.html"><span class="tc-img"><img src="assets/thumbs/titrate-solution--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Titrate Solution</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="separate-layers.html"><span class="tc-img"><img src="assets/thumbs/separate-layers--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Separate Layers</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="fetch-iced-drink.html"><span class="tc-img"><img src="assets/thumbs/fetch-iced-drink--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fetch Iced Drink (Single-Arm)</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i><span class="tag sp-atomic">Atomic</span><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card rc" href="fetch-iced-drink-dual-arm.html"><span class="tc-img"><img src="assets/thumbs/fetch-iced-drink-dual-arm--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fetch Iced Drink (Dual-Arm)</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span></span></a><a class="task-card rc" href="sear-steak.html"><span class="tc-img"><img src="assets/thumbs/sear-steak--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Sear Steak</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="dose-antifoam.html"><span class="tc-img"><img src="assets/thumbs/dose-antifoam--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Dose Antifoam</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="derust-plate.html"><span class="tc-img"><img src="assets/thumbs/derust-plate--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Derust Plate</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="plate-copper.html"><span class="tc-img"><img src="assets/thumbs/plate-copper--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Plate Copper</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="carbonate-limewater.html"><span class="tc-img"><img src="assets/thumbs/carbonate-limewater--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Carbonate Limewater</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card rc" href="brew-coffee.html"><span class="tc-img"><img src="assets/thumbs/brew-coffee--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Brew Coffee</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card rc" href="tilt-tray.html"><span class="tc-img"><img src="assets/thumbs/tilt-tray--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Tilt Tray</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card rc" href="catch-jet.html"><span class="tc-img"><img src="assets/thumbs/catch-jet--dd.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Catch Jet</strong><span class="tc-tags"><i class="mk dd" title="Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card rc" href="pour-agar.html"><span class="tc-img"><img src="assets/thumbs/pour-agar--dd.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pour Agar</strong><span class="tc-tags"><i class="mk dd" title="Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card rc" href="swirl-flask.html"><span class="tc-img"><img src="assets/thumbs/swirl-flask--dd.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Swirl Flask</strong><span class="tc-tags"><i class="mk dd" title="Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span></span></a><a class="task-card rc" href="pour-tea.html"><span class="tc-img"><img src="assets/thumbs/pour-tea--dd.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pour Tea</strong><span class="tc-tags"><i class="mk dd" title="Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span></span></a></div>
-<h3 id="lh" class="banner lh"><a class="anchor" href="#lh" aria-hidden="true">#</a><span class="b-name">Long-Horizon Planning</span><span class="b-meta">8 configs · 8 pages</span></h3>
-<div class="card-grid"><a class="task-card lh" href="pack-and-ship-carton.html"><span class="tc-img"><img src="assets/thumbs/pack-and-ship-carton--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Pack and Ship Carton</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card lh" href="burn-iron.html"><span class="tc-img"><img src="assets/thumbs/burn-iron--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Burn Iron</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span></span></a><a class="task-card lh" href="clear-and-pack-obstacles.html"><span class="tc-img"><img src="assets/thumbs/clear-and-pack-obstacles--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Clear and Pack Obstacles</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card lh" href="separate-and-assay-sample.html"><span class="tc-img"><img src="assets/thumbs/separate-and-assay-sample--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Separate and Assay Sample</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card lh" href="process-iron-wire.html"><span class="tc-img"><img src="assets/thumbs/process-iron-wire--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Process Iron Wire</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card lh" href="fetch-and-serve-steak.html"><span class="tc-img"><img src="assets/thumbs/fetch-and-serve-steak--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Fetch and Serve Steak</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card lh" href="prop-and-sort-tools.html"><span class="tc-img"><img src="assets/thumbs/prop-and-sort-tools--sg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Prop and Sort Tools</strong><span class="tc-tags"><i class="mk sg" title="Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span></span></a><a class="task-card lh" href="light-lamp-and-recycle-match.html"><span class="tc-img"><img src="assets/thumbs/light-lamp-and-recycle-match--dg.jpg" alt="" loading="lazy"></span><span class="tc-body"><strong>Light Lamp and Recycle Match</strong><span class="tc-tags"><i class="mk dg" title="Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span></span></a></div>
-<h2 id="related-topics"><a class="anchor" href="#related-topics" aria-hidden="true">#</a>Related topics</h2>
-<ul class="topics">
-<li><a href="embodiments.html">Embodiments &amp; Splits</a>: robot platforms, task splits and skills.</li>
-
-<li><a href="domain-randomization.html">Domain Randomization</a>: seed-controlled visual perturbations and the number of environments per task.</li>
-<li><a href="parallel-environments.html">Parallel Environments</a>: how many environments run on one GPU, and how to launch them.</li></ul>
-      </div>
-      <nav class="pagination"><a rel="prev" href="evaluation-issues.html"><span>‹ Prev</span><strong>Evaluation issues</strong></a><a rel="next" href="embodiments.html"><span>Next ›</span><strong>Embodiments &amp; Splits</strong></a></nav>
+<h3 id="ts" class="banner ts"><a class="anchor" href="#ts" aria-hidden="true">#</a><span class="b-name">Target Selection</span><span class="b-meta">18 tasks</span></h3>
+<div class="card-grid"><a class="task-card ts" data-task-number="01" href="pick-parcel.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pick-parcel--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pick Parcel</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="02" href="sort-parcels.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/sort-parcels--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Sort Parcels</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="03" href="build-largest-number.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/build-largest-number--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Build Largest Number</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="05" href="probe-buttons.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/probe-buttons--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Probe Buttons</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="14" href="reload-order.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/reload-order--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Reload Order</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="22" href="spell-rondo.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/spell-rondo--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Spell RONDO</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="26" href="find-ball.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/find-ball--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Find Ball</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="35" href="pack-order.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pack-order--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pack Order</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="39" href="dispatch-parcels.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/dispatch-parcels--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Dispatch Parcels</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="44" href="flip-parcel.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/flip-parcel--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Flip Parcel</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="47" href="complete-kit.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/complete-kit--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Complete Kit</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="48" href="assemble-kit.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/assemble-kit--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Assemble Kit</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="54" href="build-largest-number-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/build-largest-number-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Build Largest Number</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="56" href="spell-rondo-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/spell-rondo-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Spell RONDO</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="57" href="find-ball-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/find-ball-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Find Ball</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="66" href="build-largest-number-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/build-largest-number--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Build Largest Number</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="72" href="spell-rondo-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/spell-rondo--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Spell RONDO</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card ts" data-task-number="73" href="find-ball-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/find-ball--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Find Ball</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+</div>
+<h3 id="pe" class="banner pe"><a class="anchor" href="#pe" aria-hidden="true">#</a><span class="b-name">Precise Execution</span><span class="b-meta">15 tasks</span></h3>
+<div class="card-grid"><a class="task-card pe" data-task-number="04" href="match-rod-and-groove.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/match-rod-and-groove--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Match Rod and Groove</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="09" href="slice-banana.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/slice-banana--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Slice Banana</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="10" href="stack-bowls.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stack-bowls--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stack Bowls</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="11" href="slot-tools.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/slot-tools--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Slot Tools</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="17" href="pull-yellow-book.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pull-yellow-book--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pull Yellow Book</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="21" href="fetch-wrench.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-wrench--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch Wrench</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="23" href="block-wind.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/block-wind--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Block Wind</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="36" href="nest-bowl-sets.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/nest-bowl-sets--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Nest Bowl Sets</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="40" href="rack-two-mugs.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/rack-two-mugs--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Rack Two Mugs</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="50" href="build-pyramid.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/build-pyramid--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Build Pyramid</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="53" href="stack-bowls-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stack-bowls-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stack Bowls</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="55" href="pull-yellow-book-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pull-yellow-book-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pull Yellow Book</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="58" href="harvest-tomato.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/harvest-tomato--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Harvest Tomato</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="68" href="stack-bowls-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stack-bowls--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stack Bowls</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card pe" data-task-number="70" href="pull-yellow-book-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pull-yellow-book--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pull Yellow Book</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+</div>
+<h3 id="mp" class="banner mp"><a class="anchor" href="#mp" aria-hidden="true">#</a><span class="b-name">Motion Prediction</span><span class="b-meta">11 tasks</span></h3>
+<div class="card-grid"><a class="task-card mp" data-task-number="12" href="hang-mug.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/hang-mug--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Hang Mug</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="13" href="stamp-sheets.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stamp-sheets--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stamp Sheets</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="18" href="catch-balls.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/catch-balls--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Catch Balls</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="24" href="bank-ball.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/bank-ball--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Bank Ball</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="25" href="clear-track.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/clear-track--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Clear Track</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="34" href="bank-hidden-ball.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/bank-hidden-ball--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Bank Hidden Ball</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="43" href="fetch-tool-from-box.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-tool-from-box--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch Tool from Box</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="49" href="insert-pins.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/insert-pins--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Insert Pins</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="59" href="stamp-sheets-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stamp-sheets-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stamp Sheets</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="61" href="load-eggs.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/load-eggs--dd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Load Eggs</strong>
+    <span class="tc-tags"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card mp" data-task-number="69" href="stamp-sheets-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stamp-sheets--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stamp Sheets</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+</div>
+<h3 id="rc" class="banner rc"><a class="anchor" href="#rc" aria-hidden="true">#</a><span class="b-name">Reactive Control</span><span class="b-meta">21 tasks</span></h3>
+<div class="card-grid"><a class="task-card rc" data-task-number="06" href="fill-cup.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fill-cup--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fill Cup</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="07" href="stop-leak.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stop-leak--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stop Leak</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="08" href="collect-distillate.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/collect-distillate--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Collect Distillate</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="15" href="titrate-solution.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/titrate-solution--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Titrate Solution</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="16" href="separate-layers.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/separate-layers--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Separate Layers</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="19" href="fetch-iced-drink.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-iced-drink--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch Iced Drink</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="27" href="sear-steak.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/sear-steak--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Sear Steak</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="28" href="dose-antifoam.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/dose-antifoam--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Dose Antifoam</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="29" href="derust-plate.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/derust-plate--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Derust Plate</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="30" href="plate-copper.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/plate-copper--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Plate Copper</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="32" href="carbonate-limewater.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/carbonate-limewater--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Carbonate Limewater</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="45" href="brew-coffee.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/brew-coffee--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Brew Coffee</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="51" href="fetch-iced-drink-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-iced-drink-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch Iced Drink</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="52" href="stop-leak-dual-arm.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stop-leak-dual-arm--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stop Leak</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="60" href="tilt-tray.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/tilt-tray--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Tilt Tray</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="62" href="catch-jet.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/catch-jet--dd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Catch Jet</strong>
+    <span class="tc-tags"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="63" href="pour-agar.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pour-agar--dd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pour Agar</strong>
+    <span class="tc-tags"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="64" href="swirl-flask.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/swirl-flask--dd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Swirl Flask</strong>
+    <span class="tc-tags"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="65" href="pour-tea.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pour-tea--dd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pour Tea</strong>
+    <span class="tc-tags"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="67" href="stop-leak-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/stop-leak--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Stop Leak</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+<a class="task-card rc" data-task-number="71" href="fetch-iced-drink-dex.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-iced-drink--sd.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch Iced Drink</strong>
+    <span class="tc-tags"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i><span class="tag sp-cross">Cross-Embodiment</span></span>
+  </span>
+</a>
+</div>
+<h3 id="lh" class="banner lh"><a class="anchor" href="#lh" aria-hidden="true">#</a><span class="b-name">Long-Horizon Planning</span><span class="b-meta">8 tasks</span></h3>
+<div class="card-grid"><a class="task-card lh" data-task-number="20" href="pack-and-ship-carton.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/pack-and-ship-carton--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Pack and Ship Carton</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="31" href="burn-iron.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/burn-iron--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Burn Iron</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-atomic">Atomic</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="33" href="clear-and-pack-obstacles.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/clear-and-pack-obstacles--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Clear and Pack Obstacles</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="37" href="separate-and-assay-sample.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/separate-and-assay-sample--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Separate and Assay Sample</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="38" href="process-iron-wire.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/process-iron-wire--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Process Iron Wire</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="41" href="fetch-and-serve-steak.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/fetch-and-serve-steak--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Fetch and Serve Steak</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="42" href="prop-and-sort-tools.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/prop-and-sort-tools--sg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Prop and Sort Tools</strong>
+    <span class="tc-tags"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i><span class="tag sp-comp">Compositional</span></span>
+  </span>
+</a>
+<a class="task-card lh" data-task-number="46" href="light-lamp-and-recycle-match.html">
+  <span class="tc-img">
+    <img alt="" loading="lazy" src="assets/thumbs/light-lamp-and-recycle-match--dg.jpg">
+  </span>
+  <span class="tc-body">
+    <strong>Light Lamp and Recycle Match</strong>
+    <span class="tc-tags"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i><span class="tag sp-ded">Dedicated</span></span>
+  </span>
+</a>
+</div>
+</div>
+      <nav class="pagination">
+<a href="evaluation-issues.html" rel="prev"><span>‹ Prev</span><strong>Evaluation issues</strong></a><a href="task-id-map.html" rel="next"><span>Next ›</span><strong>Task IDs and Names</strong></a>      </nav>
     </main>
   </div>
 </div>
-<footer class="foot"><div class="flag" aria-hidden="true"></div><div class="foot-in"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span>The world doesn't wait · RUABench Wiki</span></div></footer>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
 <div class="search-modal" hidden>
-  <div class="search-dialog" role="dialog" aria-label="Search">
-    <div class="search-head"><input type="search" placeholder="Search guides, tasks and embodiments…" aria-label="Search query"><button class="search-close" type="button">Esc</button></div>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
     <ul class="search-results"></ul>
   </div>
 </div>
-<div class="lightbox" hidden><img alt=""><p></p></div>
-<script src="assets/portal.js?v=6"></script>
-<script src="assets/search-index.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
-
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

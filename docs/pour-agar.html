@@ -1,181 +1,447 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pour Agar | RUABench Wiki</title>
-<meta name="description" content="The workspace contains three covered Petri dishes and a warm flask of liquid agar resting on a yellow coaster on the laboratory bench. The robot’s objective is to slit-open each dish lid in turn, pour the target volume of agar into all three dishes before it gels without spilling, reclose every lid, and return the flask upright onto the yellow coaster with both hands clear.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<link rel="stylesheet" href="assets/portal.css?v=9">
-<link rel="alternate" hreflang="en" href="pour-agar.html">
-<link rel="alternate" hreflang="zh-Hans" href="zh/pour-agar.html">
-<link rel="stylesheet" href="assets/readability.css?v=2">
-<script src="assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="assets/white.css?v=14"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pour Agar | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="pour-agar.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/pour-agar.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-  <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <a class="brand" href="index.html" aria-label="RUABench Wiki home"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span class="brand-sub">Wiki</span></a>
-  <button class="search-btn" type="button" aria-label="Search guides and tasks"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z"/></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
-  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-  <a class="doc-locale" href="zh/pour-agar.html" hreflang="zh-Hans" lang="zh-Hans" aria-label="切换至简体中文">中文</a>
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/pour-agar.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><nav class="tower" aria-label="Main"><details class="tw-group doc-group"><summary><span class="tw-cap">Home</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Usage</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
-<li><a href="installation.html">Install &amp; Download</a></li>
-<li><a href="policy-integration.html">Policy Integration</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Evaluation</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
-<li><a href="evaluation-protocol.html">Protocol &amp; Timing</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Common Issues</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
-<li><a href="installation-issues.html">Installation Issues</a></li>
-<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
-<details class="tw-group simulation-group" open=""><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">Overview</a></li>
-<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
-
-<li><a href="domain-randomization.html">Domain Randomization</a></li>
-<li><a href="parallel-environments.html">Parallel Environments</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
-</ul></details>
-<details class="tw-group rc" open=""><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
-<li><a class="tw-row" href="pour-agar.html" aria-current="page"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">Community</a>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Leaderboard</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
-
-
-
-
-
-
-
-</nav></aside>
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >Policy Integration</a>
+          </li>
+          <li>
+            <a href="configuration.html" >Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group" open>
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" open>
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" aria-current="page">
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
   <div class="main-frame">
-    <aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Pour Agar</a></li><li class="lvl2"><a href="#detailed-instruction">Detailed Instruction</a></li><li class="lvl2"><a href="#score">Score</a></li><li class="lvl3"><a href="#at-score">Online Time Budgets</a></li></ul></div></aside>
-    <main id="content">
-      <div class="task-hero"><div class="th-main"><h1>Pour Agar</h1><div class="th-meta"><a class="tag cap rc" href="simulation.html#rc">Reactive Control</a><a class="tag cap pe sec" href="simulation.html#pe">Precise Execution</a><span class="tag sp-ded">Dedicated</span><span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span></div></div></div>
-      <div class="markdown">
-<div class="media n1"><figure class="win"><div class="win-body"><video src="assets/video/pour-agar--dd.mp4" poster="assets/thumbs/pour-agar--dd.jpg" controls muted loop playsinline autoplay preload="metadata"></video></div></figure></div>
-<div class="info rc "><table><tr><th scope="row">Instruction</th><td>“Crack each lid at one corner with your left hand and use your right hand to pour 18 to 28 mL of agar into each dish before it gels, close each lid flush, and return the flask upright to its coaster.”</td></tr><tr><th scope="row">Description</th><td>The workspace contains three covered Petri dishes and a warm flask of liquid agar resting on a yellow coaster on the laboratory bench. The robot’s objective is to slit-open each dish lid in turn, pour the target volume of agar into all three dishes before it gels without spilling, reclose every lid, and return the flask upright onto the yellow coaster with both hands clear.</td></tr><tr><th scope="row">Dynamics</th><td><span class="tag dyn">Process Evolution</span><br>The agar gels over time; all three dishes must be filled before it sets.</td></tr><tr><th scope="row">Data Source</th><td>None (held out)</td></tr><tr><th scope="row">Usage</th><td>Eval only (held out)</td></tr></table></div>
-<h2 id="detailed-instruction"><a class="anchor" href="#detailed-instruction" aria-hidden="true">#</a>Detailed Instruction</h2>
-<p>The insulated flask starts with 78.0 mL of molten agar heated to 61.5–65.5 °C, which cools steadily toward 22.0 °C (cooling rate 0.0205 s⁻¹) and solidifies at 45.0 °C within a tight 32 s episode budget. For each dish, the left Sharpa hand must hinge only one corner of the lid open by at least 5 mm while keeping the far edge seated; lifting a lid completely off its dish immediately fails.</p><p>Simultaneously, the right hand wraps the conical flask and lowers its rim into the open corner wedge to pour 18.0–28.0 mL into each dish (at most 20.0 mL/s, keeping cumulative spillage at or below 10.0 mL). The left hand must close each filled lid flush within 15 degrees of tilt within 8.0 s of filling. Once all three dishes are filled and sealed before gelation, return the flask upright within 5.5 cm horizontally and 12 degrees of tilt on the yellow coaster (speed at most 0.05 m/s) with hands clear (at most 1.0 N) for 0.5 s.</p>
-<h2 id="score"><a class="anchor" href="#score" aria-hidden="true">#</a>Score</h2>
-<div class="table-wrap"><table class="data score"><thead><tr><th scope="col">Score</th><th scope="col">Condition</th></tr></thead><tbody><tr><td><span class="pts">0</span></td><td>No milestone is completed.</td></tr><tr><td><span class="pts">18</span></td><td>First Petri dish filled with 18.0–28.0 mL of molten agar via an aseptic corner-cracked lid slit before gelation.</td></tr><tr><td><span class="pts">36</span></td><td>Second Petri dish filled with 18.0–28.0 mL of molten agar via an aseptic corner-cracked lid slit.</td></tr><tr><td><span class="pts">54</span></td><td>Third Petri dish filled with 18.0–28.0 mL of molten agar via an aseptic corner-cracked lid slit.</td></tr><tr><td><span class="pts">63</span></td><td>First filled Petri dish lid resealed flush (within 15 degrees tilt) within the 8.0 s post-fill limit.</td></tr><tr><td><span class="pts">72</span></td><td>Second filled Petri dish lid resealed flush (within 15 degrees tilt) within the 8.0 s post-fill limit.</td></tr><tr><td><span class="pts">81</span></td><td>Third filled Petri dish lid resealed flush (within 15 degrees tilt) within the 8.0 s post-fill limit.</td></tr><tr><td><span class="pts">90</span></td><td>Agar flask returned upright onto the yellow coaster (within 5.5 cm horizontally and 12 degrees tilt, speed at most 0.05 m/s) with hands clear.</td></tr><tr><td><span class="pts">100</span></td><td>All three dishes filled and sealed before gelation with the flask held steadily on the coaster for 0.5 s.</td></tr></tbody></table></div>
-<div class="task-budget">
-<div class="budget-heading"><h3 id="at-score"><a class="anchor" href="#at-score" aria-hidden="true">#</a>Online Time Budgets</h3><span>Simulation limit 32 s</span><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores" aria-label="AT-Score formula and example">AT-Score →</a></div>
-<table class="budget-table" aria-labelledby="at-score">
-<thead><tr><th scope="col">Online-Slow <span>· 0.125×</span></th><th scope="col">Online-Medium <span>· 0.25×</span></th><th scope="col">Online-Real-Time <span>· 1×</span></th></tr></thead>
-<tbody><tr><td>256 s</td><td>128 s</td><td>32 s</td></tr></tbody>
-</table></div>
-<p class="task-run-link"><a href="quick-evaluation.html">Run Pour Agar in Quick evaluation →</a></p>
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Pour Agar</a></li><li class="lvl2"><a href="#score">Score</a></li><li class="lvl2"><a href="#at-score">Online Time Budgets</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers >
+      <div class="task-hero" data-task-id="DX-PETRI-01" data-task-number="63">
+  <div class="th-main">
+    <h1>Pour Agar</h1>
+    <div class="th-meta">
+      <a class="tag cap rc" href="simulation.html#rc">Reactive Control</a>
+      <span class="tag sp-ded">Dedicated</span>
+      <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span>
+      <code>DX-PETRI-01</code>
+    </div>
+  </div>
+</div>
+<div class="markdown">
+  <div class="media n1">
+    <figure class="win">
+      <div class="win-body">
+        <video autoplay controls loop muted playsinline preload="metadata"
+               poster="assets/thumbs/pour-agar--dd.jpg" src="https://ruabench.github.io/docs/assets/video/pour-agar--dd.mp4"></video>
       </div>
-      <nav class="pagination"><a rel="prev" href="catch-jet.html"><span>‹ Prev</span><strong>Catch Jet</strong></a><a rel="next" href="swirl-flask.html"><span>Next ›</span><strong>Swirl Flask</strong></a></nav>
+    </figure>
+  </div>
+  <div class="info rc"><table>
+    <tr><th scope="row">Instruction</th><td>Crack each lid at one corner with your left hand and use your right hand to pour 18 to 28 mL of agar into each dish before it gels, close each lid flush, and return the flask upright to its coaster</td></tr>
+    <tr><th scope="row">Description</th><td>The workspace contains three covered Petri dishes and a warm flask of liquid agar resting on a yellow coaster on the laboratory bench. The robot’s objective is to slit-open each dish lid in turn, pour the target volume of agar into all three dishes before it gels without spilling, reclose every lid, and return the flask upright onto the yellow coaster with both hands clear</td></tr>
+  </table></div>
+  <h2 id="score"><a aria-hidden="true" class="anchor" href="#score">#</a>Score</h2>
+  <div class="table-wrap"><table class="data score">
+    <thead><tr><th scope="col">Score</th><th scope="col">Condition</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pts">0</span></td><td>No milestone is completed</td></tr>
+      <tr><td><span class="pts">18</span></td><td>Fill the first dish through a small lid opening before the agar sets</td></tr>
+      <tr><td><span class="pts">36</span></td><td>Fill the second dish through a small lid opening before the agar sets</td></tr>
+      <tr><td><span class="pts">54</span></td><td>Fill the third dish through a small lid opening before the agar sets</td></tr>
+      <tr><td><span class="pts">63</span></td><td>Close the first dish promptly</td></tr>
+      <tr><td><span class="pts">72</span></td><td>Close the second dish promptly</td></tr>
+      <tr><td><span class="pts">81</span></td><td>Close the third dish promptly</td></tr>
+      <tr><td><span class="pts">90</span></td><td>Return the flask upright to the yellow pad</td></tr>
+      <tr><td><span class="pts">100</span></td><td>All three dishes are filled and sealed in time with the flask parked</td></tr>
+    </tbody>
+  </table></div>
+  <div class="task-budget">
+    <div class="budget-heading">
+      <h2 id="at-score"><a aria-hidden="true" class="anchor" href="#at-score">#</a>Online Time Budgets</h2>
+      <a href="evaluation-protocol.html#evaluation-protocol-read-the-scores"
+         aria-label="AT-Score formula and example">AT-Score →</a>
+    </div>
+    <table class="budget-table" aria-labelledby="at-score">
+      <thead><tr>
+<th scope="col">Online-Slow <span>· 0.125×</span></th><th scope="col">Online-Medium <span>· 0.25×</span></th><th scope="col">Online-Real-Time <span>· 1×</span></th>      </tr></thead>
+      <tbody><tr>
+<td>400 s</td><td>200 s</td><td>50 s</td>      </tr></tbody>
+    </table>
+  </div>
+  <p class="task-run-link"><a href="evaluation-protocol.html#quick-evaluation">Evaluation guide →</a></p>
+</div>
+      <nav class="pagination">
+<a href="catch-jet.html" rel="prev"><span>‹ Prev</span><strong>Catch Jet</strong></a><a href="swirl-flask.html" rel="next"><span>Next ›</span><strong>Swirl Flask</strong></a>      </nav>
     </main>
   </div>
 </div>
-<footer class="foot"><div class="flag" aria-hidden="true"></div><div class="foot-in"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span>The world doesn't wait · RUABench Wiki</span></div></footer>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
 <div class="search-modal" hidden>
-  <div class="search-dialog" role="dialog" aria-label="Search">
-    <div class="search-head"><input type="search" placeholder="Search guides, tasks and embodiments…" aria-label="Search query"><button class="search-close" type="button">Esc</button></div>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
     <ul class="search-results"></ul>
   </div>
 </div>
-<div class="lightbox" hidden><img alt=""><p></p></div>
-<script src="assets/portal.js?v=6"></script>
-<script src="assets/search-index.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
-
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

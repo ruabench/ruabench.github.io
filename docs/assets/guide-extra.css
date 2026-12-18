@@ -93,3 +93,6 @@ html[lang="zh-Hans"] {
 .guide-body .overview-table th:first-child { width: 37%; }
 .guide-body .overview-table td a { display: block; }
 .guide-body .overview-table tbody th { text-align: left; }
+.guide-body table.data.centered th,
+.guide-body table.data.centered td { text-align: center; vertical-align: middle; }
+.guide-body table.data.centered tbody th { white-space: nowrap; }

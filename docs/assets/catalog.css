@@ -1,0 +1,53 @@
+/* Keep the section outline and give the article more room on desktop. */
+@media (min-width: 52.01rem) {
+  :root { --sidebar-w: clamp(15rem, 18vw, 17rem); }
+}
+#content .cap-links { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.45rem; margin:1rem 0; }
+#content .cap-links a {
+  display:flex; justify-content:space-between; align-items:center; gap:.6rem;
+  min-width:0; overflow-wrap:anywhere; padding:.55rem .55rem; border:1px solid var(--edge2);
+  border-radius:.4rem; color:var(--ink); background:var(--panel2); font-size:.92rem;
+}
+#content .cap-links a:is(:focus-visible,:hover) { border-color:var(--red); }
+#content .cap-links b { color:var(--time); flex:none; }
+@media (max-width: 900px) {
+  #content .cap-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #content .cap-links a:last-child { grid-column:1/-1; }
+}
+/* Keep the recording and task summary together. */
+#content .task-hero + .markdown > :is(.media.n1, .info) {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+#content[data-center-headers] table > thead > tr:first-child > *,
+#content[data-center-headers] table:not(:has(thead), .info table) > tbody:first-of-type > tr:first-child > *,
+#content table.data.score thead th { text-align: center; }
+#content table[aria-labelledby="task-id-map"] :is(th, td),
+#content .info th { text-align: center; }
+#content .info th { vertical-align: middle; }
+#content .info td { text-align: left; }
+#content table.data.score :is(th, td):first-child { width: 26%; }
+#content .budget-heading {
+  margin: 2.6rem 0 .9rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--edge);
+}
+#content .budget-heading h2 { margin: 0; padding-bottom: 0; border: 0; }
+#evaluation-protocol-read-the-scores + .table-wrap table.data tbody td { text-align: left; }
+/* Use the statistic cards' neutral surface, with separate syntax colors in dark mode. */
+html[data-theme] #content :is(.codebox,.codebar,pre,pre code) {
+  background:var(--panel3); color:var(--ink);
+}
+html[data-theme] #content .codebar button { color:var(--ink); background:var(--panel); border-color:var(--edge2); }
+#content .tok-comment { color:#b2c2ce; }
+#content .tok-string { color:#a6eab9; }
+#content .tok-command { color:#ffb9a7; font-weight:600; }
+#content .tok-option { color:#92d9ff; }
+#content .tok-number { color:#f9d383; }
+html[data-theme="light"] #content .tok-comment { color:#516170; }
+html[data-theme="light"] #content .tok-string { color:#17623a; }
+html[data-theme="light"] #content .tok-command { color:#922020; }
+html[data-theme="light"] #content .tok-option { color:#13548a; }
+html[data-theme="light"] #content .tok-number { color:#824509; }
+
+/* Layout comparison */

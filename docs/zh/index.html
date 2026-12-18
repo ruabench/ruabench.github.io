@@ -1,235 +1,394 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>RUABench 首页 | RUABench Wiki</title>
-<meta content="面向机器人使用智能体的实时动态操作基准" name="description"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/style.css?v=5" rel="stylesheet"/>
-<link href="../assets/portal.css?v=12" rel="stylesheet"/><link href="../media/release/guide.css" rel="stylesheet"/><link href="../assets/guide-extra.css?v=3" rel="stylesheet"/><link href="../index.html" hreflang="en" rel="alternate"/><link href="../zh/index.html" hreflang="zh-Hans" rel="alternate"/><link rel="stylesheet" href="../assets/readability.css?v=2">
-<script src="../assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="../assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUABench 首页 | RUABench Wiki</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../media/release/guide.css"><link rel="stylesheet" href="../assets/guide-extra.css">  <link rel="stylesheet" href="../assets/readability.css">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/white.css">
+  <link rel="stylesheet" href="../assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/index.html">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">跳到正文</a>
 <header class="header">
-<button aria-expanded="false" aria-label="切换导航" class="menu-btn">☰</button>
-<a aria-label="RUABench 文档首页" class="brand" href="index.html"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181"/><span class="brand-sub">Wiki</span></a>
-<button aria-label="搜索文档和任务" class="search-btn" type="button"><svg height="15" viewBox="0 0 24 24" width="15"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z" fill="currentColor"></path></svg><span>搜索文档和任务</span><kbd>Ctrl K</kbd></button>
-<button class="theme-toggle" type="button" aria-label="切换深色或浅色模式" title="切换深色或浅色模式"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">项目官网 ↗</a>
-<a aria-label="Switch to English" class="doc-locale" href="../index.html" hreflang="en" lang="en">EN</a></header>
+  <button aria-expanded="false" aria-label="切换导航" class="menu-btn">☰</button>
+  <a aria-label="RUABench 文档首页" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>搜索文档与任务</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="切换深色或浅色模式" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 RLinf/RUABench 仓库">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+  <a class="doc-locale" href="../index.html" hreflang="en" lang="en">EN</a>
+</header>
 <div class="layout">
-<aside class="sidebar"><nav aria-label="Main" class="tower"><details class="tw-group doc-group" open=""><summary><span class="tw-cap">首页</span></summary>
-<ul class="tw-guides"><li><a href="index.html" aria-current="page">RUABench</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">使用指南</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">概览</a></li>
-<li><a href="installation.html">安装与下载</a></li>
-<li><a href="policy-integration.html">策略接入</a></li>
-<li><a href="configuration.html">配置</a></li>
-<li><a href="quick-evaluation.html">快速评测</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">评测</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">概览</a></li>
-<li><a href="evaluation-protocol.html">评测协议与计时</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">评分指标（SR、Score、AT-Score）</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">200 Hz 物理轨迹回放校验</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">套件评测</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">评测结果提交</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">常见问题</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">概览</a></li>
-<li><a href="installation-issues.html">安装问题</a></li>
-<li><a href="evaluation-issues.html">评测问题</a></li></ul></details>
-<details class="tw-group simulation-group"><summary class="tw-head"><span class="tw-cap">仿真任务</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">概览</a></li>
-<li><a href="embodiments.html">本体与任务划分</a></li>
-
-<li><a href="domain-randomization.html">域随机化</a></li>
-<li><a href="parallel-environments.html">并行环境</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">目标选择</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">传送带包裹入篮</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">传送带分类分拣</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">组成最大三位数</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂组成最大三位数</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">未知按钮映射探查与分流</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">订单变更装载</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">拼写 RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂拼写 RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">旋转转盘揭杯找球送入碗</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂旋转转盘揭杯找球送入碗</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">随机订单装箱与移动载盘出货</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">抽屉找件与托盘发货</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">将包裹翻至标签朝上</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">检查套件并补齐缺件</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">按工单组装两件式套件</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">精确执行</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">杆长与槽道匹配</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">取移动碗、切香蕉、整碗返带</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">多碗收集与嵌套</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂多碗收集与嵌套</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">工具归位与入槽</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">取出黄色书并平放桌面</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂取出黄色书并平放桌面</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">取出扳手并放到指定位置</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">放稳挡风板保护两颗小球</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">餐具分类套叠与移动托盘交付</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">两杯避水与固定挂架收纳</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">采摘传送带上的无叶番茄</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">用传送带送料搭建乐高金字塔</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">运动预测</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">移动挂钩挂杯</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">传送带盖章</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂传送带盖章</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">拦住滚动小球并扶正回收篮</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">摆放反弹板使小球入篮</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">清理环轨并让机车完成一圈</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">揭杯找球并反弹入篮</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">从移动工具箱中取物</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">动态双销插入</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">移动托盘装蛋与次品分拣</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">反应控制</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">持续接液与整杯交付</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">漏水救包裹与关阀</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂漏水救包裹与关阀</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">固定接液，提前盖灭酒精灯</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">分次滴加，等待混匀后停滴</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">混合、分层并提前关阀收集</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">取出瓶装饮料并关闭小冰箱</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂取出瓶装饮料并关闭小冰箱</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">单面煎牛排、装盘并归还锅铲</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">培养过程消泡剂按需滴加</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">酸洗除锈与及时取出</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">选择性电解回收铜</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">石灰水碳酸化终点控制</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">手冲咖啡与工具归位</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">倾斜托盘控制小球到达目标</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">小孔射流收集</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">向培养皿无菌分装热琼脂并归还烧瓶</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">双手滴定</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">固定壶盖并均匀分茶</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">长程规划</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">合上纸箱并装上移动载盘</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">氧气中的铁丝燃烧</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">清理轨道并装箱回收</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">分液收集后滴定质检</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">同一铁丝除锈、加热与富氧燃烧</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">冷柜备料与牛排装盘</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">撑箱备料与移动盒匹配收纳</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">点燃酒精灯与回收火柴</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">社区</a>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">榜单</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">榜单</a></li></ul></details>
-
-
-
-
-
-
-
-
-</nav></aside>
-<div class="main-frame">
-<aside class="toc"><div class="toc-inner"><h2>本页目录</h2><ul><li class="lvl1"><a href="#content">RUABench</a></li><li class="lvl2"><a href="#paper-details">作者与合作机构</a></li><li class="lvl2"><a href="#project-introduction">项目介绍</a></li><li class="lvl2"><a href="#rollout-examples">四种本体的任务演示</a></li><li class="lvl2"><a href="#benchmark-overview">基准概览</a></li><li class="lvl2"><a href="#sources-of-time-pressure">时间压力从哪里来</a></li><li class="lvl2"><a href="#real-time-evaluation">推理期间，场景会推进多久？</a></li><li class="lvl2"><a href="#benchmark-findings">主要实验结果</a></li><li class="lvl2"><a href="#release-notes">2026 年 12 月发布动态</a></li><li class="lvl2"><a href="#cite-ruabench">引用 RUABench</a></li><li class="lvl2"><a href="#acknowledgements">致谢</a></li><li class="lvl2"><a href="#license">许可协议</a></li></ul></div></aside>
-<main class="guide-page" id="content"><article class="markdown guide-body project-paper">
-<div class="paper-head">
+  <aside class="sidebar">
+    <nav aria-label="主导航" class="tower">
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">首页</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" aria-current="page">RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">使用指南</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >概览</a>
+          </li>
+          <li>
+            <a href="installation.html" >安装与下载</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >策略接入</a>
+          </li>
+          <li>
+            <a href="configuration.html" >配置</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >模型评测</a>
+          </li>
+          <li>
+            <a href="submission.html" >榜单提交</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">常见问题</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >概览</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >安装问题</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >评测问题</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group">
+        <summary class="tw-head">
+          <span class="tw-cap">仿真任务</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >概览</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >任务 ID 与名称对照</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >本体与任务划分</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >域随机化</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >并行环境</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">目标选择</span><span class="tw-n" title="任务页数">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">传送带包裹入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">包裹分类分拣</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">未知按钮映射探查与分流</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">订单变更装载</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">随机订单装箱与移动载盘出货</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">抽屉找件与托盘发货</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">将包裹翻至标签朝上</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">检查套件并补齐缺件</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">按工单组装两件式套件</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">精确执行</span><span class="tw-n" title="任务页数">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">杆长与槽道匹配</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">切分香蕉</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">工具归位与入槽</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出扳手并放到指定位置</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">放稳挡风板保护两颗小球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">餐具分类套叠与移动托盘交付</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">按序悬挂两只马克杯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">用传送带送料搭建乐高金字塔</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">采摘传送带上的番茄</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">运动预测</span><span class="tw-n" title="任务页数">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">移动挂钩挂杯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">拦住滚动小球并扶正回收篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">摆放反弹板使小球入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">清理环轨并让机车完成一圈</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">揭杯找球并反弹入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">从移动工具箱中取物</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">动态双销插入</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">移动托盘装蛋与次品分拣</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">反应控制</span><span class="tw-n" title="任务页数">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">持续接液与整杯交付</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">固定接液，提前盖灭酒精灯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">分次滴加，等待混匀后停滴</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">混合、分层并提前关阀收集</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">煎牛排</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">培养过程消泡剂按需滴加</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">酸洗除锈与及时取出</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">选择性电解回收铜</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">石灰水碳酸化终点控制</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">手冲咖啡</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">倾斜托盘控制小球到达目标</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">小孔射流收集</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">琼脂分装</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">双手协同滴定</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">固定壶盖并均匀分茶</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">长程规划</span><span class="tw-n" title="任务页数">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">合上纸箱并装上移动载盘</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">氧气中的铁丝燃烧</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">清理轨道并装箱回收</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">分液收集后滴定质检</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">同一铁丝除锈、加热与富氧燃烧</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">冷柜备料与牛排装盘</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">撑箱备料与移动盒匹配收纳</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">点燃酒精灯与回收火柴</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >社区</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">榜单</a>
+    </nav>
+  </aside>
+  <div class="main-frame">
+    <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
+      <ul><li class="lvl1"><a href="#content">RUABench</a></li><li class="lvl2"><a href="#paper-details">作者与合作机构</a></li><li class="lvl2"><a href="#project-introduction">项目介绍</a></li><li class="lvl2"><a href="#rollout-examples">四种本体的任务演示</a></li><li class="lvl2"><a href="#benchmark-overview">基准概览</a></li><li class="lvl3"><a href="#benchmark-tasks">任务与机器人</a></li><li class="lvl3"><a href="#benchmark-evaluation">评测与结果</a></li><li class="lvl2"><a href="#release-notes">最新动态</a></li><li class="lvl2"><a href="#cite-ruabench">引用 RUABench</a></li><li class="lvl2"><a href="#acknowledgements">致谢</a></li><li class="lvl2"><a href="#license">许可协议</a></li></ul>
+    </div></aside>
+    <main id="content" class="guide-page">
+      <article class="markdown guide-body project-paper">
+<div class="paper-head" id="paper-details">
 <div class="paper-heading doc-heading">
-<h1>RUABench</h1>
-<p class="paper-title">面向机器人使用智能体的实时动态操作基准</p>
-<p class="home-intro"><strong>环境不会停下来等策略做决定。</strong> 当策略还在选择抓取姿势，传送带上的包裹可能已经离开机械臂的工作范围。RUABench 在 73 项动态任务配置、4 种机器人本体和 3 档在线速率下，衡量这种延迟带来的影响。</p>
+<h1><img alt="RUABench" class="logo-dark" height="592" src="../assets/brand/logo.svg" width="2181"/>
+<img alt="RUABench" class="logo-light" height="592" src="../assets/brand/logo-light.svg" width="2181"/></h1>
+<a class="home-team" href="https://ruabench.github.io/#authors" rel="noopener noreferrer" target="_blank">RUABench Team</a>
+<nav aria-label="项目链接" class="resource-links">
+<a data-icon="github" href="https://github.com/RLinf/RUABench" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a data-icon="huggingface" href="https://huggingface.co/datasets/RLinf/RUABench" rel="noopener noreferrer" target="_blank">Hugging Face</a>
+<a data-icon="paper" href="https://arxiv.org/abs/2612.25287" rel="noopener noreferrer" target="_blank">arXiv 论文</a>
+<a data-icon="website" href="https://ruabench.github.io/" rel="noopener noreferrer" target="_blank">项目官网</a>
+</nav>
 <nav aria-label="开始使用 RUABench" class="home-guides">
-<a href="installation.html">安装 RUABench →</a>
-<a href="quick-evaluation.html">试跑包裹分拣 →</a>
-<a href="simulation.html">仿真任务→</a><a href="usage.html">浏览使用指南 →</a></nav>
+<a href="installation.html">快速安装</a>
+<a href="evaluation-protocol.html">快速评测</a>
+<a href="simulation.html">任务目录</a>
+<a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">提问与反馈</a>
+</nav>
 </div>
-<dl class="paper-record" id="paper-details">
-<div class="record-row">
-<dt>作者</dt>
-<dd>
-<div class="author-group"><p class="author-role">核心贡献者<sup>*</sup></p>
-<p class="author-list">
-<span><a href="https://github.com/Iron-Wph" rel="noopener noreferrer" target="_blank">Peihong Wang</a><sup>8,10,*</sup></span>,
-<span><a href="https://liushb9.github.io/" rel="noopener noreferrer" target="_blank">Shengbang Liu</a><sup>1,2,*</sup></span>,
-<span><a href="https://scholar.google.com/citations?user=anzJHW8AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Shengjie Ye</a><sup>1,20,*</sup></span>,
-<span><a href="https://github.com/hootandy321" rel="noopener noreferrer" target="_blank">Xingyu Liu</a><sup>9,*</sup></span>,
-<span><a href="https://github.com/huanming99" rel="noopener noreferrer" target="_blank">Huanming Zhang</a><sup>1,*</sup></span>,
-<span><a href="https://github.com/tuo3288" rel="noopener noreferrer" target="_blank">Yuzhuo Miao</a><sup>8,17,*</sup></span>,
-<span>Mingjie Wei<sup>4,8,17,*</sup></span>,
-<span><a href="https://elessar123.github.io/yixian_homepage.github.io/" rel="noopener noreferrer" target="_blank">Yixian Zhang</a><sup>1,2,*</sup></span>
-</p></div>
-<div class="author-group"><p class="author-role">贡献者</p>
-<p class="author-list">
-<span><a href="https://github.com/pppppppppper" rel="noopener noreferrer" target="_blank">Le Yu</a><sup>9</sup></span>,
-<span><a href="https://gechang27.github.io/" rel="noopener noreferrer" target="_blank">Chang Ge</a><sup>19</sup></span>,
-<span><a href="https://yuhaoyang0262.github.io/" rel="noopener noreferrer" target="_blank">Haoyang Yu</a><sup>21</sup></span>,
-<span><a href="https://github.com/ZhuWeiwen315" rel="noopener noreferrer" target="_blank">Weiwen Zhu</a><sup>3,9</sup></span>,
-<span><a href="https://github.com/hzy0465" rel="noopener noreferrer" target="_blank">Zhiyi He</a><sup>3,9</sup></span>,
-<span><a href="https://duzhengye-droid.github.io/" rel="noopener noreferrer" target="_blank">Zhengye Du</a><sup>1</sup></span>,
-<span>Tianlin Li<sup>14</sup></span>,
-<span>Yufan Chen<sup>18</sup></span>,
-<span><a href="https://github.com/ZhouBencheng" rel="noopener noreferrer" target="_blank">Bencheng Zhou</a><sup>9</sup></span>,
-<span><a href="https://github.com/Longxmas" rel="noopener noreferrer" target="_blank">Lingkun Long</a><sup>9</sup></span>,
-<span><a href="https://github.com/messmerr" rel="noopener noreferrer" target="_blank">Yihan Xiao</a><sup>9</sup></span>,
-<span><a href="https://github.com/owpeter" rel="noopener noreferrer" target="_blank">Tianyi Wang</a><sup>9</sup></span>,
-<span><a href="https://github.com/yufoo1" rel="noopener noreferrer" target="_blank">Zhenyuan Zhou</a><sup>9</sup></span>,
-<span><a href="https://github.com/zmcChar" rel="noopener noreferrer" target="_blank">Maocheng Zuo</a><sup>9</sup></span>,
-<span><a href="https://github.com/Pluviophile02" rel="noopener noreferrer" target="_blank">Yutong Zhu</a><sup>9</sup></span>,
-<span>Wenhao Tang<sup>1,2</sup></span>,
-<span><a href="https://github.com/dlebstarkhuang" rel="noopener noreferrer" target="_blank">Xudong Huang</a><sup>22</sup></span>,
-<span><a href="https://jackieqixin.github.io/" rel="noopener noreferrer" target="_blank">Qixin Zeng</a><sup>11</sup></span>
-</p></div>
-<div class="author-group"><p class="author-role">顾问</p>
-<p class="author-list">
-<span><a href="https://scholar.google.com/citations?user=Q003t0sAAAAJ" rel="noopener noreferrer" target="_blank">Quanlu Zhang</a><sup>3</sup></span>,
-<span><a href="https://zhouao-za.github.io/" rel="noopener noreferrer" target="_blank">Ao Zhou</a><sup>9</sup></span>,
-<span>Yang Ye<sup>4</sup></span>,
-<span><a href="https://www.xxlong.site/" rel="noopener noreferrer" target="_blank">Xiaoxiao Long</a><sup>16</sup></span>,
-<span>Lijun Yue<sup>5</sup></span>,
-<span><a href="https://wnzhang.net/" rel="noopener noreferrer" target="_blank">Weinan Zhang</a><sup>15</sup></span>,
-<span><a href="https://guanbinli.com/" rel="noopener noreferrer" target="_blank">Guanbin Li</a><sup>19</sup></span>,
-<span><a href="https://yfyue-bit.github.io/" rel="noopener noreferrer" target="_blank">Yufeng Yue</a><sup>10</sup></span>,
-<span><a href="https://yangyaodong.com/" rel="noopener noreferrer" target="_blank">Yaodong Yang</a><sup>14</sup></span>,
-<span>Lun Li<sup>7</sup></span>,
-<span><a href="https://www.hongyang.li/" rel="noopener noreferrer" target="_blank">Hongyang Li</a><sup>13</sup></span>,
-<span><a href="https://alexkfzhang.github.io/" rel="noopener noreferrer" target="_blank">Kaifeng Zhang</a><sup>4</sup></span>,
-<span><a href="https://marsyang.site/" rel="noopener noreferrer" target="_blank">Jianfei Yang</a><sup>12</sup></span>,
-<span><a href="https://linsats.github.io/" rel="noopener noreferrer" target="_blank">Lin Shao</a><sup>11</sup></span>,
-<span><a href="http://www.linliang.net/" rel="noopener noreferrer" target="_blank">Liang Lin</a><sup>19</sup></span>,
-<span><a href="https://shi.buaa.edu.cn/jianlei" rel="noopener noreferrer" target="_blank">Jianlei Yang</a><sup>9</sup></span>,
-<span><a href="https://openreview.net/profile?id=~Boxun_Li2" rel="noopener noreferrer" target="_blank">Boxun Li</a><sup>3</sup></span>,
-<span><a href="https://web.ee.tsinghua.edu.cn/wangyu/zh_CN/" rel="noopener noreferrer" target="_blank">Yu Wang</a><sup>1,3</sup></span>,
-<span><a href="https://ssr-group.net/" rel="noopener noreferrer" target="_blank">Wenbo Ding</a><sup>1,6</sup></span>,
-<span><a href="https://scholar.google.com/citations?user=wzcIdLAAAAAJ" rel="noopener noreferrer" target="_blank">Feng Gao</a><sup>2</sup></span>
-</p></div>
-<div class="author-group"><p class="author-role">通讯作者</p>
-<p class="author-list">
-<span><a href="https://zoeyuchao.github.io/" rel="noopener noreferrer" target="_blank">Chao Yu</a><sup>1,2</sup></span> <a class="author-mail" href="mailto:zoeyuchao@gmail.com">zoeyuchao@gmail.com</a>
-</p></div>
-<p class="author-roles"><sup>*</sup> 同等贡献。</p>
-</dd>
-</div>
-<div class="record-row" id="affiliations">
-<dt>合作机构</dt>
-<dd>
-<div class="affiliation-key"><p><span><sup>1</sup>THU</span> <span><sup>2</sup>Striding AI</span> <span><sup>3</sup>Infinigence AI</span> <span><sup>4</sup>Sharpa</span> <span><sup>5</sup>Tencent Robotics X</span> <span><sup>6</sup>Xspark AI</span> <span><sup>7</sup>CAICT</span> <span><sup>8</sup>ZGCA</span> <span><sup>9</sup>BUAA</span> <span><sup>10</sup>BIT</span> <span><sup>11</sup>NUS</span></p><p><span><sup>12</sup>NTU</span> <span><sup>13</sup>HKU</span> <span><sup>14</sup>PKU</span> <span><sup>15</sup>SJTU</span> <span><sup>16</sup>NJU</span> <span><sup>17</sup>HIT</span> <span><sup>18</sup>HUST</span> <span><sup>19</sup>SYSU</span> <span><sup>20</sup>SCU</span> <span><sup>21</sup>SDU</span> <span><sup>22</sup>BUPT</span></p></div>
-<ol class="affiliation-logos">
-<li class="lead"><img alt="Tsinghua University" src="../media/affiliations/thu.webp"/></li>
-<li class="lead"><img alt="Striding AI" src="../media/affiliations/striding.webp"/></li>
+<ol aria-label="参与机构" class="affiliation-logos" id="affiliations">
+<li><img alt="Tsinghua University" src="../media/affiliations/thu.webp"/></li>
+<li class="striding-ai"><img alt="Striding AI" src="../media/affiliations/striding-ai.png"/></li>
 <li><img alt="Infinigence AI" src="../media/affiliations/infinigence.webp"/></li>
 <li><img alt="Sharpa" src="../media/affiliations/sharpa.webp"/></li>
-<li><img alt="Tencent Robotics X" src="../media/affiliations/roboticsx.webp"/></li>
+<li><img alt="Tencent Robotics X" src="../media/affiliations/tencentx.webp"/></li>
 <li><img alt="Xspark AI" src="../media/affiliations/wujie.webp"/></li>
-<li><img alt="China Academy of Information and Communications Technology" src="../media/affiliations/caict.webp"/></li>
+<li><img alt="CAICT" src="../media/affiliations/caict.webp"/></li>
 <li><img alt="Zhongguancun Academy" src="../media/affiliations/zgca.webp"/></li>
 <li><img alt="Beihang University" src="../media/affiliations/buaa.webp"/></li>
 <li><img alt="Beijing Institute of Technology" src="../media/affiliations/bit.webp"/></li>
@@ -246,106 +405,81 @@
 <li><img alt="Shandong University" src="../media/affiliations/sdu.webp"/></li>
 <li><img alt="Beijing University of Posts and Telecommunications" src="../media/affiliations/bupt.webp"/></li>
 </ol>
-</dd>
-</div>
-<div class="record-row">
-<dt>论文</dt>
-<dd><a href="https://arxiv.org/abs/2612.25287" rel="noopener" target="_blank">论文（arXiv）</a><span class="record-sep"> · </span><a href="../media/overview.pdf" rel="noopener" target="_blank">概览图（PDF）</a></dd></div>
-<div class="record-row"><dt>项目官网</dt><dd><a data-icon="project" href="https://ruabench.github.io/">ruabench.github.io</a></dd></div>
-<div class="record-row"><dt>代码仓库</dt><dd><a data-icon="github" href="https://github.com/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a></dd></div>
-<div class="record-row"><dt>榜单</dt><dd><a data-icon="trophy" href="https://ruabench.github.io/leaderboard/">对比各时间档位的结果</a></dd></div>
-<div class="record-row"><dt>数据与视频</dt><dd><a data-icon="video" href="simulation.html">任务视频</a><span class="record-sep"> · </span><a data-icon="huggingface" href="installation.html#installation-download-the-assets">场景资产</a><span class="record-sep"> · </span><a data-icon="layout" href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">评测布局</a></dd></div>
-<div class="record-row"><dt>项目支持</dt><dd><a data-icon="issues" href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">在 GitHub 上提问与反馈</a></dd></div>
-</dl>
-</div>
-<figure class="project-film" id="project-introduction">
-<video aria-label="RUABench 项目介绍" controls="" height="720" id="project-film" playsinline="" poster="../media/introduction-poster.jpg" preload="metadata" width="1280">
-<source src="../media/ruabench-introduction.mp4" type="video/mp4"/>
-<a href="../media/ruabench-introduction.mp4">Watch the RUABench project introduction</a>
+</div><figure class="project-film" id="project-introduction">
+<video aria-label="RUABench 项目介绍" controls="" height="1080" id="project-film" playsinline="" poster="../media/introduction-poster.jpg" preload="metadata" width="1920">
+<source src="https://ruabench.github.io/docs/media/ruabench-introduction.mp4" type="video/mp4"/>
+<a href="https://ruabench.github.io/docs/media/ruabench-introduction.mp4">观看 RUABench 项目介绍</a>
 </video>
-<figcaption><span>RUABench 项目介绍</span><span>2 分 59 秒</span></figcaption>
 </figure><section><h2 id="rollout-examples"><a aria-hidden="true" class="anchor" href="#rollout-examples">#</a>四种本体的任务演示</h2><div class="release-rollouts"><figure class="release-rollout">
-<video aria-label="单臂夹爪分拣包裹" controls="" height="720" playsinline="" poster="../media/release/pick-parcel-sg.webp" preload="metadata" src="../assets/video/pick-parcel--sg.mp4" width="960"></video>
+<video aria-label="单臂夹爪分拣包裹" controls="" height="720" playsinline="" poster="../media/release/pick-parcel-sg.webp" preload="metadata" src="https://ruabench.github.io/docs/assets/video/pick-parcel--sg.mp4" width="960"></video>
 <figcaption><span class="rollout-body"><b class="rollout-id sg">1G</b>单臂夹爪 · 42 项配置</span><a href="pick-parcel.html">传送带包裹分拣 →</a></figcaption></figure><figure class="release-rollout">
-<video aria-label="单臂灵巧手揭杯找球" controls="" height="720" playsinline="" poster="../media/release/find-ball-sd.webp" preload="metadata" src="../assets/video/find-ball--sd.mp4" width="960"></video>
-<figcaption><span class="rollout-body"><b class="rollout-id sd">1D</b>单臂灵巧手 · 8 项配置</span><a href="find-ball.html">旋转台揭杯找球 →</a></figcaption></figure><figure class="release-rollout">
-<video aria-label="双臂夹爪手冲咖啡" controls="" height="720" playsinline="" poster="../media/release/brew-coffee-dg.webp" preload="metadata" src="../assets/video/brew-coffee--dg.mp4" width="960"></video>
-<figcaption><span class="rollout-body"><b class="rollout-id dg">2G</b>双臂夹爪 · 18 项配置</span><a href="brew-coffee.html">双臂手冲咖啡 →</a></figcaption></figure><figure class="release-rollout">
-<video aria-label="双臂灵巧手分茶" controls="" height="720" playsinline="" poster="../media/release/pour-tea-dd.webp" preload="metadata" src="../assets/video/pour-tea--dd.mp4" width="960"></video>
-<figcaption><span class="rollout-body"><b class="rollout-id dd">2D</b>双臂灵巧手 · 5 项配置</span><a href="pour-tea.html">固定壶盖并均匀分茶 →</a></figcaption></figure></div><p>在<a href="simulation.html#task-catalog">任务目录</a>中可直接观看全部 73 段录像。访问<a href="https://huggingface.co/datasets/EDuoLong/tasks-show/tree/feat%2Fclean-video">Hugging Face 上的原始相机文件</a>需取得数据集权限。</p></section>
+<video aria-label="单臂灵巧手揭杯找球" controls="" height="720" playsinline="" poster="../media/release/find-ball-sd.webp" preload="metadata" src="https://ruabench.github.io/docs/assets/video/find-ball--sd.mp4" width="960"></video>
+<figcaption><span class="rollout-body"><b class="rollout-id sd">1D</b>单臂灵巧手 · 8 项配置</span><a href="find-ball-dex.html">转盘揭杯找球 →</a></figcaption></figure><figure class="release-rollout">
+<video aria-label="双臂夹爪手冲咖啡" controls="" height="720" playsinline="" poster="../media/release/brew-coffee-dg.webp" preload="metadata" src="https://ruabench.github.io/docs/assets/video/brew-coffee--dg.mp4" width="960"></video>
+<figcaption><span class="rollout-body"><b class="rollout-id dg">2G</b>双臂夹爪 · 18 项配置</span><a href="brew-coffee.html">手冲咖啡 →</a></figcaption></figure><figure class="release-rollout">
+<video aria-label="双臂灵巧手分茶" controls="" height="720" playsinline="" poster="../media/release/pour-tea-dd.webp" preload="metadata" src="https://ruabench.github.io/docs/assets/video/pour-tea--dd.mp4" width="960"></video>
+<figcaption><span class="rollout-body"><b class="rollout-id dd">2D</b>双臂灵巧手 · 5 项配置</span><a href="pour-tea.html">固定壶盖并均匀分茶 →</a></figcaption></figure></div></section>
 <section>
 <h2 id="benchmark-overview"><a aria-hidden="true" class="anchor" href="#benchmark-overview">#</a>基准概览</h2>
-<p>机器人即使认对了包裹，也可能因为推理期间传送带持续移动而错过抓取时机。RUABench 在家庭、物流和实验室场景中测量观测与动作之间的延迟。机器人使用智能体和端到端策略采用相同的初始布局、时限和成功条件。仿真环境基于 Isaac Sim 与 Isaac Lab。</p>
+<p>RUABench 在 Isaac Sim 中评测 Robot-Use Agents 和端到端策略，关注推理耗时如何影响机器人在动态环境中完成任务的能力。</p>
+<h3 id="benchmark-tasks">任务与机器人</h3>
+<ul class="benchmark-points">
+<li><strong><a href="simulation.html#task-catalog">动态操作任务</a></strong>覆盖家庭、物流和实验室场景，考察目标选择、精确执行、运动预测、反应控制和长程规划。</li>
+<li id="sources-of-time-pressure"><strong><a href="https://arxiv.org/html/2612.25287v1#S3.SS2.SSS2" rel="noopener noreferrer" target="_blank">三类动态机制</a></strong>决定动作的有效时机。物体运动改变目标位置，过程演化改变物理状态，目标更新则要求机器人及时调整计划。</li>
+<li><strong><a href="embodiments.html#platforms">四种机器人本体</a></strong>将单臂或双臂与夹爪或灵巧手组合起来，既能在相同任务上比较不同本体，也能单独考察双臂协作和多指操作。</li>
+<li><strong><a href="embodiments.html#task-splits">任务划分</a></strong>包括原子任务、组合任务、跨本体任务和专属任务。其中，组合任务把训练时未见的任务链留作评测，阶段之间不重置环境，前一步的失误会影响后续操作。</li>
+</ul>
+<h3 id="benchmark-evaluation">评测与结果</h3>
+<ul class="benchmark-points">
+<li><strong><a href="policy-integration.html#policy-integration-choose-an-adapter">策略接入指南</a></strong>介绍如何连接视觉语言动作模型（VLA）、世界动作模型（WAM）或 Robot-Use Agents，并说明各类策略如何获取观测和执行动作。</li>
+<li id="real-time-evaluation"><strong><a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">四种时间模式</a></strong>控制模型推理时仿真推进的速度。离线模式暂停仿真，在线模式分别以 1/8 倍速、1/4 倍速和实时速度运行，便于在相同布局下比较延迟对同一策略的影响。</li>
+<li><strong><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">评分指标</a></strong>分别衡量任务是否按时完成、完成了多少子目标，以及多早取得进展。即使最终得分相同，更早完成阶段目标的策略也能获得更高的 AT-Score。</li>
+<li id="benchmark-findings"><strong><a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">离线与实时评测结果</a></strong>显示，推理延迟会改变模型排名。在相同的单臂夹爪任务上，GPT-6.2 Astra 离线平均得分更高，实时运行时则由 π₀.₅ 领先。</li>
+</ul>
 <figure class="overview-figure">
-<a aria-label="打开高清概览图" href="../media/release/overview_fig1-dark.png" rel="noopener" target="_blank">
-<img alt="RUABench 基准概览" height="1452" loading="lazy" src="../media/release/overview_fig1-dark.png" width="1762"/>
+<a aria-haspopup="dialog" aria-label="打开高清概览图" href="../media/release/overview_fig1-dark.png">
+<img alt="RUABench 基准概览" height="1483" loading="lazy" src="../media/release/overview_fig1-dark.png" width="1800"/>
 </a>
-<figcaption><a href="../media/benchmark-overview.png">查看概览原图</a><a href="../media/overview.pdf" rel="noopener" target="_blank">打开完整 PDF</a></figcaption>
 </figure>
-<p>RUABench 覆盖 <strong>57 种任务流程</strong>，其中 8 种分别在三种本体上评测，合计 <strong>73 项任务配置</strong>。这 8 种流程中的单臂夹爪与单臂灵巧手共用任务 ID，因此注册表共有 <strong>65 个任务 ID</strong>。以揭杯找球为例，<a href="find-ball.html">两种单臂版本</a>和<a href="find-ball-dual-arm.html">双臂版本</a>都要在旋转台上找到杯下的小球，再将它放入碗中。</p>
-<p>单臂夹爪组包含 32 个原子任务和 10 个留出的组合任务。例如，取餐并递送牛排要求机器人在同一回合中组合取冰饮和煎牛排两项技能。<a href="simulation.html">任务目录</a>按主要能力划分为目标选择、精确执行、运动预测、反应控制和长程规划。</p><p>组合任务中，上一阶段的物体和物理状态会延续到下一阶段。每项配置包含 15 个固定布局，共计 1,095 个布局。</p>
-<p><a href="embodiments.html#skills">技能清单</a>按本体列出 36 项操作技能，包括拦截等 18 项单臂技能、交接等 10 项双臂技能，以及手内旋转等 8 项灵巧手技能。</p><figure class="release-figure"><a aria-label="Open full-size figure" href="../media/release/skills_fig4-dark.png"><img alt="四种本体涉及的 36 项操作技能" height="758" loading="lazy" src="../media/release/skills_fig4-dark.png" width="1608"/></a><figcaption><a href="embodiments.html#skills">按本体查看全部 36 项技能 →</a></figcaption></figure></section>
-<section>
-<h2 id="sources-of-time-pressure"><a aria-hidden="true" class="anchor" href="#sources-of-time-pressure">#</a>时间压力从哪里来</h2>
-<p>下面三类变化都会给机器人决策带来时间限制。同一流程中可能同时出现多类变化。</p>
-<div class="table-wrap"><table aria-label="动态机制 回合中会发生什么变化" aria-labelledby="sources-of-time-pressure" class="data">
-<thead><tr><th scope="col">动态机制</th><th scope="col">回合中会发生什么变化</th></tr></thead>
-<tbody>
-<tr><td>物体运动</td><td>在<a href="pick-parcel.html">包裹分拣</a>中，策略选择抓取姿势时，传送带持续把编号包裹送向机械臂的工作范围边缘。</td></tr>
-<tr><td>过程演化</td><td>在<a href="stop-leak.html">阻止漏水</a>中，机器人要把两个包裹移到干燥的垫子上并关闭水龙头。它执行动作时，水仍在扩散。</td></tr>
-<tr><td>目标更新</td><td>在<a href="reload-order.html">订单变更</a>中，屏幕可能取消机器人已经放好的商品。机器人需要按照新订单把商品放回原处。</td></tr>
-</tbody>
-</table></div>
-<figure class="release-figure"><div class="release-frames"><div><img alt="0 秒时传送带上的包裹" height="510" loading="lazy" src="../media/release/conveyor-start.webp" width="680"/><span>初次观测 · 0.0 秒</span></div><div><img alt="2.5 秒时传送带上的包裹" height="510" loading="lazy" src="../media/release/conveyor-later.webp" width="680"/><span>后续观测 · 2.5 秒</span></div></div><figcaption>两帧之间，包裹沿传送带向前移动。若抓取动作仍对准最初观测到的位置，执行时就可能落空。<a href="pick-parcel.html">观看包裹分拣</a>。</figcaption></figure></section><section>
-<h2 id="real-time-evaluation"><a aria-hidden="true" class="anchor" href="#real-time-evaluation">#</a>推理期间，场景会推进多久？</h2>
-<p>假设策略用 4 秒选择下一步动作。在实时档、中速档和慢速档，场景分别推进 4 秒、1 秒和 0.5 秒。离线模式会在推理时暂停仿真。在线模式下物理过程持续推进，下一次观测到的物体位置或过程状态可能已经改变。</p><figure class="release-figure"><a aria-label="Open full-size figure" href="../media/release/clocks-dark.svg"><img alt="四种时间模式下推理 4 秒时场景推进的时间" height="266" loading="lazy" src="../media/release/clocks-dark.svg" width="960"/></a><figcaption>每次运行都从同一布局开始，使用相同的仿真时间上限。</figcaption></figure>
-<p>在相同布局下对比，可以看到策略能否按时完成任务，以及截止前已取得的进展。<a href="evaluation-protocol.html">评测协议</a>说明成功率、阶段得分和时间进度得分的计算方式。</p>
-<p>运行器每一步都会检查时钟滞后和相机帧龄。满足时序要求时，多个环境可以共享一块 GPU。已记录的回合可进行<a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">200 Hz 物理轨迹回放校验</a>。</p></section>
-<section><h2 id="benchmark-findings"><a aria-hidden="true" class="anchor" href="#benchmark-findings">#</a>主要实验结果</h2><p>在 42 项单臂夹爪配置上，GPT-6.2 Astra 的平均得分从离线的 30.03 降到实时的 10.76。π₀.₅ 的对应得分为 17.18 和 16.33。<a href="leaderboard.html#offline-and-real-time-results">查看同一本体下的结果对比</a>。</p><p>延长推理时间后，Astra 的离线成功率超过原来的两倍。离线得分提高 15.37 分，实时档只提高 0.34 分。在单臂夹爪上，6 个智能体的推理占在线耗时的 53.5%–87.1%。<a href="leaderboard.html#reasoning-and-latency">查看推理强度与工具调用结果</a>。</p></section><section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>2026 年 12 月发布动态</h2><ul><li>当前版本包含 73 项动态任务配置。<a href="https://huggingface.co/datasets/RLinf/assets">申请访问 USD 场景资产</a>。</li><li><a href="https://ruabench.github.io/leaderboard/">交互式榜单</a>比较四种时间模式。<a href="simulation.html">任务目录</a>提供全部 73 段录像。</li><li>RUABench 收录 RPent 机器人使用智能体和 π₀.₅、GR00T N1.7、FastWAM 等端到端基线。<a href="policy-integration.html#supported-baselines">查看适配器与本体对应关系</a>。</li><li>arXiv 公开报告、一键安装脚本和容器安装方案仍在准备中。当前可<a href="installation.html">从源码安装</a>。</li></ul><p>项目问题请通过<a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>反馈。更多交流方式见<a href="community.html">社区页面</a>。</p></section><section class="citation">
-<h2 id="cite-ruabench"><a aria-hidden="true" class="anchor" href="#cite-ruabench">#</a>引用 RUABench</h2>
-<div class="codebox"><div class="codebar"><span>技术报告 · BibTeX</span><button aria-label="复制技术报告 · BibTeX" class="copy" type="button">复制</button></div><pre tabindex="0"><code>@techreport{zhang2026ruabench,
-  title  = {{RUABench}: A Real-Time Dynamic Manipulation
-            Benchmark for Robot-Use Agents},
-  author = {Zhang, Yixian and Wang, Peihong and Liu, Shengbang and
-            Ye, Shengjie and Liu, Xingyu and Zhang, Huanming and
-            Miao, Yuzhuo and Wei, Mingjie and Yu, Le and
-            Ge, Chang and Yu, Haoyang and Zhu, Weiwen and
-            He, Zhiyi and Du, Zhengye and Li, Tianlin and
-            Chen, Yufan and Zhou, Bencheng and Long, Lingkun and
-            Xiao, Yihan and Wang, Tianyi and Zhou, Zhenyuan and
-            Zuo, Maocheng and Zhu, Yutong and Tang, Wenhao and
-            Huang, Xudong and Zeng, Qixin and Zhang, Quanlu and
-            Zhou, Ao and Ye, Yang and Long, Xiaoxiao and
-            Yue, Lijun and Zhang, Weinan and Li, Guanbin and
-            Yue, Yufeng and Yang, Yaodong and Li, Lun and
-            Li, Hongyang and Zhang, Kaifeng and Yang, Jianfei and
-            Shao, Lin and Lin, Liang and Yang, Jianlei and
-            Li, Boxun and Wang, Yu and Ding, Wenbo and
-            Gao, Feng and Yu, Chao},
-  year   = {2026},
-  url    = {https://ruabench.github.io/},
-  note   = {Technical report, in preparation}
-}</code></pre></div><div class="codebox"><div class="codebar"><span>软件 · BibTeX</span><button aria-label="复制软件 · BibTeX" class="copy" type="button">复制</button></div><pre tabindex="0"><code>@misc{ruabench2026,
-  title  = {RUABench},
-  author = {RUABench Contributors},
-  year   = {2026},
-  url    = {https://github.com/RLinf/RUABench}
-}</code></pre></div>
 </section>
-<section><h2 id="acknowledgements"><a aria-hidden="true" class="anchor" href="#acknowledgements">#</a>致谢</h2><p>RUABench 基于<a href="https://developer.nvidia.com/isaac/sim">NVIDIA Isaac Sim</a>、<a href="https://github.com/isaac-sim/IsaacLab" rel="noopener noreferrer" target="_blank">Isaac Lab</a>、<a href="https://github.com/RLinf/RLinf" rel="noopener noreferrer" target="_blank">RLinf</a>、<a href="https://github.com/RLinf/RPent" rel="noopener noreferrer" target="_blank">RPent</a>、<a href="https://github.com/NVlabs/curobo" rel="noopener noreferrer" target="_blank">cuRobo</a>与<a href="https://github.com/google-deepmind/mujoco_menagerie" rel="noopener noreferrer" target="_blank">MuJoCo Menagerie</a>构建。</p><p>场景物体、纹理和物理模型来自<a href="https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo">RoboDojo</a>、<a href="https://huggingface.co/datasets/X-Humanoid/ArtVIP">ArtVIP</a>、<a href="https://github.com/Rui-li023/LabUtopia" rel="noopener noreferrer" target="_blank">LabUtopia</a>、<a href="https://huggingface.co/datasets/MBZUAI/ChemLab-Assets">ChemLab-Assets</a>、<a href="https://objaverse.allenai.org/">Objaverse</a>、<a href="https://arxiv.org/abs/1502.03143">YCB</a>、Google Scanned Objects、<a href="https://polyhaven.com/">Poly Haven</a>和<a href="https://ambientcg.com/">ambientCG</a>。</p></section><section><h2 id="license"><a aria-hidden="true" class="anchor" href="#license">#</a>许可协议</h2><p><a href="https://github.com/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RUABench 仓库</a>的代码采用<a href="https://github.com/RLinf/RUABench/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Apache License 2.0（LICENSE）</a>。模型、纹理和场景资产保留其上游许可，包括 MIT、Apache-2.0、CC0、CC BY 4.0，部分实验室资产采用 CC BY-NC 4.0。各资产来源与适用条款见<a href="https://github.com/RLinf/RUABench/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer" target="_blank">THIRD_PARTY_NOTICES.md</a>。</p></section></article><nav aria-label="相邻页面" class="pagination"><a rel="next" href="usage.html"><span>下一页 ›</span><strong>使用指南概览</strong></a></nav></main>
+<section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>最新动态</h2><ul><li>开放全部 73 项动态任务配置与录像（<a href="simulation.html">任务目录</a>），场景资产可直接从 <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a> 下载。</li><li>支持 RPent 智能体及 π₀.₅、GR00T N1.7、FastWAM 等端到端基线（<a href="policy-integration.html#supported-baselines">适配器对照</a>），并提供<a href="https://ruabench.github.io/leaderboard/">四档在线榜单</a>。</li><li>已提供 <a href="installation.html#installation-simulator">Isaac Sim / Isaac Lab 一键安装脚本</a>与 <a href="installation.html#installation-native">C++ 加速扩展检查指南</a>。</li></ul><p>使用反馈请提交至 <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>，交流群见<a href="community.html">社区页面</a>。</p></section><section class="citation">
+<h2 id="cite-ruabench"><a aria-hidden="true" class="anchor" href="#cite-ruabench">#</a>引用 RUABench</h2>
+<div class="codebox">
+<div class="codebar"><span>BibTeX</span><button aria-label="复制引用" class="copy" type="button">复制</button></div>
+<pre class="bib" tabindex="0"><code><span class="bib-line">@article{ruabench2026,</span>
+<span class="bib-field">  title   = {{RUABench}: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents},</span>
+<span class="bib-field">  author  = {Zhang, Yixian and Wang, Peihong and Liu, Shengbang and Ye, Shengjie and Liu, Xingyu and Zhang, Huanming and Miao, Yuzhuo and Wei, Mingjie and Yu, Le and Ge, Chang and Yu, Haoyang and Zhu, Weiwen and He, Zhiyi and Du, Zhengye and Li, Tianlin and Chen, Yufan and Zhou, Bencheng and Long, Lingkun and Xiao, Yihan and Wang, Tianyi and Zhou, Zhenyuan and Zuo, Maocheng and Zhu, Yutong and Tang, Wenhao and Huang, Xudong and Zeng, Qixin and Zhang, Quanlu and Zhou, Ao and Ye, Yang and Long, Xiaoxiao and Yue, Lijun and Zhang, Weinan and Li, Guanbin and Yue, Yufeng and Yang, Yaodong and Li, Lun and Li, Hongyang and Zhang, Kaifeng and Yang, Jianfei and Shao, Lin and Lin, Liang and Yang, Jianlei and Li, Boxun and Wang, Yu and Ding, Wenbo and Gao, Feng and Yu, Chao},</span>
+<span class="bib-field">  year    = {2026},</span>
+<span class="bib-field">  journal = {arXiv preprint arXiv:2612.25287}</span>
+<span class="bib-line">}</span></code></pre>
+</div></section>
+<section><h2 id="acknowledgements"><a aria-hidden="true" class="anchor" href="#acknowledgements">#</a>致谢</h2><p>RUABench 基于<a href="https://developer.nvidia.com/isaac/sim">NVIDIA Isaac Sim</a>、<a href="https://github.com/isaac-sim/IsaacLab" rel="noopener noreferrer" target="_blank">Isaac Lab</a>、<a href="https://github.com/RLinf/RLinf" rel="noopener noreferrer" target="_blank">RLinf</a>、<a href="https://github.com/RLinf/RPent" rel="noopener noreferrer" target="_blank">RPent</a>、<a href="https://github.com/NVlabs/curobo" rel="noopener noreferrer" target="_blank">cuRobo</a>与<a href="https://github.com/google-deepmind/mujoco_menagerie" rel="noopener noreferrer" target="_blank">MuJoCo Menagerie</a>构建。</p><p>场景物体、纹理和物理模型来自<a href="https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo">RoboDojo</a>、<a href="https://huggingface.co/datasets/X-Humanoid/ArtVIP">ArtVIP</a>、<a href="https://github.com/Rui-li023/LabUtopia" rel="noopener noreferrer" target="_blank">LabUtopia</a>、<a href="https://huggingface.co/datasets/MBZUAI/ChemLab-Assets">ChemLab-Assets</a>、<a href="https://objaverse.allenai.org/">Objaverse</a>、<a href="https://arxiv.org/abs/1502.03143">YCB</a>、Google Scanned Objects、<a href="https://polyhaven.com/">Poly Haven</a>和<a href="https://ambientcg.com/">ambientCG</a>。</p></section><section><h2 id="license"><a aria-hidden="true" class="anchor" href="#license">#</a>许可协议</h2><p><a href="https://github.com/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RUABench 仓库</a>的代码采用<a href="https://github.com/RLinf/RUABench/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Apache License 2.0（LICENSE）</a>。模型、纹理和场景资产保留其上游许可，包括 MIT、Apache-2.0、CC0、CC BY 4.0，部分实验室资产采用 CC BY-NC 4.0。</p></section></article>
+      <nav class="pagination">
+<a href="usage.html" rel="next"><span>下一页 ›</span><strong>使用指南概览</strong></a>      </nav>
+    </main>
+  </div>
 </div>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181">
+    <span>世界不会等待 · RUABench 文档</span>
+  </div>
+</footer>
+<div class="search-modal" hidden>
+  <div aria-label="搜索" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="搜索关键词" placeholder="搜索指南、任务和本体…" type="search"><button class="search-close" type="button">Esc</button></div>
+    <ul class="search-results"></ul>
+  </div>
 </div>
-<footer class="foot"><div aria-hidden="true" class="flag"></div><div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181"/><span>The world doesn't wait · RUABench Wiki</span></div></footer>
-<div class="search-modal" hidden="">
-<div aria-label="搜索" class="search-dialog" role="dialog">
-<div class="search-head"><input aria-label="搜索内容" placeholder="搜索文档、任务或本体…" type="search"/><button class="search-close" type="button">Esc</button></div>
-<ul class="search-results"></ul>
-</div>
-</div>
-<div class="lightbox" hidden=""><img alt=""/><p></p></div>
-<script src="../assets/portal.js?v=6"></script>
-<script src="../assets/search-index.js?v=6"></script><script src="search-index.js?v=6"></script>
-<script src="../assets/site.js?v=5"></script>
+<dialog class="lightbox" aria-label="图片预览">
+  <button type="button" class="lightbox-close" aria-label="关闭预览">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="切换原图大小" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

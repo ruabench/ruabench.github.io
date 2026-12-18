@@ -1,168 +1,494 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Configuration | RUABench Wiki</title>
-<meta content="Resolve the task, embodiment and runtime settings before starting a GPU worker." name="description"/>
-<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="assets/style.css?v=5" rel="stylesheet"/>
-<link href="assets/portal.css?v=9" rel="stylesheet"/><link href="assets/guide-extra.css?v=3" rel="stylesheet"/><link href="configuration.html" hreflang="en" rel="alternate"/><link href="zh/configuration.html" hreflang="zh-Hans" rel="alternate"/><link rel="stylesheet" href="assets/readability.css?v=2">
-<script src="assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurations | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/guide-extra.css">  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="configuration.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/configuration.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
-<a aria-label="RUABench Wiki home" class="brand" href="index.html"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span class="brand-sub">Wiki</span></a>
-<button aria-label="Search guides and tasks" class="search-btn" type="button"><svg height="15" viewBox="0 0 24 24" width="15"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z" fill="currentColor"></path></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
-<button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-<a aria-label="切换至简体中文" class="doc-locale" href="zh/configuration.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></header>
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/configuration.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+</header>
 <div class="layout">
-<aside class="sidebar"><nav aria-label="Main" class="tower"><details class="tw-group doc-group" open=""><summary><span class="tw-cap">Home</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Usage</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
-<li><a href="installation.html">Install &amp; Download</a></li>
-<li><a href="policy-integration.html">Policy Integration</a></li>
-<li><a href="configuration.html" aria-current="page">Configuration</a></li>
-<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Evaluation</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
-<li><a href="evaluation-protocol.html">Protocol &amp; Timing</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Common Issues</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
-<li><a href="installation-issues.html">Installation Issues</a></li>
-<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
-<details class="tw-group simulation-group"><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">Overview</a></li>
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >Policy Integration</a>
+          </li>
+          <li>
+            <a href="configuration.html" aria-current="page">Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group">
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
+  <div class="main-frame">
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Configurations</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">How Settings Combine</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">Inspect a Resolved Configuration</a></li><li class="lvl2"><a href="#offline-and-realtime-settings">Rendering, Physics, and Device Settings</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">Choose the Embodiment</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">Use a Frozen Layout</a></li><li class="lvl2"><a href="#cli-reference">CLI Reference</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers class="guide-page">
+      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Configurations</h1>
+<p class="lead">Inspect how YAML layers merge, configure rendering and GPU placement, and look up CLI flags for single episodes and full suites.</p>
+<nav aria-label="Quick links" class="guide-jump"><a href="#offline-and-realtime-settings">Rendering &amp; devices ↓</a><a href="#cli-reference">CLI reference ↓</a><a href="policy-integration.html#embodiment-contracts">Embodiment contracts →</a></nav>
+<h2 id="configuration-how-settings-combine"><a aria-hidden="true" class="anchor" href="#configuration-how-settings-combine">#</a>How Settings Combine</h2>
+<p>RUABench loads base YAML files, merges task defaults and overrides, applies any named variant, and finally applies explicit CLI flags. Later layers override earlier values; mappings merge recursively and lists are replaced.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Layer</th><th scope="col">Location or selector</th></tr></thead><tbody>
+<tr><td>Base settings</td><td><code>ruabench/configs/</code></td></tr>
+<tr><td>Task settings (W-U08-DEX example)</td><td><code>ruabench/task/config/motion_prediction/stamp_sheets_single_dex/task.yaml</code></td></tr>
+<tr><td>Named variant</td><td><code>--variant</code> on a task that declares it</td></tr>
+<tr><td>Runtime flags</td><td>For example, <code>--robot-config</code> or <code>--difficulty</code></td></tr>
+</tbody></table></div>
+<h2 id="configuration-inspect-a-resolved-configuration"><a aria-hidden="true" class="anchor" href="#configuration-inspect-a-resolved-configuration">#</a>Inspect a Resolved Configuration</h2>
+<p>From the repository root, with <a href="installation.html#installation-download-the-assets">scene assets available</a>, inspect the merged configuration for <code>W-U08-DEX</code> (FR3 + Sharpa). The command prints JSON without starting Isaac Sim.</p>
+<div class="codebox"><div class="codebar"><span>Bash · inspect resolved JSON</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span></code></pre></div>
+<h2 id="offline-and-realtime-settings"><a aria-hidden="true" class="anchor" href="#offline-and-realtime-settings">#</a>Rendering, Physics, and Device Settings</h2>
+<p>See <a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">Protocol &amp; Timing</a> for the four timing tiers and online thresholds. Online runs automatically switch from the offline quality preset to a performance rendering preset, and benefit from switching the policy endpoint from <code>http://</code> to <code>ws://127.0.0.1:&lt;port&gt;</code> on the same port to send raw binary images without PNG/base64 overhead.</p>
+<div class="table-wrap"><table aria-label="Default rendering presets" class="data"><thead><tr><th scope="col">Mode and task family</th><th scope="col">Default rendering YAML</th><th scope="col">Key settings</th></tr></thead><tbody>
+<tr><td>Offline (all tasks)</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>Quality mode: DLAA with reflections, global illumination, and translucency enabled.</td></tr>
+<tr><td>Real-time · single-arm (42 gripper, 8 dexterous hand)</td><td><code>ruabench/configs/rendering/realtime_single.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>ambient occlusion (AO) on</strong>.</td></tr>
+<tr><td>Real-time · dual-arm gripper (18 tasks)</td><td><code>ruabench/configs/rendering/realtime_bimanual.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>AO off</strong> to keep three 20 Hz cameras on budget.</td></tr>
+<tr><td>Real-time · dual-arm dexterous (5 tasks)</td><td><code>ruabench/configs/rendering/realtime_bimanual_sharpa.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>AO on</strong> to preserve finger-contact shadows.</td></tr>
+</tbody></table></div>
+<p>Use <code>--check-config</code> to inspect the merged real-time config, or copy a preset YAML and pass it via <code>--rendering-config</code>:</p>
+<div class="codebox"><div class="codebar"><span>Bash · inspect real-time config and override rendering</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--mode</span> realtime <span class="tok-option">--check-config</span>
 
-<li><a href="domain-randomization.html">Domain Randomization</a></li>
-<li><a href="parallel-environments.html">Parallel Environments</a></li>
-<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
+<span class="tok-comment"># Copy and edit a preset YAML, then override it with --rendering-config</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+  <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
+  <span class="tok-option">--difficulty</span> realtime \
+  <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
+  <span class="tok-option">--rendering-config</span> my_render.yaml \
+  <span class="tok-option">--output</span> runs/custom-render</code></pre></div>
 <ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">Community</a>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Leaderboard</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
-
-
-
-
-
-
-
-</nav></aside>
-<div class="main-frame">
-<aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Configuration</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">How settings combine</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">Inspect a resolved configuration</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">Choose the embodiment</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">Use a frozen layout</a></li><li class="lvl2"><a href="#cli-reference">CLI reference</a></li><li class="lvl2"><a href="#repository-structure">Repository structure</a></li></ul></div></aside>
-<main class="guide-page" id="content"><div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Configuration</h1>
-<p class="lead">Resolve the task, embodiment and runtime settings before starting a GPU worker.</p>
-<nav aria-label="Quick links" class="guide-jump"><a href="#cli-reference">CLI reference ↓</a><a href="policy-integration.html#embodiment-contracts">Embodiment contracts →</a></nav><h2 id="configuration-how-settings-combine"><a aria-hidden="true" class="anchor" href="#configuration-how-settings-combine">#</a>How settings combine</h2><p>RUABench loads the base YAML files, applies task defaults and overrides, then merges the selected named variant and explicit CLI settings. Later layers replace earlier values. Mappings merge recursively and lists are replaced.</p><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Layer</th><th scope="col">Location or selector</th></tr></thead><tbody><tr><td>Base settings</td><td><code>ruabench/configs/</code></td></tr><tr><td>Task settings</td><td><code>ruabench/task/config/&lt;TASK_ID&gt;/task.yaml</code></td></tr><tr><td>Named variant</td><td><code>--variant</code> on a task that declares it</td></tr><tr><td>Runtime flags</td><td>For example, <code>--robot-config</code> or <code>--difficulty</code></td></tr></tbody></table></div><h2 id="configuration-inspect-a-resolved-configuration"><a aria-hidden="true" class="anchor" href="#configuration-inspect-a-resolved-configuration">#</a>Inspect a resolved configuration</h2><p>From the repository root, with <a href="installation.html#installation-verify-the-installation">scene assets available</a>, inspect the FR3 and Sharpa hand overlay for <code>W-U08</code>. The command prints JSON before starting the simulator.</p><div class="codebox"><div class="codebar"><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>python -m ruabench run --task W-U08 \
-  --robot-config ruabench/configs/robots/fr3_sharpa.yaml \
-  --check-config</code></pre></div><h2 id="configuration-choose-the-embodiment"><a aria-hidden="true" class="anchor" href="#configuration-choose-the-embodiment">#</a>Choose the embodiment</h2><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Paper track</th><th scope="col">Suite key</th><th scope="col">Configurations</th></tr></thead><tbody><tr><td>Single-arm gripper</td><td><code>panda_gripper</code></td><td>42</td></tr><tr><td>Single-arm dexterous hand</td><td><code>fr3_sharpa</code></td><td>8</td></tr><tr><td>Dual-arm gripper</td><td><code>dual_arx5_gripper</code></td><td>18</td></tr><tr><td>Dual-arm dexterous hands</td><td><code>dual_arx5_sharpa</code></td><td>5</td></tr></tbody></table></div><p>The registry contains 65 task IDs. The single-arm dexterous track reuses eight single-arm gripper IDs, so a task ID alone does not identify an evaluation configuration. For single-episode <code>eval</code> with a task ID, pass the matching <code>--embodiment</code> when your adapter needs a non-Panda entry. For example, π0.5 uses <code>--embodiment dual_arx5_gripper</code> for a dual-arm gripper task. With a saved layout, the launcher can read the recorded embodiment.</p><h2 id="configuration-use-a-frozen-layout"><a aria-hidden="true" class="anchor" href="#configuration-use-a-frozen-layout">#</a>Use a frozen layout</h2><p>For one episode, pass <code>--layout</code> with the saved <code>eval_layout.json</code>. Omit <code>--task</code>, <code>--scene</code> and <code>--seed</code> because the layout already specifies the starting state. Use a fresh output directory when <a href="quick-evaluation.html#quick-evaluation-compare-on-the-same-layout">changing the timing mode</a>. For a collection of trials, use <a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite"><code>--suite</code></a> with the corresponding manifest and assets.</p><h2 id="cli-reference"><a aria-hidden="true" class="anchor" href="#cli-reference">#</a>CLI reference</h2><p>Run commands from the checkout with the Python environment active. Start with <code>python -m ruabench</code> and choose a command below. The preview, asset check and suite check have different prerequisites.</p><div class="table-wrap" tabindex="0"><table aria-label="Command guide" class="data guide-table"><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Where to start</th></tr></thead><tbody><tr><th scope="row"><code>list</code></th><td data-label="Purpose">List task IDs and instructions. Add <code>--json</code> for machine-readable output.</td><td data-label="Where to start"><a href="installation.html#installation-prepare-the-runtime">Task registry</a></td></tr><tr><th scope="row"><code>run</code></th><td data-label="Purpose">Inspect a native task configuration. <code>--check-config</code> needs scene assets but no GPU.</td><td data-label="Where to start"><a href="#configuration-inspect-a-resolved-configuration">Resolved YAML</a></td></tr><tr><th scope="row"><code>eval</code></th><td data-label="Purpose">Preview or launch a policy on a task, a saved layout or a suite.</td><td data-label="Where to start"><a href="quick-evaluation.html#quick-preview">One episode</a> · <a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite</a></td></tr><tr><th scope="row"><code>replay</code></th><td data-label="Purpose">Compare recorded and replayed states at 200 Hz.</td><td data-label="Where to start"><a href="quick-evaluation.html#quick-replay">Replay</a></td></tr><tr><th scope="row"><code>metrics</code></th><td data-label="Purpose">Summarize a custom trial manifest. Use <code>eval … --summary</code> for the pinned π₀.₅ suite.</td><td data-label="Where to start"><a href="evaluation-protocol.html#leaderboard-verify-the-result-package">Coverage</a></td></tr></tbody></table></div><div class="codebox"><div class="codebar"><span>Bash · inspect the available options</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code>python -m ruabench list --help
-python -m ruabench run --help
-python -m ruabench eval vla pi05 --help
-python -m ruabench eval vla pi05 --suite ./layouts --help
-python -m ruabench replay --help
-python -m ruabench metrics --help</code></pre></div><details class="setup-notes command-options" data-jump="" id="cli-eval" open=""><summary>Single episode · eval</summary><div class="table-wrap" tabindex="0"><table aria-label="Single episode · eval" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row"><code>KIND POLICY</code> / <code>--spec MODULE</code></th><td data-label="Behavior">Choose a registered adapter such as <code>vla pi05</code> or import a module that exposes <code>SPEC</code>.</td></tr><tr><th scope="row"><code>--task ID</code> / <code>--layout FILE</code></th><td data-label="Behavior">Choose one. A saved <code>eval_layout.json</code> already sets the task, scene and seed.</td></tr><tr><th scope="row"><code>--scene</code> · <code>--seed</code></th><td data-label="Behavior">With <code>--task</code>, specify <code>warehouse</code>, <code>laboratory</code> or <code>home</code> and an integer seed.</td></tr><tr><th scope="row"><code>--embodiment</code></th><td data-label="Behavior">Select a supported adapter entry. For example, use <code>dual_arx5_gripper</code> with the dual-arm gripper adapter.</td></tr><tr><th scope="row"><code>--mode</code> · <code>--difficulty</code></th><td data-label="Behavior">The default is <code>offline</code>. Use <code>--mode realtime</code> for 1× or choose <code>--difficulty low</code> (⅛×), <code>medium</code> (¼×) or <code>realtime</code> (1×). Use one timing selector.</td></tr><tr><th scope="row"><code>--dry-run</code> · <code>--output DIR</code></th><td data-label="Behavior">A single-task preview prints the worker command on Linux. Supply a new or empty directory even for a preview.</td></tr><tr><th scope="row"><code>--save-replay</code></th><td data-label="Behavior">Keep the initial layout and completed physics trace together for verification.</td></tr><tr><th scope="row"><code>--rpent-bin</code></th><td data-label="Behavior">Select the RPent executable. The launcher owns the environment connection and output paths.</td></tr></tbody></table></div></details><details class="setup-notes command-options" data-jump="" id="cli-run"><summary>Task and device settings · run</summary><div class="table-wrap" tabindex="0"><table aria-label="Task and device settings · run" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row"><code>--task</code> · <code>--config</code> · <code>--variant</code></th><td data-label="Behavior">Use a registry ID or a task YAML path. A named variant must be declared in that task.</td></tr><tr><th scope="row"><code>--check-config</code></th><td data-label="Behavior">Print resolved JSON without starting Isaac. The loader still reads referenced assets.</td></tr><tr><th scope="row"><code>--resolve-only --output DIR</code></th><td data-label="Behavior">Write <code>resolved.yaml</code> and <code>resolved_config.json</code>. Use a directory that does not exist yet.</td></tr><tr><th scope="row"><code>--robot-config</code> · <code>--camera-config</code></th><td data-label="Behavior">Paths to robot and camera YAML overrides. Check the joint order and image keys after changing the profile.</td></tr><tr><th scope="row"><code>--runtime-config</code> · <code>--rendering-config</code></th><td data-label="Behavior">Select runtime and rendering files separately.</td></tr><tr><th scope="row"><code>--device-config</code> · <code>--device-group</code> · <code>--gpu-id</code></th><td data-label="Behavior">Select a device profile and group, or specify the rendering GPU index. Suite execution uses <code>--gpu</code>.</td></tr><tr><th scope="row"><code>--camera</code> · <code>--depth</code></th><td data-label="Behavior">Enable image streams or optical-axis depth. Use <code>--no-camera</code> or <code>--no-depth</code> to disable them. Image-based policies need cameras.</td></tr><tr><th scope="row"><code>--difficulty custom</code> · <code>--time-scale</code></th><td data-label="Behavior">Use a custom rate only for diagnostics. Keep the four official tiers for comparison.</td></tr></tbody></table></div></details><details class="setup-notes command-options" data-jump="" id="cli-suite"><summary>Frozen suite · eval --suite</summary><div class="table-wrap" tabindex="0"><table aria-label="Frozen suite · eval --suite" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row"><code>--suite REV_OR_DIR</code></th><td data-label="Behavior">Use a pinned Hub revision or a local snapshot containing <code>version.json</code> and the embodiment manifests.</td></tr><tr><th scope="row"><code>--cache DIR</code> · <code>--asset-root DIR</code></th><td data-label="Behavior">A remote suite requires a cache. A local asset override must match the revision declared by the suite.</td></tr><tr><th scope="row"><code>--speeds</code> · <code>--tier</code></th><td data-label="Behavior">Pass <code>offline,low,medium,realtime</code> to <code>--speeds</code> or select one tier with <code>--tier</code>.</td></tr><tr><th scope="row"><code>--embodiment</code> · <code>--contract</code></th><td data-label="Behavior">Select the manifest key and, where supported, the policy contract file.</td></tr><tr><th scope="row"><code>--tasks</code> · <code>--scene</code> · <code>--layout-index</code></th><td data-label="Behavior">Repeat these filters to select task IDs, scenes or layout indices 0–4. A filtered run covers only that subset.</td></tr><tr><th scope="row"><code>--scope</code> · <code>--shard</code> · <code>--shards</code></th><td data-label="Behavior">Supply a JSON array of task IDs or split work across numbered shards starting at zero.</td></tr><tr><th scope="row"><code>--endpoint</code> · <code>--checkpoint</code></th><td data-label="Behavior">Set the server URL and record the exact weight identifier. The identifier does not load the weights into the server.</td></tr><tr><th scope="row"><code>--output</code> · <code>--gpu</code></th><td data-label="Behavior">Use a stable suite root. Worker configuration checks and execution require a GPU index.</td></tr><tr><th scope="row"><code>--save-replay</code> · <code>--no-save-replay</code></th><td data-label="Behavior">Online tiers record by default. Set <code>--save-replay</code> explicitly for Offline audits.</td></tr><tr><th scope="row"><code>--dry-run</code> / <code>--check-config</code> / <code>--run</code> / <code>--summary</code></th><td data-label="Behavior">Choose one action per π₀.₅ invocation. Suite preview resolves layouts and can require Hub access. For RPent the suite runs and reports automatically. Omit <code>--run</code>, <code>--summary</code> and <code>--limit</code>. Worker checks do not apply to RPent.</td></tr></tbody></table></div></details><details class="setup-notes command-options" data-jump="" id="cli-replay"><summary>Replay and metrics</summary><div class="table-wrap" tabindex="0"><table aria-label="Replay and metrics" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row"><code>replay DIR --output NEW_DIR</code></th><td data-label="Behavior">Input files are <code>eval_layout.json</code> and <code>replay_trace.hdf5</code>. This revision replays at 200 Hz automatically. Omit <code>--mode</code>.</td></tr><tr><th scope="row"><code>--gpu-id</code></th><td data-label="Behavior">Select the rendering GPU for the replay.</td></tr><tr><th scope="row"><code>--max-qpos-error-rad</code> · <code>--max-hand-qpos-error-rad</code></th><td data-label="Behavior">Arm and hand tolerances each default to 0.01 rad.</td></tr><tr><th scope="row"><code>--max-finger-gap-error-m</code> · <code>--max-entity-pos-error-m</code> · <code>--max-entity-ori-error-deg</code></th><td data-label="Behavior">Default tolerances are 0.002 m for gripper width, 0.005 m for object position and 2° for orientation. Retain the defaults for audits.</td></tr><tr><th scope="row"><code>metrics MANIFEST RUNS OUTPUT</code></th><td data-label="Behavior">Supply a JSON object with a <code>trials</code> array, the run root and an output JSON path, in that order.</td></tr></tbody></table></div></details><p class="guide-links">Argument definitions · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/arguments.py" rel="noopener noreferrer" target="_blank">run ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/launcher.py" rel="noopener noreferrer" target="_blank">eval ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/run/batch.py" rel="noopener noreferrer" target="_blank">suite ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/replay/cli.py" rel="noopener noreferrer" target="_blank">replay ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">metrics ↗</a></p><h2 id="repository-structure"><a aria-hidden="true" class="anchor" href="#repository-structure">#</a>Repository structure</h2><p>Use the component that owns the setting you want to inspect. The links open the same source revision as the installation guide.</p><div class="table-wrap"><table aria-label="Source directory guide" class="data"><thead><tr><th scope="col">Area</th><th scope="col">Where to look</th></tr></thead><tbody><tr><th scope="row">Configuration</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs" rel="noopener noreferrer" target="_blank"><code>ruabench/configs</code></a> holds simulation, robot, camera and runtime YAMLs.</td></tr><tr><th scope="row">Clock and layout</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/core" rel="noopener noreferrer" target="_blank"><code>ruabench/core</code></a> defines the clock, frozen layouts, shared state and task contracts.</td></tr><tr><th scope="row">World and task</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/env" rel="noopener noreferrer" target="_blank"><code>ruabench/env</code></a> builds the Isaac scene, robots and cameras. <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/task" rel="noopener noreferrer" target="_blank"><code>ruabench/task</code></a> owns task configurations, dynamics and milestone scoring.</td></tr><tr><th scope="row">Evaluation and replay</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner" rel="noopener noreferrer" target="_blank"><code>ruabench/runner</code></a> launches workers, records results and verifies physics replays at 200 Hz.</td></tr><tr><th scope="row">Policy adapters</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla" rel="noopener noreferrer" target="_blank"><code>policy/vla</code></a>, <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/wam" rel="noopener noreferrer" target="_blank"><code>policy/wam</code></a> and <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/agent" rel="noopener noreferrer" target="_blank"><code>policy/agent</code></a> contain the baseline adapters. <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/common" rel="noopener noreferrer" target="_blank"><code>policy/common</code></a> contains the shared transport and embodiment utilities.</td></tr><tr><th scope="row">Layouts and batch runs</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/scripts/build_layouts" rel="noopener noreferrer" target="_blank"><code>scripts/build_layouts</code></a> prepares frozen layouts. <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/scripts/run" rel="noopener noreferrer" target="_blank"><code>scripts/run</code></a> contains concurrency and timing scripts. <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/scripts/reports" rel="noopener noreferrer" target="_blank"><code>scripts/reports</code></a> summarizes results by tier.</td></tr><tr><th scope="row">Manuals and tests</th><td><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en" rel="noopener noreferrer" target="_blank"><code>docs/source-en</code></a> and <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-zh" rel="noopener noreferrer" target="_blank"><code>docs/source-zh</code></a> are the Sphinx manuals. <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/tests" rel="noopener noreferrer" target="_blank"><code>tests</code></a> covers units, physics parity and documentation consistency.</td></tr></tbody></table></div><div class="sources"><b>Sources</b> <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/core/config.py" rel="noopener noreferrer" target="_blank">Configuration loader</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/fr3_sharpa.yaml" rel="noopener noreferrer" target="_blank">FR3 and Sharpa overlay</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/run/episode.py" rel="noopener noreferrer" target="_blank">Worker selection</a></div></article><nav aria-label="Adjacent pages" class="pagination"><a rel="prev" href="policy-integration.html"><span>‹ Prev</span><strong>Policy integration</strong></a><a rel="next" href="quick-evaluation.html"><span>Next ›</span><strong>Quick evaluation</strong></a></nav></main>
+<li><strong>CPU physics and defaults.</strong> Physics runs on CPU at 200 Hz (<code>ruabench/configs/simulation.yaml</code>) with 8 worker threads (<code>ruabench/configs/runtime.yaml</code>), and C++ runtime extensions are enabled by default.</li>
+<li><strong>Split rendering and policy/planner GPUs (recommended).</strong> Sharing one GPU between simulator rendering and policy inference or motion planning causes resource contention and frame timeouts. We recommend placing rendering and policy/planner on separate GPUs by default: copy <code>ruabench/configs/devices.yaml</code>, set <code>env: cpu</code>, <code>render: [0]</code>, and <code>model: [1]</code>, pass <code>--device-config my_devices.yaml</code>, and run external policy servers on a GPU separate from rendering.</li>
+<li><strong>Threads and CPU governor.</strong> Override worker threads with <code>--parallel-physics-threads</code> (single run) or <code>--cpu-threads</code> (suite). Keep the Linux CPU governor on <code>performance</code> and avoid container CPU throttling during online runs.</li>
+<li><strong>GPU selection.</strong> Suites use <code>--gpu 0</code>; direct <code>ruabench run</code> calls use <code>--gpu-id 0</code> (match the physical index if <code>CUDA_VISIBLE_DEVICES</code> is set).</li>
+<li><strong>Pure-Python debugging.</strong> Export <code>RUABENCH_FAST=0</code> to disable C++ acceleration and fall back to the pure-Python path.</li>
+</ul>
+<p>Before running on a fresh host or launching multiple environments on one GPU, follow the <a href="parallel-environments.html#parallel-prewarm">prewarm and parallel setup guide</a>.</p>
+<h2 id="configuration-choose-the-embodiment"><a aria-hidden="true" class="anchor" href="#configuration-choose-the-embodiment">#</a>Choose the Embodiment</h2>
+<div class="table-wrap"><table class="data centered"><thead><tr><th scope="col">Track</th><th scope="col">Embodiment Key</th><th scope="col">Configurations</th></tr></thead><tbody>
+<tr><th scope="row">Single-arm gripper</th><td><code>panda_gripper</code></td><td>42</td></tr>
+<tr><th scope="row">Single-arm dexterous hand</th><td><code>fr3_sharpa</code></td><td>8</td></tr>
+<tr><th scope="row">Dual-arm gripper</th><td><code>dual_arx5_gripper</code></td><td>18</td></tr>
+<tr><th scope="row">Dual-arm dexterous hands</th><td><code>dual_arx5_sharpa</code></td><td>5</td></tr>
+</tbody></table></div>
+<p>Choose the ID for your embodiment in the <a href="task-id-map.html">task ID table</a>. Pass <code>--embodiment</code> when invoking single-episode <code>eval</code> with a non-Panda adapter entry. Saved layouts record their embodiment automatically.</p>
+<h2 id="configuration-use-a-frozen-layout"><a aria-hidden="true" class="anchor" href="#configuration-use-a-frozen-layout">#</a>Use a Frozen Layout</h2>
+<p>For one episode on a fixed initial state, pass <code>--layout &lt;eval_layout.json&gt;</code> and omit <code>--task</code>, <code>--scene</code>, and <code>--seed</code>. Use a fresh <code>--output</code> directory when <a href="evaluation-protocol.html#quick-evaluation">comparing timing modes on the same layout</a>. For full benchmarks, run <a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite"><code>eval --suite</code></a>.</p>
+<h2 id="cli-reference"><a aria-hidden="true" class="anchor" href="#cli-reference">#</a>CLI Reference</h2>
+<p>Run commands from the repository root with the RUABench Python environment active.</p>
+<div class="table-wrap" tabindex="0"><table aria-label="CLI subcommands" class="data guide-table"><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Where to start</th></tr></thead><tbody>
+<tr><th scope="row"><code>python -m ruabench list [--json]</code></th><td data-label="Purpose">List task IDs and instructions (add <code>--json</code> for machine-readable output).</td><td data-label="Where to start"><a href="installation.html#installation-prepare-the-runtime">Install &amp; Download</a></td></tr>
+<tr><th scope="row"><code>python -m ruabench run</code></th><td data-label="Purpose">Inspect or run a native task configuration (<code>--check-config</code> needs assets, no GPU).</td><td data-label="Where to start"><a href="#configuration-inspect-a-resolved-configuration">Inspect config</a></td></tr>
+<tr><th scope="row"><code>python -m ruabench eval</code></th><td data-label="Purpose">Evaluate a built-in or <code>--spec</code> policy on a task, saved layout, or full suite.</td><td data-label="Where to start"><a href="evaluation-protocol.html#quick-evaluation">Quick check</a> · <a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite</a></td></tr>
+<tr><th scope="row"><code>python -m ruabench metrics</code></th><td data-label="Purpose">Aggregate metrics from a custom trial manifest into an output summary file.</td><td data-label="Where to start"><a href="#cli-metrics">Metrics CLI</a></td></tr>
+</tbody></table></div>
+<div class="codebox"><div class="codebar"><span>Bash · inspect available options</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench list <span class="tok-option">--help</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--help</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 <span class="tok-option">--help</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 <span class="tok-option">--suite</span> <span class="tok-option">--help</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench metrics <span class="tok-option">--help</span></code></pre></div>
+<details class="setup-notes command-options" data-jump="" id="cli-eval" open=""><summary>Single episode · <code>ruabench eval</code></summary><div class="table-wrap" tabindex="0"><table aria-label="Single episode eval flags" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody>
+<tr><th scope="row"><code>KIND POLICY</code> / <code>--spec MODULE</code></th><td data-label="Behavior">Select a built-in adapter (e.g. <code>vla pi05</code>, <code>vla gr00t</code>, <code>vla pi05-wave01</code>, <code>vla gr00t-wave01</code>, <code>wam fastwam</code>, <code>agent rpent</code>) or an importable module exposing <code>SPEC</code>.</td></tr>
+<tr><th scope="row"><code>--task ID</code> / <code>--layout FILE</code></th><td data-label="Behavior">Choose one. A saved <code>eval_layout.json</code> fixes the task, scene, seed, and embodiment.</td></tr>
+<tr><th scope="row"><code>--scene</code> · <code>--seed</code> · <code>--embodiment</code></th><td data-label="Behavior">Optional with <code>--task</code>: pick <code>warehouse</code>, <code>laboratory</code>, or <code>home</code>, an integer seed, and a target embodiment key.</td></tr>
+<tr><th scope="row"><code>--mode</code> · <code>--difficulty</code></th><td data-label="Behavior">Choose <code>--mode offline|realtime</code> or <code>--difficulty low|medium|realtime</code> (defaults to <code>offline</code>).</td></tr>
+<tr><th scope="row"><code>--endpoint URL</code> · <code>--port PORT</code></th><td data-label="Behavior">Connect to a running policy server. Use <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code> for lower latency in online modes.</td></tr>
+<tr><th scope="row"><code>--rpent-bin PATH</code></th><td data-label="Behavior">Executable path for <code>agent rpent</code> (replaces <code>--endpoint</code> / <code>--port</code>).</td></tr>
+<tr><th scope="row"><code>--checkpoint TAG</code> · <code>--output DIR</code></th><td data-label="Behavior">Record the evaluated weight identifier and set a fresh output directory.</td></tr>
+<tr><th scope="row"><code>--dry-run</code></th><td data-label="Behavior">Print the resolved worker command without launching Isaac Sim.</td></tr>
+</tbody></table></div></details>
+<details class="setup-notes command-options" data-jump="" id="cli-run"><summary>Task and device settings · <code>ruabench run</code></summary><div class="table-wrap" tabindex="0"><table aria-label="Task and device run flags" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody>
+<tr><th scope="row"><code>--task</code> · <code>--config</code> · <code>--variant</code></th><td data-label="Behavior">Select a registry task ID or task YAML path, plus an optional declared variant.</td></tr>
+<tr><th scope="row"><code>--check-config</code></th><td data-label="Behavior">Print resolved JSON without starting Isaac Sim (reads referenced assets).</td></tr>
+<tr><th scope="row"><code>--resolve-only --output DIR</code></th><td data-label="Behavior">Write <code>resolved.yaml</code> and <code>resolved_config.json</code> into a new directory.</td></tr>
+<tr><th scope="row"><code>--robot-config</code> · <code>--camera-config</code></th><td data-label="Behavior">Override robot or camera YAML profiles.</td></tr>
+<tr><th scope="row"><code>--runtime-config</code> · <code>--rendering-config</code></th><td data-label="Behavior">Override runtime or rendering YAML profiles.</td></tr>
+<tr><th scope="row"><code>--device-config</code> · <code>--device-group</code> · <code>--gpu-id</code></th><td data-label="Behavior">Configure physics/render/model device placement or select the rendering GPU index.</td></tr>
+<tr><th scope="row"><code>--parallel-physics-threads</code></th><td data-label="Behavior">Cap PhysX CPU worker threads (defaults: 8 for CPU physics, 2 for GPU physics).</td></tr>
+<tr><th scope="row"><code>--camera</code> · <code>--depth</code></th><td data-label="Behavior">Enable RGB or optical-axis depth streams (disable with <code>--no-camera</code> / <code>--no-depth</code>).</td></tr>
+<tr><th scope="row"><code>--difficulty custom</code> · <code>--time-scale</code></th><td data-label="Behavior">Custom clock rate for diagnostics; keep the four official tiers for benchmark comparisons.</td></tr>
+</tbody></table></div></details>
+<details class="setup-notes command-options" data-jump="" id="cli-suite"><summary>Full suite · <code>ruabench eval --suite</code></summary><div class="table-wrap" tabindex="0"><table aria-label="Suite eval flags" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody>
+<tr><th scope="row"><code>--suite [DIR_OR_SHA]</code></th><td data-label="Behavior">Use the default pinned suite, a 40-character layout revision SHA or a local layout snapshot directory.</td></tr>
+<tr><th scope="row"><code>--embodiment</code></th><td data-label="Behavior">Select <code>panda_gripper</code>, <code>fr3_sharpa</code>, <code>dual_arx5_gripper</code>, or <code>dual_arx5_sharpa</code>.</td></tr>
+<tr><th scope="row"><code>--speeds</code></th><td data-label="Behavior">Comma-separated timing tiers, e.g. <code>offline,low,medium,realtime</code>.</td></tr>
+<tr><th scope="row"><code>--endpoint URL</code> · <code>--port PORT</code></th><td data-label="Behavior">Target policy server address or local port (prefer <code>ws://</code> for online tiers).</td></tr>
+<tr><th scope="row"><code>--checkpoint TAG</code> · <code>--output DIR</code></th><td data-label="Behavior">Set the checkpoint identifier and choose a persistent suite root directory (supports automatic resume). For π₀.₅, GR00T, their Wave01 variants, and FastWAM, pass the same <code>--checkpoint</code> identifier for the suite run and its summary; the server loads the weights.</td></tr>
+<tr><th scope="row"><code>--asset-root DIR</code> · <code>--cache DIR</code></th><td data-label="Behavior">Remote suites default to <code>~/.cache/ruabench</code>. To run or check local layouts, specify existing assets with <code>--asset-root</code> or a download cache with <code>--cache</code>.</td></tr>
+<tr><th scope="row"><code>--gpu N</code></th><td data-label="Behavior">Physical GPU index for suite workers (default 0).</td></tr>
+<tr><th scope="row"><code>--tasks</code> · <code>--scene</code> · <code>--layout-index</code></th><td data-label="Behavior">Filter the suite to specific task IDs, scenes, or layout indices (<code>0..4</code>).</td></tr>
+<tr><th scope="row"><code>--shards N</code> · <code>--shard i</code> · <code>--summary</code></th><td data-label="Behavior">Split trials across <code>N</code> shards (zero-based index <code>i</code>), then merge VLA or WAM tables with <code>--summary</code> (omitting <code>--shards</code> and <code>--shard</code>).</td></tr>
+<tr><th scope="row"><code>--check-config</code> · <code>--dry-run</code></th><td data-label="Behavior">Validate VLA or WAM trial configs with <code>--check-config</code>. RPent suites summarize automatically and reject <code>--check-config</code>, <code>--summary</code> and <code>--run</code>. Preview any suite with <code>--dry-run</code>.</td></tr>
+</tbody></table></div></details>
+<details class="setup-notes command-options" data-jump="" id="cli-metrics"><summary>Metrics · <code>ruabench metrics</code></summary><div class="table-wrap" tabindex="0"><table aria-label="Metrics CLI arguments" class="data guide-table flag-table"><thead><tr><th scope="col">Argument</th><th scope="col">Behavior</th></tr></thead><tbody>
+<tr><th scope="row"><code>MANIFEST RUNS OUTPUT</code></th><td data-label="Behavior">Pass a trial manifest JSON, the runs directory, and an output JSON path in order. For VLA or WAM suites, use <code>eval --suite ... --summary</code> instead.</td></tr>
+</tbody></table></div></details>
+<p class="guide-links">Argument definitions · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/arguments.py" rel="noopener noreferrer" target="_blank">run ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/launcher.py" rel="noopener noreferrer" target="_blank">eval ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/run/batch.py" rel="noopener noreferrer" target="_blank">suite ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">metrics ↗</a></p>
+</article>
+      <nav class="pagination">
+<a href="policy-integration.html" rel="prev"><span>‹ Prev</span><strong>Policy Integration</strong></a><a href="evaluation-protocol.html" rel="next"><span>Next ›</span><strong>Evaluation</strong></a>      </nav>
+    </main>
+  </div>
 </div>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
+<div class="search-modal" hidden>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
+    <ul class="search-results"></ul>
+  </div>
 </div>
-<footer class="foot"><div aria-hidden="true" class="flag"></div><div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span>The world doesn't wait · RUABench Wiki</span></div></footer>
-<div class="search-modal" hidden="">
-<div aria-label="Search" class="search-dialog" role="dialog">
-<div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"/><button class="search-close" type="button">Esc</button></div>
-<ul class="search-results"></ul>
-</div>
-</div>
-<div class="lightbox" hidden=""><img alt=""/><p></p></div>
-<script src="assets/portal.js?v=6"></script>
-<script src="assets/search-index.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

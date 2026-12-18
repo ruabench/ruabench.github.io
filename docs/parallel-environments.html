@@ -1,190 +1,451 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parallel Environments | RUABench Wiki</title>
-<meta name="description" content="Parallel environments on one GPU.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=5">
-<link rel="stylesheet" href="assets/portal.css?v=9">
-<link rel="alternate" hreflang="en" href="parallel-environments.html">
-<link rel="alternate" hreflang="zh-Hans" href="zh/parallel-environments.html">
-<link rel="stylesheet" href="assets/readability.css?v=2">
-<script src="assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel Environments | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="parallel-environments.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/parallel-environments.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-  <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <a class="brand" href="index.html" aria-label="RUABench Wiki home"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span class="brand-sub">Wiki</span></a>
-  <button class="search-btn" type="button" aria-label="Search guides and tasks"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z"/></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
-  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-  <a class="doc-locale" href="zh/parallel-environments.html" hreflang="zh-Hans" lang="zh-Hans" aria-label="切换至简体中文">中文</a>
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/parallel-environments.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><nav class="tower" aria-label="Main"><details class="tw-group doc-group"><summary><span class="tw-cap">Home</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Usage</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
-<li><a href="installation.html">Install &amp; Download</a></li>
-<li><a href="policy-integration.html">Policy Integration</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Evaluation</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
-<li><a href="evaluation-protocol.html">Protocol &amp; Timing</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Common Issues</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
-<li><a href="installation-issues.html">Installation Issues</a></li>
-<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
-<details class="tw-group simulation-group" open=""><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">Overview</a></li>
-<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
-
-<li><a href="domain-randomization.html">Domain Randomization</a></li>
-<li><a href="parallel-environments.html" aria-current="page">Parallel Environments</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">Community</a>
-<details class="tw-group doc-group"><summary><span class="tw-cap">Leaderboard</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
-
-
-
-
-
-
-
-</nav></aside>
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >Policy Integration</a>
+          </li>
+          <li>
+            <a href="configuration.html" >Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group">
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group" open>
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" aria-current="page">Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
   <div class="main-frame">
-    <aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Parallel Environments</a></li><li class="lvl2"><a href="#parallel-environment-count">Parallel environment count</a></li></ul></div></aside>
-    <main id="content">
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Parallel Environments</a></li><li class="lvl2"><a href="#parallel-prewarm">First-run and parallel prewarm</a></li><li class="lvl2"><a href="#parallel-launch">Launch parallel workers</a></li><li class="lvl2"><a href="#parallel-environment-count">Concurrency and hardware guidelines</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers >
       <h1>Parallel Environments</h1>
-      <div class="markdown">
-<p>RUABench runs <strong>up to 4 Online-Real-Time environments in parallel on one RTX 4090</strong>. With full ray tracing, 62 of the 73 configurations run 4 in parallel. Five dual-arm gripper tasks and all five dual-arm dexterous tasks run 2, limited by GPU memory. Each environment is a separate Isaac Sim worker with its own clock and output.</p>
-<p>Parallel environments are launched by the suite runner (<code>python -m ruabench eval ... --run</code>). Each worker runs one shard of the trials:</p>
-<div class="table-wrap"><table class="data "><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>This worker's index and the total number of workers; trials are split deterministically</td></tr><tr><td><code>--gpu</code></td><td>required</td><td>Physical GPU index used for rendering; workers can share one GPU</td></tr><tr><td><code>--kit-cache</code></td><td>shared</td><td>Per-worker Kit shader cache; give each worker its own when they share a GPU</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>PhysX, render and OpenMP thread cap per worker</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td></td><td>Texture cache path; point it at a fast local SSD or <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td></td><td>Frame-ring directory; set it when <code>/dev/shm</code> has less than 8 GiB free</td></tr></tbody></table></div>
-<p>Example: three real-time environments on GPU 0, each pinned to its own four CPU cores.</p>
-<pre><code>for i in 0 1 2; do
-  taskset -c $((i*4))-$((i*4+3)) \
-  python -m ruabench eval vla pi05 \
-    --suite d9ed6eda22fa03d72015412a097f29c2bc08e1e0 \
-    --cache ~/.cache/ruabench \
-    --embodiment panda_gripper \
-    --speeds realtime \
-    --endpoint http://127.0.0.1:8780 \
-    --gpu 0 --shard $i --shards 3 \
-    --kit-cache ~/.cache/ruabench/kit_$i \
-    --cpu-threads 4 \
-    --output runs/pi05_eval \
-    --run &amp;
+<div class="markdown guide-body">
+<p>RUABench can run multiple independent Isaac Sim workers on one GPU, each with its own clock, caches and output directory. Sustainable real-time concurrency depends on GPU memory (24 GB vs 48 GB differs noticeably), task physics load and whether the cuRobo motion planner is enabled. Formal results use one environment per GPU; verify a clean single-worker run before prewarming caches and scaling up concurrency.</p>
+<p><strong>All environments running concurrently on one GPU must use the same speed.</strong> The available speeds are <code>offline</code>, <code>0.125x</code>, <code>0.25x</code> and <code>1x</code>.</p>
+<h2 id="parallel-prewarm"><a aria-hidden="true" class="anchor" href="#parallel-prewarm">#</a>First-run and parallel prewarm</h2>
+<p>Every episode automatically performs physics settling and an initial renderer warmup frame before the evaluation clock starts (excluded from wall-clock timing). However, <strong>on a fresh host or with an empty cache</strong>, Isaac Sim must compile shaders and cuRobo must compile CUDA kernels on the spot, which can take several minutes. Launching multiple workers cold at the same time often causes cache lock contention or startup timeouts.</p>
+<p>Prewarm caches in two steps before starting parallel workers:</p>
+<ol>
+<li><strong>Run one short single-worker warmup</strong> in the target mode (such as <code>realtime</code>) into a seed cache directory; if the task uses cuRobo, also pass <code>--planner-cache</code> to warm planner kernels.</li>
+<li><strong>Clone one writable copy per worker</strong> (<code>kit_0</code>, <code>kit_1</code>, …) and pass each worker its own <code>--kit-cache</code>. <strong>Never share one writable Kit cache directory across concurrent workers.</strong></li>
+</ol>
+<div class="codebox"><div class="codebar"><span>Bash · Prewarm and clone caches</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-comment"># 1) Warm shader caches with a short single-worker run (no spaces in cache paths)</span>
+RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_seed \
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--mode</span> realtime \
+  <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--gpu-id</span> <span class="tok-number">0</span> <span class="tok-option">--output</span> /tmp/ruabench_prewarm
+
+<span class="tok-comment"># 2) Clone an isolated cache copy per worker (example for 2 workers)</span>
+for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
+  rm <span class="tok-option">-rf</span> ~/.cache/ruabench/kit_$i
+  cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed ~/.cache/ruabench/kit_$i
+done</code></pre></div>
+<p><strong>Optional read-only snapshot</strong>: if you prefer not to copy directories manually and leave <code>RUABENCH_KIT_CACHE</code> / <code>--kit-cache</code> unset, you can set <code>cache_snapshot: /path/to/warmed_renderer_cache</code> (for example <code>renderer/runtime/cache</code> from a warmed run or <code>kit_seed/renderer</code>) in a custom rendering YAML passed via <code>--rendering-config</code>. Each run clones the snapshot into its own runtime directory without modifying the source.</p>
+<h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>Launch parallel workers</h2>
+<p>Launch parallel workers through the suite runner using <code>--shard</code> and <code>--shards</code>. For online concurrency, prefer the same-port <code>ws://</code> endpoint to cut image-encoding overhead:</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Option / Env var</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>Zero-based worker index and total worker count; trials are split deterministically</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>Physical GPU index used for rendering; workers can share one GPU</td></tr><tr><td><code>--kit-cache</code></td><td>shared</td><td>Per-worker Kit shader cache directory (sets <code>RUABENCH_KIT_CACHE</code>); isolate per worker when sharing a GPU</td></tr><tr><td><code>--planner-cache</code></td><td>per run</td><td>ASCII directory for cuRobo/Warp kernel caches; warm once and reuse across runs</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>PhysX, render and OpenMP thread cap per worker; raise for heavy physics tasks</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>temp dir</td><td>Texture cache path (no spaces); point it at a fast local SSD or <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>Frame-ring directory; redirect to a fast local disk when <code>/dev/shm</code> has less than 8 GiB free</td></tr></tbody></table></div>
+<p>Example: launch two real-time workers on GPU 0 using the prewarmed cache copies, pinned to disjoint physical CPU cores on the same NUMA node (4 cores per worker suffice for light tasks; allocate 8–12 cores and raise <code>--cpu-threads</code> for heavy physics tasks):</p>
+<div class="codebox"><div class="codebar"><span>Bash · Parallel evaluation on one GPU</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>speed=realtime
+checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span>
+for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
+  taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
+  <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+    <span class="tok-option">--suite</span> \
+    <span class="tok-option">--embodiment</span> panda_gripper \
+    <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> \
+    <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
+    <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
+    <span class="tok-option">--gpu</span> <span class="tok-number">0</span> <span class="tok-option">--shard</span> $i <span class="tok-option">--shards</span> <span class="tok-number">2</span> \
+    <span class="tok-option">--kit-cache</span> ~/.cache/ruabench/kit_$i \
+    <span class="tok-option">--cpu-threads</span> <span class="tok-number">8</span> \
+    <span class="tok-option">--output</span> runs/pi05_eval &amp;
 done
-wait</code></pre>
-<h2 id="parallel-environment-count"><a class="anchor" href="#parallel-environment-count" aria-hidden="true">#</a>Parallel environment count</h2>
-<p>Formal results use one environment per GPU. Add workers on the same GPU for throughput once a task runs cleanly on your machine. If episodes come back <code>infra_invalid</code> (<code>realtime_clock_overrun</code> or <code>realtime_image_timeout</code>), lower the count. To check how many workers a task sustains, run the bundled four-slot benchmark:</p>
-<pre><code>python scripts/run/benchmark_realtime_4x1.py C-TR-01 --gpu 0 --output runs/bench_4x1</code></pre>
-      </div>
-      <nav class="pagination"><a rel="prev" href="domain-randomization.html"><span>‹ Prev</span><strong>Domain Randomization</strong></a><a rel="next" href="pick-parcel.html"><span>Next ›</span><strong>Pick Parcel</strong></a></nav>
+wait
+
+<span class="tok-comment"># Merge summaries once all shards finish</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+  <span class="tok-option">--suite</span> <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
+  <span class="tok-option">--output</span> runs/pi05_eval <span class="tok-option">--summary</span></code></pre></div>
+<p>Run a separate batch for each speed. Each worker processes its <code>--speeds</code> list independently, so specify only one speed per batch and use <code>wait</code> to ensure all workers have finished before changing <code>speed</code> and rerunning the loop.</p>
+<h2 id="parallel-environment-count"><a aria-hidden="true" class="anchor" href="#parallel-environment-count">#</a>Concurrency and hardware guidelines</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Hardware / workload</th><th>Suggested workers</th><th>Notes</th></tr></thead><tbody><tr><td>RTX 4090 (24 GB)</td><td>1–2 / GPU</td><td>Start at 1–2 workers for heavy single-arm or dual-arm tasks to keep VRAM and camera frames within budget.</td></tr><tr><td>RTX 4090 (48 GB)</td><td>Up to 4 / GPU</td><td>Single-arm and most dual-arm tasks sustain 4 workers when given isolated prewarmed caches and enough physical CPU cores.</td></tr><tr><td>Dual-arm dexterous + cuRobo</td><td>Fewer workers or split GPUs</td><td>cuRobo competes with camera rendering on one GPU; use <code>--device-config</code> to place <code>model</code> on a separate GPU (see <a href="configuration.html#offline-and-realtime-settings">device splitting</a>).</td></tr></tbody></table></div>
+<ul>
+<li><strong>CPU pinning and governor</strong>: pin each worker with <code>taskset</code> to disjoint physical cores inside <strong>one NUMA node</strong> (4 cores for light tasks, 8–12+ cores for heavy physics tasks), and keep the Linux CPU governor set to <code>performance</code> to avoid <code>powersave</code> throttling or container CPU caps.</li>
+<li><strong>Scale up gradually</strong>: confirm a clean single-worker run before scaling to 2 or 4 workers. If episodes return <code>infra_invalid</code> (<code>realtime_clock_overrun</code> or <code>realtime_image_timeout</code>), check CPU cores/frequency, cache prewarm and rendering presets, then lower the worker count.</li>
+</ul>
+</div>
+      <nav class="pagination">
+<a href="domain-randomization.html" rel="prev"><span>‹ Prev</span><strong>Domain Randomization</strong></a><a href="pick-parcel.html" rel="next"><span>Next ›</span><strong>Pick Parcel</strong></a>      </nav>
     </main>
   </div>
 </div>
-<footer class="foot"><div class="flag" aria-hidden="true"></div><div class="foot-in"><img class="logo-dark" src="assets/brand/logo.svg" alt="RUABench" width="2181" height="592"><img class="logo-light" src="assets/brand/logo-light.svg" alt="RUABench" width="2181" height="592"><span>The world doesn't wait · RUABench Wiki</span></div></footer>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
 <div class="search-modal" hidden>
-  <div class="search-dialog" role="dialog" aria-label="Search">
-    <div class="search-head"><input type="search" placeholder="Search guides, tasks and embodiments…" aria-label="Search query"><button class="search-close" type="button">Esc</button></div>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
     <ul class="search-results"></ul>
   </div>
 </div>
-<div class="lightbox" hidden><img alt=""><p></p></div>
-<script src="assets/portal.js?v=6"></script>
-<script src="assets/search-index.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
-
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

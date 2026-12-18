@@ -1,214 +1,436 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>安装与下载 | RUABench Wiki</title>
-<meta content="先检查任务列表。完成这一步只需准备 Python 3.11 和 Git。运行单集评测前，再安装仿真器并下载场景资产。" name="description"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/style.css?v=5" rel="stylesheet"/>
-<link href="../assets/portal.css?v=9" rel="stylesheet"/><link href="../assets/guide-extra.css?v=3" rel="stylesheet"/><link href="../installation.html" hreflang="en" rel="alternate"/><link href="../zh/installation.html" hreflang="zh-Hans" rel="alternate"/><link rel="stylesheet" href="../assets/readability.css?v=2">
-<script src="../assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="../assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安装与下载 | RUABench Wiki</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/guide-extra.css">  <link rel="stylesheet" href="../assets/readability.css">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/white.css">
+  <link rel="stylesheet" href="../assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="../installation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/installation.html">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">跳到正文</a>
 <header class="header">
-<button aria-expanded="false" aria-label="切换导航" class="menu-btn">☰</button>
-<a aria-label="RUABench 文档首页" class="brand" href="index.html"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181"/><span class="brand-sub">Wiki</span></a>
-<button aria-label="搜索文档和任务" class="search-btn" type="button"><svg height="15" viewBox="0 0 24 24" width="15"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z" fill="currentColor"></path></svg><span>搜索文档和任务</span><kbd>Ctrl K</kbd></button>
-<button class="theme-toggle" type="button" aria-label="切换深色或浅色模式" title="切换深色或浅色模式"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">项目官网 ↗</a>
-<a aria-label="Switch to English" class="doc-locale" href="../installation.html" hreflang="en" lang="en">EN</a></header>
+  <button aria-expanded="false" aria-label="切换导航" class="menu-btn">☰</button>
+  <a aria-label="RUABench 文档首页" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>搜索文档与任务</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="切换深色或浅色模式" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 RLinf/RUABench 仓库">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+  <a class="doc-locale" href="../installation.html" hreflang="en" lang="en">EN</a>
+</header>
 <div class="layout">
-<aside class="sidebar"><nav aria-label="Main" class="tower"><details class="tw-group doc-group" open=""><summary><span class="tw-cap">首页</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">使用指南</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">概览</a></li>
-<li><a href="installation.html" aria-current="page">安装与下载</a></li>
-<li><a href="policy-integration.html">策略接入</a></li>
-<li><a href="configuration.html">配置</a></li>
-<li><a href="quick-evaluation.html">快速评测</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">评测</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">概览</a></li>
-<li><a href="evaluation-protocol.html">评测协议与计时</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">评分指标（SR、Score、AT-Score）</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">200 Hz 物理轨迹回放校验</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">套件评测</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">评测结果提交</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">常见问题</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">概览</a></li>
-<li><a href="installation-issues.html">安装问题</a></li>
-<li><a href="evaluation-issues.html">评测问题</a></li></ul></details>
-<details class="tw-group simulation-group"><summary class="tw-head"><span class="tw-cap">仿真任务</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">概览</a></li>
-<li><a href="embodiments.html">本体与任务划分</a></li>
-
-<li><a href="domain-randomization.html">域随机化</a></li>
-<li><a href="parallel-environments.html">并行环境</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">目标选择</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">传送带包裹入篮</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">传送带分类分拣</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">组成最大三位数</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂组成最大三位数</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">未知按钮映射探查与分流</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">订单变更装载</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">拼写 RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂拼写 RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">旋转转盘揭杯找球送入碗</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂旋转转盘揭杯找球送入碗</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">随机订单装箱与移动载盘出货</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">抽屉找件与托盘发货</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">将包裹翻至标签朝上</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">检查套件并补齐缺件</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">按工单组装两件式套件</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">精确执行</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">杆长与槽道匹配</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">取移动碗、切香蕉、整碗返带</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">多碗收集与嵌套</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂多碗收集与嵌套</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">工具归位与入槽</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">取出黄色书并平放桌面</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂取出黄色书并平放桌面</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">取出扳手并放到指定位置</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">放稳挡风板保护两颗小球</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">餐具分类套叠与移动托盘交付</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">两杯避水与固定挂架收纳</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">采摘传送带上的无叶番茄</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">用传送带送料搭建乐高金字塔</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">运动预测</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">移动挂钩挂杯</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">传送带盖章</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂传送带盖章</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">拦住滚动小球并扶正回收篮</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">摆放反弹板使小球入篮</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">清理环轨并让机车完成一圈</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">揭杯找球并反弹入篮</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">从移动工具箱中取物</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">动态双销插入</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">移动托盘装蛋与次品分拣</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">反应控制</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">持续接液与整杯交付</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">漏水救包裹与关阀</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂漏水救包裹与关阀</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">固定接液，提前盖灭酒精灯</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">分次滴加，等待混匀后停滴</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">混合、分层并提前关阀收集</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i><i class="mk sd" title="单臂灵巧手">1D</i></span><span class="nm">取出瓶装饮料并关闭小冰箱</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">双臂取出瓶装饮料并关闭小冰箱</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">单面煎牛排、装盘并归还锅铲</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">培养过程消泡剂按需滴加</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">酸洗除锈与及时取出</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">选择性电解回收铜</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">石灰水碳酸化终点控制</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">手冲咖啡与工具归位</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">倾斜托盘控制小球到达目标</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">小孔射流收集</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">向培养皿无菌分装热琼脂并归还烧瓶</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">双手滴定</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="双臂灵巧手">2D</i></span><span class="nm">固定壶盖并均匀分茶</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">长程规划</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">合上纸箱并装上移动载盘</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">氧气中的铁丝燃烧</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">清理轨道并装箱回收</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">分液收集后滴定质检</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">同一铁丝除锈、加热与富氧燃烧</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">冷柜备料与牛排装盘</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="单臂夹爪">1G</i></span><span class="nm">撑箱备料与移动盒匹配收纳</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="双臂夹爪">2G</i></span><span class="nm">点燃酒精灯与回收火柴</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">社区</a>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">榜单</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">榜单</a></li></ul></details>
-
-
-
-
-
-
-
-
-</nav></aside>
-<div class="main-frame">
-<aside class="toc"><div class="toc-inner"><h2>本页目录</h2><ul><li class="lvl1"><a href="#content">安装与下载</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">安装命令行工具</a></li><li class="lvl2"><a href="#installation-simulator">准备仿真工作站</a></li><li class="lvl2"><a href="#installation-download-the-assets">下载场景资产</a></li><li class="lvl2"><a href="#installation-verify-the-installation">检查资产路径</a></li></ul></div></aside>
-<main class="guide-page" id="content"><div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>安装与下载</h1>
-<p class="lead">先检查任务列表。完成这一步只需准备 Python 3.11 和 Git。运行单集评测前，再安装仿真器并下载场景资产。</p>
-
-<p>一键安装脚本和容器快速启动方案仍在准备中。以下步骤从固定版本的源码安装 RUABench，并说明如何配置 Linux GPU 环境。</p><h2 id="installation-prepare-the-runtime"><a aria-hidden="true" class="anchor" href="#installation-prepare-the-runtime">#</a>安装命令行工具</h2>
-<p>请在 Bash 中运行命令。本文示例与源码链接对应<a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc" rel="noopener noreferrer" target="_blank">RLinf/RUABench 的 <code>4defb6d</code> 提交</a>。<a href="https://github.com/RLinf/RUABench" rel="noopener noreferrer" target="_blank">GitHub 仓库首页</a>展示默认分支的最新版本。</p>
+  <aside class="sidebar">
+    <nav aria-label="主导航" class="tower">
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">首页</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">使用指南</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >概览</a>
+          </li>
+          <li>
+            <a href="installation.html" aria-current="page">安装与下载</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >策略接入</a>
+          </li>
+          <li>
+            <a href="configuration.html" >配置</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >模型评测</a>
+          </li>
+          <li>
+            <a href="submission.html" >榜单提交</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">常见问题</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >概览</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >安装问题</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >评测问题</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group">
+        <summary class="tw-head">
+          <span class="tw-cap">仿真任务</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >概览</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >任务 ID 与名称对照</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >本体与任务划分</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >域随机化</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >并行环境</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">目标选择</span><span class="tw-n" title="任务页数">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">传送带包裹入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">包裹分类分拣</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">未知按钮映射探查与分流</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">订单变更装载</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">随机订单装箱与移动载盘出货</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">抽屉找件与托盘发货</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">将包裹翻至标签朝上</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">检查套件并补齐缺件</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">按工单组装两件式套件</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">组成最大三位数</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">拼写 RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">转盘揭杯找球</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">精确执行</span><span class="tw-n" title="任务页数">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">杆长与槽道匹配</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">切分香蕉</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">工具归位与入槽</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出扳手并放到指定位置</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">放稳挡风板保护两颗小球</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">餐具分类套叠与移动托盘交付</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">按序悬挂两只马克杯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">用传送带送料搭建乐高金字塔</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">采摘传送带上的番茄</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">收集并叠放三只碗</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">取出黄色书</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">运动预测</span><span class="tw-n" title="任务页数">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">移动挂钩挂杯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">拦住滚动小球并扶正回收篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">摆放反弹板使小球入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">清理环轨并让机车完成一圈</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">揭杯找球并反弹入篮</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">从移动工具箱中取物</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">动态双销插入</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">移动托盘装蛋与次品分拣</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">传送带盖章</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">反应控制</span><span class="tw-n" title="任务页数">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">持续接液与整杯交付</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">固定接液，提前盖灭酒精灯</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">分次滴加，等待混匀后停滴</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">混合、分层并提前关阀收集</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">煎牛排</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">培养过程消泡剂按需滴加</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">酸洗除锈与及时取出</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">选择性电解回收铜</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">石灰水碳酸化终点控制</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">手冲咖啡</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">倾斜托盘控制小球到达目标</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">小孔射流收集</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">琼脂分装</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">双手协同滴定</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · 双臂灵巧手">2D</i></span><span class="nm">固定壶盖并均匀分茶</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">抢救包裹并关阀</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · 单臂灵巧手">1D</i></span><span class="nm">取出冷藏饮料</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">长程规划</span><span class="tw-n" title="任务页数">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">合上纸箱并装上移动载盘</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">氧气中的铁丝燃烧</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">清理轨道并装箱回收</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">分液收集后滴定质检</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">同一铁丝除锈、加热与富氧燃烧</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">冷柜备料与牛排装盘</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · 单臂夹爪">1G</i></span><span class="nm">撑箱备料与移动盒匹配收纳</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · 双臂夹爪">2G</i></span><span class="nm">点燃酒精灯与回收火柴</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >社区</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">榜单</a>
+    </nav>
+  </aside>
+  <div class="main-frame">
+    <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
+      <ul><li class="lvl1"><a href="#content">安装与下载</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">获取源码</a></li><li class="lvl2"><a href="#installation-simulator">一键安装仿真环境</a></li><li class="lvl2"><a href="#installation-native">检查 C++ 加速扩展</a></li><li class="lvl3"><a href="#installation-rebuild">重新编译扩展</a></li><li class="lvl2"><a href="#installation-download-the-assets">下载场景资产</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers class="guide-page">
+      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>安装与下载</h1>
+<h2 id="installation-prepare-the-runtime"><a aria-hidden="true" class="anchor" href="#installation-prepare-the-runtime">#</a>获取源码</h2>
 <div class="codebox"><div class="codebar"><span>Bash · 获取源码</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>git clone https://github.com/RLinf/RUABench.git
-cd RUABench
-git checkout 4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc</code></pre></div>
-<p>如果已有安装了 Isaac Sim 5.1.0 和 Isaac Lab v2.3.2 的 Python 3.11 环境，激活后可直接安装项目包。否则请在仓库中创建新环境。</p>
-<div class="codebox"><div class="codebar"><span>Bash · 新建环境</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>python3.11 -m venv .venv-isaac
-source .venv-isaac/bin/activate</code></pre></div>
-<div class="codebox"><div class="codebar"><span>Bash · 安装并检查</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>python -m pip install -e '.[dataset]'
-python -m ruabench list</code></pre></div>
-<p>第一行应显示 <samp>task 01: Pick the parcel from the conveyor and place it in the wire basket.</samp>。注册表共 65 个任务 ID，其中 8 个还可使用单臂灵巧手，合计 73 项评测配置。接下来可以在 Linux 上<a href="quick-evaluation.html#quick-preview">预览第一条命令</a>或<a href="policy-integration.html#policy-mock">检查策略服务连接</a>。</p>
-<h2 id="installation-simulator"><a aria-hidden="true" class="anchor" href="#installation-simulator">#</a>准备仿真工作站</h2>
-<p>参考环境使用 Ubuntu 22.04、支持 CUDA 12.8 和 Isaac Sim 无界面 Vulkan 渲染的 NVIDIA GPU 及驱动、Python 3.11、Isaac Sim 5.1.0 和 Isaac Lab v2.3.2。请在 Linux 上运行评测命令，包括 <code>eval --dry-run</code>。</p>
-<details class="setup-notes"><summary>在新环境安装 Isaac Sim 和 Isaac Lab</summary>
-<p>在 RUABench 根目录激活刚才创建的环境。请先阅读<a href="https://docs.omniverse.nvidia.com/platform/latest/common/NVIDIA_Omniverse_License_Agreement.html">NVIDIA Omniverse 许可条款</a>。如果同意条款，在用于无界面安装和运行评测的终端中设置以下环境变量。</p>
-<div class="codebox"><div class="codebar"><span>Bash · 安装仿真器</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>export OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y
-python -m pip install --upgrade pip
-python -m pip install 'isaacsim[all,extscache]==5.1.0' --extra-index-url https://pypi.nvidia.com
-python -m pip install torch==2.7.0+cu128 torchvision==0.22.0+cu128 \
-  --index-url https://download.pytorch.org/whl/cu128</code></pre></div>
-<p>Isaac Lab 依赖的 flatdict 使用较早的 setuptools 构建接口。下面的命令把构建版本限制在子 Shell 内生效，并在 RUABench 同级目录创建 Isaac Lab 仓库。</p>
-<div class="codebox"><div class="codebar"><span>Bash · Isaac Lab v2.3.2</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>git clone --branch v2.3.2 --depth 1 https://github.com/isaac-sim/IsaacLab.git ../IsaacLab
-(
-  cd ../IsaacLab || exit 1
-  constraints=$(mktemp) || exit 1
-  trap 'rm -f "$constraints"' EXIT
-  printf '%s\n' 'setuptools&lt;81' &gt; "$constraints"
-  export PIP_BUILD_CONSTRAINT="$constraints" UV_BUILD_CONSTRAINT="$constraints"
-  export TERM="${TERM:-xterm-256color}"
-  ./isaaclab.sh -i none
-)</code></pre></div>
-</details>
-<h2 id="installation-download-the-assets"><a aria-hidden="true" class="anchor" href="#installation-download-the-assets">#</a>下载场景资产</h2><div class="table-wrap"><table aria-label="资源 用途" class="data"><thead><tr><th scope="col">资源</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row"><a href="https://huggingface.co/datasets/RLinf/assets">RLinf/assets</a></th><td>单集评测所需的 USD 场景、机器人和物体。将 <code>assets/</code> 文件树下载到仓库，或用 <code>RUABENCH_USD_ASSETS</code> 指向其根目录。</td></tr><tr><th scope="row"><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">固定评测套件</a></th><td><code>EDuoLong/RBench-Layouts</code> 固定了布局和配套的 <code>EDuoLong/Rondo</code> 资产版本。运行前先确认<a href="installation-issues.html#installation-issues-access">两个仓库的访问权限</a>。</td></tr><tr><th scope="row"><a href="simulation.html">任务视频</a></th><td>在任务目录中可直接观看示例。访问<a href="https://huggingface.co/datasets/EDuoLong/tasks-show/tree/feat%2Fclean-video">视频分支</a>中的原始文件需要相应的数据集权限。</td></tr></tbody></table></div>
-<p>运行单个任务时，先登录并申请<a href="https://huggingface.co/datasets/RLinf/assets">RLinf/assets</a>访问权限。获批后，用同一账号的只读令牌登录命令行工具。在 RUABench 根目录下载，使文件写入 <code>assets/</code>。</p>
-<div class="codebox"><div class="codebar"><span>Bash · 登录并下载</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>python -m pip install 'huggingface_hub&gt;=0.23,&lt;1.0'
-huggingface-cli login
-huggingface-cli download RLinf/assets --repo-type dataset --revision main \
-  --include 'assets/**' --local-dir .</code></pre></div>
-<p>已有共享资产时，将 <code>RUABENCH_USD_ASSETS</code> 设为直接包含 <code>ASSET_VERSION.json</code> 的目录绝对路径。参加榜单评测时，请按<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">固定套件说明</a>核对布局和资产版本。</p>
-<h2 id="installation-verify-the-installation"><a aria-hidden="true" class="anchor" href="#installation-verify-the-installation">#</a>检查资产路径</h2>
-<div class="codebox"><div class="codebar"><span>Bash · 无需 GPU</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>ls "${RUABENCH_USD_ASSETS:-assets}/ASSET_VERSION.json"
-python -m ruabench run --task C-TR-01 --check-config</code></pre></div>
-<p>第二条命令应打印解析后的 JSON。成功后，可按<a href="quick-evaluation.html">快速评测</a>运行包裹分拣任务。找不到 <code>parameters.yaml</code> 通常意味着下载不完整或资产根目录有误。</p>
-<p><a href="index.html#license">代码许可与资产声明</a>列出了各项资源的使用条款。若访问 Hub 失败或文件缺失，请查看<a href="installation-issues.html#installation-issues-access">安装问题</a>。</p><div class="sources"><b>相关源码与资料</b> <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/pyproject.toml" hreflang="en" rel="noopener noreferrer" target="_blank">软件包依赖</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/start/installation.rst" hreflang="en" rel="noopener noreferrer" target="_blank">安装说明源码</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/task/registry.py" hreflang="en" rel="noopener noreferrer" target="_blank">任务注册表</a></div>
-</article><nav aria-label="相邻页面" class="pagination"><a rel="prev" href="usage.html"><span>‹ 上一页</span><strong>使用指南概览</strong></a><a rel="next" href="policy-integration.html"><span>下一页 ›</span><strong>策略接入</strong></a></nav></main>
+<pre tabindex="0"><code><span class="tok-command">git</span> clone https://github.com/RLinf/RUABench.<span class="tok-command">git</span>
+<span class="tok-command">cd</span> RUABench</code></pre></div>
+<h2 id="installation-simulator"><a aria-hidden="true" class="anchor" href="#installation-simulator">#</a>一键安装仿真环境</h2>
+<div class="codebox"><div class="codebar"><span>Bash · 一键安装</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">bash</span> scripts/install.sh isaac  # 使用镜像时在命令末尾加上 <span class="tok-option">--use-mirror</span>
+<span class="tok-command">source</span> .venv-isaac/bin/activate</code></pre></div>
+<h2 id="installation-native"><a aria-hidden="true" class="anchor" href="#installation-native">#</a>检查 C++ 加速扩展</h2>
+<p>安装脚本会尝试编译 5 个 C++ 扩展，用于关节控制、刚体旋转、接触数据汇总、状态复制和盖章任务中的几何计算。缺少某个扩展时，相应计算会改用 Python，仿真速度可能变慢。</p>
+<p><code>Runtime imports passed</code> 表示运行时模块已成功导入，接下来才会编译扩展。如果随后看到 5 条以 <code>.so</code> 结尾的 <code>INFO Installed</code> 日志，就不需要手动编译。</p>
+<p>要确认评测环境能加载这些扩展，请在激活 <code>.venv-isaac</code> 后运行以下命令。检查时无需启动 Isaac Sim，也无需下载资产。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 验证 5 个扩展</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> - &lt;&lt;<span class="tok-string">'PY'</span>
+<span class="tok-command">from</span> importlib <span class="tok-command">import</span> import_module
+<span class="tok-command">from</span> ruabench.core.native.build <span class="tok-command">import</span> STANDALONE_SPECS
+
+for _, _, name, entry in STANDALONE_SPECS:
+    module = import_module(f<span class="tok-string">"ruabench_native.{name}"</span>)
+    if not callable(getattr(module, entry)):
+        raise TypeError(f<span class="tok-string">"{name}.{entry}"</span>)
+    print(module.__file__)
+PY</code></pre></div>
+<p>检查通过后，终端会列出 5 个 <code>.so</code> 文件的路径。这些文件应位于当前环境的 <code>site-packages/ruabench_native/</code> 目录下。</p>
+<p>单次评测结束后，打开输出目录下的 <code>result.json</code>，查看 <code>rtf</code> 字段。实时因子（RTF）是仿真时间与实际耗时之比。例如，仿真推进了 8 秒，实际用时 10 秒，RTF 就是 0.8。</p>
+<h3 id="installation-rebuild"><a aria-hidden="true" class="anchor" href="#installation-rebuild">#</a>重新编译扩展</h3>
+<p>安装脚本在编译失败后会继续执行。如果看到 <code>Warning: optional C++ extensions were not built</code>，请向上查找第一条编译错误。</p>
+<ul>
+<li>找不到 <code>c++</code> 时，请安装支持 C++17 的编译器。如果已安装 <code>g++</code>，也可以用 <code>CXX=g++ python -m ruabench.core.native.build</code> 指定编译器。</li>
+<li>找不到 <code>Python.h</code> 时，请安装与当前 Python 3.11 解释器匹配的开发头文件。</li>
+</ul>
+<p>修复错误后，在仓库根目录运行以下命令，无需重装 Isaac Sim。如果你只运行了 <code>pip install -e .</code>，或修改过 C++ 源码，也需要单独编译扩展。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 重新编译扩展</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">source</span> .venv-isaac/bin/activate
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench.core.native.build</code></pre></div>
+<p>编译失败后，Python 仍有可能加载旧版扩展。确认本次编译成功后，再检查扩展并重启评测进程。</p>
+<h2 id="installation-download-the-assets"><a aria-hidden="true" class="anchor" href="#installation-download-the-assets">#</a>下载场景资产</h2>
+<p>在仓库根目录运行以下命令，将文件下载到 <code>assets/</code>。</p>
+<div class="codebox" id="installation-verify-the-installation"><div class="codebar"><span>Bash · 下载场景资产</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
+<p>如果共享磁盘上已有下载好的资产，无需重复下载，导出 <code>export RUABENCH_USD_ASSETS=/path/to/assets</code> 即可。</p>
+</article>
+      <nav class="pagination">
+<a href="usage.html" rel="prev"><span>‹ 上一页</span><strong>使用指南概览</strong></a><a href="policy-integration.html" rel="next"><span>下一页 ›</span><strong>策略接入</strong></a>      </nav>
+    </main>
+  </div>
 </div>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181">
+    <span>世界不会等待 · RUABench 文档</span>
+  </div>
+</footer>
+<div class="search-modal" hidden>
+  <div aria-label="搜索" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="搜索关键词" placeholder="搜索指南、任务和本体…" type="search"><button class="search-close" type="button">Esc</button></div>
+    <ul class="search-results"></ul>
+  </div>
 </div>
-<footer class="foot"><div aria-hidden="true" class="flag"></div><div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="../assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="../assets/brand/logo-light.svg" width="2181"/><span>The world doesn't wait · RUABench Wiki</span></div></footer>
-<div class="search-modal" hidden="">
-<div aria-label="搜索" class="search-dialog" role="dialog">
-<div class="search-head"><input aria-label="搜索内容" placeholder="搜索文档、任务或本体…" type="search"/><button class="search-close" type="button">Esc</button></div>
-<ul class="search-results"></ul>
-</div>
-</div>
-<div class="lightbox" hidden=""><img alt=""/><p></p></div>
-<script src="../assets/portal.js?v=6"></script>
-<script src="../assets/search-index.js?v=5"></script><script src="search-index.js?v=5"></script>
-<script src="../assets/site.js?v=5"></script>
+<dialog class="lightbox" aria-label="图片预览">
+  <button type="button" class="lightbox-close" aria-label="关闭预览">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="切换原图大小" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>

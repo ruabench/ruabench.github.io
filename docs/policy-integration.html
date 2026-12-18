@@ -1,191 +1,472 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Policy integration | RUABench Wiki</title>
-<meta content="The simulator sends camera views, robot state and the task instruction to a policy. The policy returns actions. For the Panda example, first check that the two sides agree on the interface, then connect trained weights." name="description"/>
-<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="assets/style.css?v=5" rel="stylesheet"/>
-<link href="assets/portal.css?v=9" rel="stylesheet"/><link href="assets/guide-extra.css?v=3" rel="stylesheet"/><link href="policy-integration.html" hreflang="en" rel="alternate"/><link href="zh/policy-integration.html" hreflang="zh-Hans" rel="alternate"/><link rel="stylesheet" href="assets/readability.css?v=2">
-<script src="assets/theme.js?v=2"></script>
-<link rel="stylesheet" href="assets/white.css?v=13"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy Integration | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/guide-extra.css">  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="policy-integration.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/policy-integration.html">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-<button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
-<a aria-label="RUABench Wiki home" class="brand" href="index.html"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span class="brand-sub">Wiki</span></a>
-<button aria-label="Search guides and tasks" class="search-btn" type="button"><svg height="15" viewBox="0 0 24 24" width="15"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z" fill="currentColor"></path></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
-<button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-<a aria-label="切换至简体中文" class="doc-locale" href="zh/policy-integration.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></header>
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/policy-integration.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+</header>
 <div class="layout">
-<aside class="sidebar"><nav aria-label="Main" class="tower"><details class="tw-group doc-group" open=""><summary><span class="tw-cap">Home</span></summary>
-<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Usage</span></summary>
-<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
-<li><a href="installation.html">Install &amp; Download</a></li>
-<li><a href="policy-integration.html" aria-current="page">Policy Integration</a></li>
-<li><a href="configuration.html">Configuration</a></li>
-<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Evaluation</span></summary>
-<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
-<li><a href="evaluation-protocol.html">Protocol &amp; Timing</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
-<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
-<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Common Issues</span></summary>
-<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
-<li><a href="installation-issues.html">Installation Issues</a></li>
-<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
-<details class="tw-group simulation-group"><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
-<ul class="tw-guides">
-<li><a href="simulation.html">Overview</a></li>
-
-<li><a href="domain-randomization.html">Domain Randomization</a></li>
-<li><a href="parallel-environments.html">Parallel Environments</a></li>
-<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
-</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
-<ul>
-<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
-<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
-<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
-<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
-<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
-<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
-<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
-<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
-<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
-<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
-<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
-<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
-</ul></details>
-<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-<ul>
-<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
-<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
-<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
-<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
-<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
-<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
-<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
-<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
-<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
-<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
-</ul></details>
-<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-<ul>
-<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
-<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
-<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
-<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
-<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
-<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
-<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
-<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
-<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
-</ul></details>
-<details class="tw-group rc"><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-<ul>
-<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
-<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
-<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
-<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
-<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
-<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
-<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
-<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
-<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
-<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
-<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
-<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
-<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
-<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
-<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
-<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
-</ul></details>
-<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-<ul>
-<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
-<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
-<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
-<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
-<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
-<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
-<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
-<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
-</ul></details></div></details>
-<a class="community-link" href="community.html">Community</a>
-<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Leaderboard</span></summary>
-<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
-
-
-
-
-
-
-
-</nav></aside>
-<div class="main-frame">
-<aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Policy integration</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">Choose an adapter</a></li><li class="lvl2"><a href="#supported-baselines">Supported baselines and robots</a></li><li class="lvl2"><a href="#policy-mock">Check the connection without weights</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">Start a trained π0.5 endpoint</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">Register a custom policy</a></li><li class="lvl2"><a href="#embodiment-contracts">Embodiment contracts</a></li></ul></div></aside>
-<main class="guide-page" id="content"><div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Policy integration</h1>
-<p class="lead">The simulator sends camera views, robot state and the task instruction to a policy. The policy returns actions. For the Panda example, first check that the two sides agree on the interface, then connect trained weights.</p>
-<nav aria-label="Quick links" class="guide-jump"><a href="#embodiment-contracts">Embodiment contracts ↓</a><a href="#policy-mock">Test the connection ↓</a></nav>
-<h2 id="policy-integration-choose-an-adapter"><a aria-hidden="true" class="anchor" href="#policy-integration-choose-an-adapter">#</a>Choose an adapter</h2><p>VLA and world-action policies run inference in their own process. A VLA returns action chunks, while a WAM also carries state between requests. The RPent controller issues observation and action tools asynchronously.</p><h2 id="supported-baselines"><a aria-hidden="true" class="anchor" href="#supported-baselines">#</a>Supported baselines and robots</h2><div class="table-wrap"><table aria-label="Six maintained policy adapters" class="data"><thead><tr><th scope="col">Adapter</th><th scope="col">Embodiment</th><th scope="col">Service</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/pi05" rel="noopener noreferrer" target="_blank"><code>vla pi05</code></a></th><td>Panda gripper or dual ARX5 grippers</td><td>π₀.₅ · port 8780</td></tr><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/gr00t" rel="noopener noreferrer" target="_blank"><code>vla gr00t</code></a></th><td>Panda gripper or dual ARX5 grippers</td><td>GR00T N1.7 · port 8779</td></tr><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/pi05_wave01" rel="noopener noreferrer" target="_blank"><code>vla pi05-wave01</code></a></th><td>FR3 with a Sharpa Wave01 hand</td><td>π₀.₅ Wave01 · port 8787</td></tr><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/gr00t_wave01" rel="noopener noreferrer" target="_blank"><code>vla gr00t-wave01</code></a></th><td>FR3 with a Sharpa Wave01 hand</td><td>GR00T Wave01 · port 8786</td></tr><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/wam/fastwam" rel="noopener noreferrer" target="_blank"><code>wam fastwam</code></a></th><td>Panda gripper or dual ARX5 grippers</td><td>FastWAM · port 8781</td></tr><tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/agent/rpent" rel="noopener noreferrer" target="_blank"><code>agent rpent</code></a></th><td>All four, including dual ARX5 with Sharpa hands</td><td>RPent controller · the launcher manages the environment connection.</td></tr></tbody></table></div><p>Match the action order, camera views and control rate to the selected robot before starting the worker. The <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/policies/embodiments.rst" rel="noopener noreferrer" target="_blank">embodiment contract reference (source)</a> lists the joints and observations for each body. The <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/policies/baselines.rst" rel="noopener noreferrer" target="_blank">baseline reference (source)</a> gives the launch command and model requirements for each adapter.</p>
-<h2 id="policy-mock"><a aria-hidden="true" class="anchor" href="#policy-mock">#</a>Check the connection without weights</h2>
-<p>With the <a href="installation.html#installation-prepare-the-runtime">RUABench CLI installed</a>, open two terminals in the repository root. The built-in mock holds the Panda’s measured joints. This check exercises the HTTP interface and requires neither OpenPI nor Isaac Sim.</p>
-<div class="codebox"><div class="codebar"><span>Terminal 1 · keep the server running</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>python -m policy.vla.pi05.server \
-  --contract policy/vla/pi05/panda_8dof.yaml --backend mock --port 8780</code></pre></div>
-<div class="codebox"><div class="codebar"><span>Terminal 2 · read server metadata</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>curl -fsS http://127.0.0.1:8780/metadata | python -m json.tool</code></pre></div>
-<p>Check the top-level fields <code>backend</code> (<code>mock</code>) and <code>protocol</code> (<code>ruabench.pi05.v1</code>). Inside <code>contract</code>, look for <code>control_hz</code> equal to <code>20</code> and a single arm with <code>arm_id</code> equal to <code>panda</code>. Leave the server running for a <a href="quick-evaluation.html#quick-evaluation-check-the-policy-server">test episode</a>, or stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd> before reusing the port for trained weights.</p>
-<h2 id="policy-integration-start-a-0-5-endpoint"><a aria-hidden="true" class="anchor" href="#policy-integration-start-a-0-5-endpoint">#</a>Start a trained π0.5 endpoint</h2>
-<p>In the policy environment, install the OpenPI version used for training and run from the RUABench repository root. You need the checkpoint directory and its registered OpenPI training config name. The Panda baseline points to <a href="https://huggingface.co/Nuoya/sft-ckpt/tree/56cbbe9831769e4b00c6fbea1a813612094a15b2/pi05_rbench_jax_60000">Nuoya/sft-ckpt, directory <code>pi05_rbench_jax_60000</code></a>. Request access on the model page to use those weights. Use the training configuration registered with OpenPI for that checkpoint.</p>
-<details class="setup-notes"><summary>Download the published Panda weights</summary><p>From the RUABench root, use the same Hugging Face CLI and authenticated account as in <a href="installation.html#installation-download-the-assets">Install &amp; download</a>. The command places the weights under <code>checkpoints/pi05_rbench_jax_60000</code>.</p>
-<div class="codebox"><div class="codebar"><span>Bash · after model access is approved</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>huggingface-cli download Nuoya/sft-ckpt \
-  --revision 56cbbe9831769e4b00c6fbea1a813612094a15b2 \
-  --include 'pi05_rbench_jax_60000/**' --local-dir checkpoints</code></pre></div>
-</details>
-<div class="codebox"><div class="codebar"><span>Bash · policy shell</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>read -r -p 'Registered OpenPI training config: ' OPENPI_CONFIG
-read -r -p 'Local checkpoint directory: ' CHECKPOINT_DIR
-python -m policy.vla.pi05.server \
-  --contract policy/vla/pi05/panda_8dof.yaml \
-  --backend openpi --openpi-config "$OPENPI_CONFIG" \
-  --checkpoint "$CHECKPOINT_DIR" --port 8780</code></pre></div>
-<p>The server listens on loopback by default. Keep it running for the example on the same machine. In the simulator shell, <a href="quick-evaluation.html#quick-evaluation-check-the-policy-server">verify its metadata and run Pick Parcel</a>. The Panda contract has seven arm joints and one gripper-width value per action, at 20 Hz.</p>
-<h2 id="policy-integration-register-a-custom-policy"><a aria-hidden="true" class="anchor" href="#policy-integration-register-a-custom-policy">#</a>Register a custom policy</h2><p>Expose a module-level <code>SPEC</code> built with <code>PolicySpec</code>. For a VLA or WAM, map each supported embodiment to an importable worker factory in <code>entries</code>. For a tool-use agent, provide a controller command builder. Start with the <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/pi05" rel="noopener noreferrer" target="_blank">π0.5 implementation</a> or the <a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/agent/rpent" rel="noopener noreferrer" target="_blank">agent implementation</a>.</p><p>On Linux, replace <code>my_pkg.my_policy</code> with the importable module that defines your <code>SPEC</code>. Preview its worker command before running the policy.</p><div class="codebox"><div class="codebar"><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>python -m ruabench eval --spec my_pkg.my_policy \
-  --task C-TR-01 --scene warehouse --seed 42 \
-  --mode offline --output runs/custom-preview --dry-run</code></pre></div>
-<h2 id="embodiment-contracts"><a aria-hidden="true" class="anchor" href="#embodiment-contracts">#</a>Embodiment contracts</h2><p>Match the policy output to the selected robot before starting a worker. For the gripper baselines, each arm sends one opening width in metres. For a dexterous hand, it sends 22 angles in radians. The counts below describe one control step.</p><div class="table-wrap" tabindex="0"><table aria-label="Robot interfaces" class="data guide-table contract-table"><thead><tr><th scope="col">Robot and suite key</th><th scope="col">Joint target dimensions</th><th scope="col">Wrist image keys</th></tr></thead><tbody><tr><th scope="row"><strong>Panda</strong><br/><code>panda_gripper</code></th><td data-label="Joint target dimensions"><b>8</b> · 7 + 1<br/>0–0.08 m</td><td data-label="Wrist image keys"><code>wrist</code></td></tr><tr><th scope="row"><strong>FR3 + Sharpa</strong><br/><code>fr3_sharpa</code></th><td data-label="Joint target dimensions"><b>29</b> · 7 + 22<br/>22 angles per hand · rad</td><td data-label="Wrist image keys"><code>wrist</code></td></tr><tr><th scope="row"><strong>Dual ARX5</strong><br/><code>dual_arx5_gripper</code></th><td data-label="Joint target dimensions"><b>14</b> · 2 × (6 + 1)<br/>0–0.088 m</td><td data-label="Wrist image keys"><code>wrist_left, wrist_right</code></td></tr><tr><th scope="row"><strong>Dual ARX5 + Sharpa</strong><br/><code>dual_arx5_sharpa</code></th><td data-label="Joint target dimensions"><b>56</b> · 2 × (6 + 22)<br/>22 angles per hand · rad</td><td data-label="Wrist image keys"><code>wrist_left, wrist_right</code></td></tr></tbody></table></div><p>For example, a dual ARX5 gripper prediction has 14 values. The default policy contract packs six left arm angles and the left opening width, then the same seven values for the right arm. The two finger joints share one width.</p><p>The 56D row describes the two physical arm and hand targets. The included RPent agent uses tools to control this robot. There is no built-in 56D VLA preset.</p><h3>Joint order</h3><p>Expand a robot to read the exact joint names from the model files. FR3 + Sharpa starts with the index finger. ARX5 + Sharpa starts with the thumb. Map by joint name when transferring a policy.</p><details class="setup-notes joint-fold" data-jump="" id="joints-panda_gripper"><summary>Panda · 8D</summary><p>Robot profile <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/panda_single.yaml" rel="noopener noreferrer" target="_blank"><code>panda_single.yaml</code></a></p><div class="joint-order"><strong>panda</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/panda.yaml" rel="noopener noreferrer" target="_blank"><code>panda.yaml</code></a><p>Arm <code>panda_joint1, panda_joint2, panda_joint3, panda_joint4, panda_joint5, panda_joint6, panda_joint7</code></p><p>Hand <code>panda_finger_joint1, panda_finger_joint2</code></p></div></details><details class="setup-notes joint-fold" data-jump="" id="joints-fr3_sharpa"><summary>FR3 + Sharpa · 29D</summary><p>Robot profile <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/fr3_sharpa.yaml" rel="noopener noreferrer" target="_blank"><code>fr3_sharpa.yaml</code></a></p><div class="joint-order"><strong>panda</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/fr3_sharpa.yaml" rel="noopener noreferrer" target="_blank"><code>fr3_sharpa.yaml</code></a><p>Arm <code>fr3_joint1, fr3_joint2, fr3_joint3, fr3_joint4, fr3_joint5, fr3_joint6, fr3_joint7</code></p><p>Hand <code>right_index_MCP_FE, right_index_MCP_AA, right_index_PIP, right_index_DIP, right_middle_MCP_FE, right_middle_MCP_AA, right_middle_PIP, right_middle_DIP, right_ring_MCP_FE, right_ring_MCP_AA, right_ring_PIP, right_ring_DIP, right_pinky_CMC, right_pinky_MCP_FE, right_pinky_MCP_AA, right_pinky_PIP, right_pinky_DIP, right_thumb_CMC_FE, right_thumb_CMC_AA, right_thumb_MCP_FE, right_thumb_MCP_AA, right_thumb_IP</code></p></div></details><details class="setup-notes joint-fold" data-jump="" id="joints-dual_arx5_gripper"><summary>Dual ARX5 · 14D</summary><p>Robot profile <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/arx5_dual.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_dual.yaml</code></a></p><div class="joint-order"><strong>left</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/arx5.yaml" rel="noopener noreferrer" target="_blank"><code>arx5.yaml</code></a><p>Arm <code>joint1, joint2, joint3, joint4, joint5, joint6</code></p><p>Hand <code>joint7, joint8</code></p></div><div class="joint-order"><strong>right</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/arx5.yaml" rel="noopener noreferrer" target="_blank"><code>arx5.yaml</code></a><p>Arm <code>joint1, joint2, joint3, joint4, joint5, joint6</code></p><p>Hand <code>joint7, joint8</code></p></div></details><details class="setup-notes joint-fold" data-jump="" id="joints-dual_arx5_sharpa"><summary>Dual ARX5 + Sharpa · 56D</summary><p>Robot profile <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/arx5_sharpa_dual.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_sharpa_dual.yaml</code></a></p><div class="joint-order"><strong>left</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/arx5_sharpa_left.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_sharpa_left.yaml</code></a><p>Arm <code>joint1, joint2, joint3, joint4, joint5, joint6</code></p><p>Hand <code>left_thumb_CMC_FE, left_thumb_CMC_AA, left_thumb_MCP_FE, left_thumb_MCP_AA, left_thumb_IP, left_index_MCP_FE, left_index_MCP_AA, left_index_PIP, left_index_DIP, left_middle_MCP_FE, left_middle_MCP_AA, left_middle_PIP, left_middle_DIP, left_ring_MCP_FE, left_ring_MCP_AA, left_ring_PIP, left_ring_DIP, left_pinky_CMC, left_pinky_MCP_FE, left_pinky_MCP_AA, left_pinky_PIP, left_pinky_DIP</code></p></div><div class="joint-order"><strong>right</strong> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/robots/models/arx5_sharpa_right.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_sharpa_right.yaml</code></a><p>Arm <code>joint1, joint2, joint3, joint4, joint5, joint6</code></p><p>Hand <code>right_thumb_CMC_FE, right_thumb_CMC_AA, right_thumb_MCP_FE, right_thumb_MCP_AA, right_thumb_IP, right_index_MCP_FE, right_index_MCP_AA, right_index_PIP, right_index_DIP, right_middle_MCP_FE, right_middle_MCP_AA, right_middle_PIP, right_middle_DIP, right_ring_MCP_FE, right_ring_MCP_AA, right_ring_PIP, right_ring_DIP, right_pinky_CMC, right_pinky_MCP_FE, right_pinky_MCP_AA, right_pinky_PIP, right_pinky_DIP</code></p></div></details><h3>Camera views and mounts</h3><p>By default the policy reads <code>external</code> and the wrist views above. RGB frames are 640 × 480, uint8, at 20 Hz. With <code>--depth</code>, depth measures distance along the optical axis in metres. The default external camera sits at <code>[1.35, 0, 1.55]</code> m, looks at <code>[-0.15, 0, 1.05]</code> m and has a 42° vertical field of view.</p><details class="setup-notes"><summary>Wrist transforms and vertical fields of view</summary><p>Wrist poses are relative to the parent link. Positions use metres. Quaternions are scalar first.</p><div class="table-wrap" tabindex="0"><table aria-label="Default wrist transforms" class="data guide-table camera-table"><thead><tr><th scope="col">Profile</th><th scope="col">Parent / FOV</th><th scope="col">Position [x, y, z] and rotation [w, x, y, z]</th></tr></thead><tbody><tr><th scope="row">Panda<br/><a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/cameras/standard.yaml" rel="noopener noreferrer" target="_blank"><code>standard.yaml</code></a></th><td data-label="Parent / FOV"><code>panda_hand</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.055, 0.0, 0.025]</code><br/><code>[0.0, 0.7071067811865476, 0.7071067811865476, 0.0]</code></td></tr><tr><th scope="row">FR3 + Sharpa<br/><a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/cameras/fr3_sharpa_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>fr3_sharpa_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>fr3_link7</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[-0.04914392010181657, 0.04914392010181658, 0.182]</code><br/><code>[0.7687142369587255, 0.5124761579724839, 0.2122745750250593, 0.31841186253758946]</code></td></tr><tr><th scope="row">Dual ARX5<br/><a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/cameras/arx5_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>link6</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.045, 0.0, 0.055]</code><br/><code>[0.5951165244078704, 0.3818852214693527, -0.3818852214693527, -0.5951165244078703]</code></td></tr><tr><th scope="row">Dual ARX5 + Sharpa<br/><a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/configs/cameras/arx5_sharpa_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_sharpa_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>link6</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.0835, 0.0, -0.075]</code><br/><code>[0.39223227027636803, -0.588348405414552, -0.588348405414552, 0.39223227027636803]</code></td></tr></tbody></table></div></details><p>Check the active YAML overrides and the server’s <code>contract.arms</code> before sending actions. Compare the <a href="configuration.html#cli-reference">configuration flags</a> with the <a href="#policy-mock">Panda metadata example</a>.</p><p class="guide-links"><a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/common/embodiment.py" rel="noopener noreferrer" target="_blank">Policy contracts ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/env/camera/mounts.py" rel="noopener noreferrer" target="_blank">Camera mounts ↗</a></p><div class="sources"><b>Sources</b> <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/policy_spec.py" rel="noopener noreferrer" target="_blank">PolicySpec</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/pi05/panda_8dof.yaml" rel="noopener noreferrer" target="_blank">Panda action contract</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/policy/vla/pi05/server.py" rel="noopener noreferrer" target="_blank">π0.5 server</a> · <a href="https://github.com/Physical-Intelligence/openpi" rel="noopener noreferrer" target="_blank">OpenPI</a></div>
-</article><nav aria-label="Adjacent pages" class="pagination"><a rel="prev" href="installation.html"><span>‹ Prev</span><strong>Install &amp; download</strong></a><a rel="next" href="configuration.html"><span>Next ›</span><strong>Configuration</strong></a></nav></main>
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" aria-current="page">Policy Integration</a>
+          </li>
+          <li>
+            <a href="configuration.html" >Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group">
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
+  <div class="main-frame">
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Policy Integration</a></li><li class="lvl2"><a href="#policy-integration-choose-an-adapter">Choose an Adapter</a></li><li class="lvl2"><a href="#supported-baselines">Built-in Adapters and Default Ports</a></li><li class="lvl2"><a href="#policy-mock">Check the Connection Without Weights</a></li><li class="lvl2"><a href="#policy-integration-start-a-0-5-endpoint">Start a Policy Service</a></li><li class="lvl2"><a href="#policy-integration-register-a-custom-policy">Register a Custom Policy</a></li><li class="lvl2"><a href="#embodiment-contracts">Embodiment Contracts</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers class="guide-page">
+      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Policy Integration</h1>
+<p class="lead">The simulator sends camera views, robot state, and the task instruction to a policy service, and the policy returns actions. Verify the interface with the mock server first, then connect trained weights or a custom adapter.</p>
+<nav aria-label="Quick links" class="guide-jump"><a href="#supported-baselines">Built-in adapters ↓</a><a href="#policy-mock">Mock check ↓</a><a href="#embodiment-contracts">Embodiment contracts ↓</a></nav>
+<h2 id="policy-integration-choose-an-adapter"><a aria-hidden="true" class="anchor" href="#policy-integration-choose-an-adapter">#</a>Choose an Adapter</h2>
+<p>VLA and world-action policies run inference in a separate server process over HTTP or WebSocket. VLAs return action chunks, WAMs also maintain internal state across steps, and the RPent agent issues observation and action tools directly through its own controller.</p>
+<h2 id="supported-baselines"><a aria-hidden="true" class="anchor" href="#supported-baselines">#</a>Built-in Adapters and Default Ports</h2>
+<div class="table-wrap"><table aria-label="Built-in policy adapters" class="data centered"><thead><tr><th scope="col">Adapter</th><th scope="col">Embodiment</th><th scope="col">Default Port / Entry</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/pi05" rel="noopener noreferrer" target="_blank"><code>vla pi05</code></a></th><td>Panda gripper, Dual ARX5 gripper</td><td><code>8780</code> · <code>policy.vla.pi05.server</code></td></tr>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/gr00t" rel="noopener noreferrer" target="_blank"><code>vla gr00t</code></a></th><td>Panda gripper, Dual ARX5 gripper</td><td><code>8779</code> · <code>policy.vla.gr00t.server</code></td></tr>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/pi05_wave01" rel="noopener noreferrer" target="_blank"><code>vla pi05-wave01</code></a></th><td>FR3 + Sharpa</td><td><code>8787</code> · <code>policy.vla.pi05_wave01.server</code></td></tr>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/gr00t_wave01" rel="noopener noreferrer" target="_blank"><code>vla gr00t-wave01</code></a></th><td>FR3 + Sharpa</td><td><code>8786</code> · <code>policy.vla.gr00t_wave01.server</code></td></tr>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/wam/fastwam" rel="noopener noreferrer" target="_blank"><code>wam fastwam</code></a></th><td>Panda gripper, Dual ARX5 gripper</td><td><code>8781</code> · <code>policy.wam.fastwam.server</code></td></tr>
+<tr><th scope="row"><a href="https://github.com/RLinf/RUABench/tree/main/policy/agent/rpent" rel="noopener noreferrer" target="_blank"><code>agent rpent</code></a></th><td>All four (incl. Dual ARX5 + Sharpa)</td><td>Managed via <code>--rpent-bin</code></td></tr>
+</tbody></table></div>
+<h2 id="policy-mock"><a aria-hidden="true" class="anchor" href="#policy-mock">#</a>Check the Connection Without Weights</h2>
+<p>Open two terminals in the repository root with the RUABench environment active. The mock server holds the Panda arm at its measured joints and requires neither model weights nor Isaac Sim.</p>
+<div class="codebox"><div class="codebar"><span>Terminal 1 · start mock server</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
+  <span class="tok-option">--contract</span> policy/vla/pi05/panda_8dof.yaml <span class="tok-option">--backend</span> mock <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
+<div class="codebox"><div class="codebar"><span>Terminal 2 · inspect metadata</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>curl <span class="tok-option">-fsS</span> http://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span>/metadata | <span class="tok-command">python</span> <span class="tok-option">-m</span> json.tool</code></pre></div>
+<p>Confirm that <code>backend</code> is <code>mock</code>, <code>protocol</code> is <code>ruabench.pi05.v1</code>, and <code>contract</code> reports <code>control_hz: 20</code> with a single <code>panda</code> arm. Keep the server running for a <a href="evaluation-protocol.html#quick-evaluation">single-episode quick check</a>, or stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd> before launching trained weights on port <code>8780</code>.</p>
+<h2 id="policy-integration-start-a-0-5-endpoint"><a aria-hidden="true" class="anchor" href="#policy-integration-start-a-0-5-endpoint">#</a>Start a Policy Service</h2>
+<p>Future model weights will be published in <a href="https://huggingface.co/datasets/RLinf/RUABench">RLinf/RUABench</a>. Run the server for your model in its own policy environment from the RUABench root. For online tiers (<code>low</code>, <code>medium</code>, <code>realtime</code>), pass <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code> to <code>ruabench eval</code> on the same port to stream binary image frames without PNG/base64 encoding overhead.</p>
+<h3>π₀.₅</h3>
+<p>Point <code>--openpi-config</code> to your registered OpenPI training config and <code>--checkpoint</code> to your local checkpoint directory. Use <code>policy/vla/pi05/arx5_dual_14dof.yaml</code> for dual ARX5 grippers, or <code>python -m policy.vla.pi05_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8787</code> for FR3 + Sharpa.</p>
+<div class="codebox"><div class="codebar"><span>Bash · π₀.₅</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.pi05.server \
+  <span class="tok-option">--contract</span> policy/vla/pi05/panda_8dof.yaml \
+  <span class="tok-option">--backend</span> openpi \
+  <span class="tok-option">--openpi-config</span> <span class="tok-string">"$OPENPI_CONFIG"</span> \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
+  <span class="tok-option">--port</span> <span class="tok-number">8780</span></code></pre></div>
+<h3>GR00T N1.7</h3>
+<p>Use <code>policy/vla/gr00t/arx5_dual_14dof.yaml</code> for dual ARX5 grippers, or <code>python -m policy.vla.gr00t_wave01.server --checkpoint "$CHECKPOINT_DIR" --port 8786</code> for FR3 + Sharpa.</p>
+<div class="codebox"><div class="codebar"><span>Bash · GR00T N1.7</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.vla.gr00t.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
+  <span class="tok-option">--contract</span> policy/vla/gr00t/panda_8dof.yaml \
+  <span class="tok-option">--port</span> <span class="tok-number">8779</span></code></pre></div>
+<h3>FastWAM</h3>
+<div class="codebox"><div class="codebar"><span>Bash · FastWAM</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> policy.wam.fastwam.server \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$CHECKPOINT_DIR"</span> \
+  <span class="tok-option">--port</span> <span class="tok-number">8781</span></code></pre></div>
+<h3>RPent Agent</h3>
+<p>RPent supports all four embodiments (including <code>dual_arx5_sharpa</code>) and manages the environment connection directly without a separate HTTP server. Pass the controller binary with <code>--rpent-bin</code>:</p>
+<div class="codebox"><div class="codebar"><span>Bash · RPent Agent</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval agent rpent \
+  <span class="tok-option">--rpent-bin</span> <span class="tok-string">"$RPENT_BIN"</span> \
+  <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
+  <span class="tok-option">--output</span> runs/rpent-ct01</code></pre></div>
+<p>Once your policy service is up, run a <a href="evaluation-protocol.html#quick-evaluation">single-episode quick check</a> before launching a full suite.</p>
+<h2 id="policy-integration-register-a-custom-policy"><a aria-hidden="true" class="anchor" href="#policy-integration-register-a-custom-policy">#</a>Register a Custom Policy</h2>
+<p>Expose a module-level <code>SPEC</code> built with <code>PolicySpec</code>. For a VLA or WAM, map each supported embodiment to an importable worker factory in <code>entries</code>; for a tool-use agent, provide a controller command builder. Use the <a href="https://github.com/RLinf/RUABench/tree/main/policy/vla/pi05" rel="noopener noreferrer" target="_blank">π₀.₅ adapter</a> or <a href="https://github.com/RLinf/RUABench/tree/main/policy/agent/rpent" rel="noopener noreferrer" target="_blank">RPent adapter</a> as a template.</p>
+<p>Preview the resolved worker command with <code>--dry-run</code> before launching Isaac Sim:</p>
+<div class="codebox"><div class="codebar"><span>Bash · preview a custom policy</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval <span class="tok-option">--spec</span> my_pkg.my_policy \
+  <span class="tok-option">--task</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse <span class="tok-option">--seed</span> <span class="tok-number">42</span> \
+  <span class="tok-option">--mode</span> offline <span class="tok-option">--output</span> runs/custom-preview <span class="tok-option">--dry-run</span></code></pre></div>
+<h2 id="embodiment-contracts"><a aria-hidden="true" class="anchor" href="#embodiment-contracts">#</a>Embodiment Contracts</h2>
+<p>Match your policy action dimension to the target robot before starting a worker (20 Hz default control frequency):</p>
+<div class="table-wrap" tabindex="0"><table aria-label="Robot interfaces" class="data centered"><thead><tr><th scope="col">Robot and suite key</th><th scope="col">Joint target dimensions</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Panda</strong> · <code>panda_gripper</code></th><td><b>8</b></td></tr>
+<tr><th scope="row"><strong>FR3 + Sharpa</strong> · <code>fr3_sharpa</code></th><td><b>29</b></td></tr>
+<tr><th scope="row"><strong>Dual ARX5</strong> · <code>dual_arx5_gripper</code></th><td><b>14</b></td></tr>
+<tr><th scope="row"><strong>Dual ARX5 + Sharpa</strong> · <code>dual_arx5_sharpa</code></th><td><b>56</b></td></tr>
+</tbody></table></div>
+<h3>Camera Views and Mounts</h3>
+<p>Policies receive <code>external</code> plus wrist camera streams (1 for single-arm, 2 for dual-arm) as 640 × 480 uint8 RGB frames at 20 Hz. With <code>--depth</code>, depth reports distance along the optical axis in metres. The default external camera sits at <code>[1.35, 0, 1.55]</code> m, aims at <code>[-0.15, 0, 1.05]</code> m, and uses a 42° vertical FOV.</p>
+<p>Wrist camera poses are relative to the parent link in metres with scalar-first quaternions:</p>
+<div class="table-wrap" tabindex="0"><table aria-label="Default wrist transforms" class="data guide-table camera-table centered"><thead><tr><th scope="col">Profile</th><th scope="col">Parent / FOV</th><th scope="col">Position [x, y, z] and rotation [w, x, y, z]</th></tr></thead><tbody>
+<tr><th scope="row">Panda<br/><a href="https://github.com/RLinf/RUABench/blob/main/ruabench/configs/cameras/standard.yaml" rel="noopener noreferrer" target="_blank"><code>standard.yaml</code></a></th><td data-label="Parent / FOV"><code>panda_hand</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.055, 0.0, 0.025]</code><br/><code>[0.0, 0.7071067811865476, 0.7071067811865476, 0.0]</code></td></tr>
+<tr><th scope="row">FR3 + Sharpa<br/><a href="https://github.com/RLinf/RUABench/blob/main/ruabench/configs/cameras/fr3_sharpa_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>fr3_sharpa_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>fr3_link7</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[-0.04914392010181657, 0.04914392010181658, 0.182]</code><br/><code>[0.7687142369587255, 0.5124761579724839, 0.2122745750250593, 0.31841186253758946]</code></td></tr>
+<tr><th scope="row">Dual ARX5<br/><a href="https://github.com/RLinf/RUABench/blob/main/ruabench/configs/cameras/arx5_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>link6</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.045, 0.0, 0.055]</code><br/><code>[0.5951165244078704, 0.3818852214693527, -0.3818852214693527, -0.5951165244078703]</code></td></tr>
+<tr><th scope="row">Dual ARX5 + Sharpa<br/><a href="https://github.com/RLinf/RUABench/blob/main/ruabench/configs/cameras/arx5_sharpa_wrist.yaml" rel="noopener noreferrer" target="_blank"><code>arx5_sharpa_wrist.yaml</code></a></th><td data-label="Parent / FOV"><code>link6</code><br/>110.0°</td><td data-label="Position [x, y, z] and rotation [w, x, y, z]"><code>[0.0835, 0.0, -0.075]</code><br/><code>[0.39223227027636803, -0.588348405414552, -0.588348405414552, 0.39223227027636803]</code></td></tr>
+</tbody></table></div>
+<p>Verify the active YAML overrides and the server’s <code>contract.arms</code> before sending actions. See <a href="configuration.html#cli-reference">Configurations</a> for CLI options and <a href="#policy-mock">the mock check above</a> for the metadata format.</p>
+<p class="guide-links"><a href="https://github.com/RLinf/RUABench/blob/main/policy/common/embodiment.py" rel="noopener noreferrer" target="_blank">Policy contracts ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/env/camera/mounts.py" rel="noopener noreferrer" target="_blank">Camera mounts ↗</a></p>
+</article>
+      <nav class="pagination">
+<a href="installation.html" rel="prev"><span>‹ Prev</span><strong>Install &amp; download</strong></a><a href="configuration.html" rel="next"><span>Next ›</span><strong>Configurations</strong></a>      </nav>
+    </main>
+  </div>
 </div>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
+<div class="search-modal" hidden>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
+    <ul class="search-results"></ul>
+  </div>
 </div>
-<footer class="foot"><div aria-hidden="true" class="flag"></div><div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span>The world doesn't wait · RUABench Wiki</span></div></footer>
-<div class="search-modal" hidden="">
-<div aria-label="Search" class="search-dialog" role="dialog">
-<div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"/><button class="search-close" type="button">Esc</button></div>
-<ul class="search-results"></ul>
-</div>
-</div>
-<div class="lightbox" hidden=""><img alt=""/><p></p></div>
-<script src="assets/portal.js?v=6"></script>
-<script src="assets/search-index.js?v=5"></script>
-<script src="assets/site.js?v=5"></script>
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
 <script async src="/js/visits.js?v=1"></script>
 </body>
 </html>
