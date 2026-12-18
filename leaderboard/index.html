@@ -146,10 +146,10 @@ const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / o
   cua:[{n:'Hang Mug',k:'sg',r:[[16.67,29.17,null],[0,15.00,.0969],[14.29,25.00,.1296],[0,12.50,.0333]]},
        {n:'Pull Yellow Book',k:'sd',r:[[28.57,39.29,null],[14.29,28.57,.3281],[50.00,62.50,.3676],[0,20.83,.2714]]}]},
  {id:'OPENAI63',n:'GPT-6.3 Astra',f:'Tool-using agent',l:'rua-openai.svg',c:'#7fc4ff',r:{
-   sg:[null,null,null,null],
-   bg:[null,null,null,null],
-   sd:[null,null,null,null],
-   bd:[null,null,null,null]}},   // 12-13 added (released 2026-12-11). 12-14: numbers removed -- they were GPT-6.2 Astra (xhigh), not 6.3; 6.3 runs not finished yet
+   sg:[[35.08,54.69],[26.67,45.06],[23.97,41.75],[2.86,12.66]],
+   bg:[[22.22,39.97],[6.67,14.20],[2.96,8.81],[0,3.62]],
+   sd:[[20.00,30.62],[4.17,9.35],[0.83,4.67],[0,3.42]],
+   bd:[[14.67,27.97],[0,6.27],[0,4.85],[0,1.20]]}},   // 12-18 (user): GPT-6.3 Astra (low), 73 configs x 15 episodes x 4 modes = 4,380 episodes. sd 1x: 3.48 over 118 valid + the 2 reruns at 0 (paper appendix counts 120) -> 3.42
 ];
 let si=-1,ei=-1;   /* 12-15e (user): the embodiment axis is back -- on ALL 73 tasks only the six agents are complete,
     so pi0.5 / GR00T / FastWAM can only appear on the embodiments they finished. ei=-1 = every embodiment. */
