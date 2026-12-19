@@ -56,7 +56,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .logo img.car{width:auto;height:1.22cqw;margin:0 -.1cqw 0 .05cqw;transform:rotate(14deg) translateY(.05cqw)}   /* 12-16: smaller, set at a slant, nose down like the grid camera */
 .name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
 .v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
-.v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
+.v.sc{font-size:1.1cqw;color:#c9c9d2;font-weight:600}   /* 12-19 (user): SR is the headline column on the right; score is secondary */
 .ty{width:4.3cqw;display:flex;align-items:center;justify-content:center}   /* system type: robot-use agent / VLA / world action model */
 .ty i{font-style:normal;font-weight:800;font-size:.78cqw;letter-spacing:.1em;padding:.18cqw .45cqw;border:1px solid #4a4a56;border-radius:.25cqw;color:#e6e6ec}
 .ty i.VLA{color:#bfe3a0;border-color:#4f6b3c}.ty i.CUA{color:#8fe3ff;border-color:#2f6478}.ty i.WAM{color:#ffd58a;border-color:#7a6230}
@@ -92,7 +92,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 <div class="sessions" role="tablist" id="ses"></div>
 <div class="embs" role="tablist" id="embs"></div>
 <div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hsub"></small></div>
-<div class="cols"><span class="tyh">TYPE</span><span>SR %</span><span>SCORE</span></div><div id="rows"></div>
+<div class="cols"><span class="tyh">TYPE</span><span>SCORE</span><span>SR %</span></div><div id="rows"></div>
 </div>
 <div class="garage" id="garage" aria-hidden="true"><img id="gimg" alt=""><div class="card" id="card"><h2 id="cname"></h2><div class="fam" id="cfam"></div><div class="embn" id="cemb"></div><div class="strip" id="cstrip"></div></div></div>
 <button id="back">← Sessions</button>
@@ -229,16 +229,16 @@ function draw(){
   const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[0]-a.x[0]||b.x[1]-a.x[1]||a.i-b.i);
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
-  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sr">${x[0].toFixed(2)}</div><div class="v">${x[1].toFixed(2)}</div>`:stat(x)}</div>`}).join('');
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sc">${x[1].toFixed(2)}</div><div class="v">${x[0].toFixed(2)}</div>`:stat(x)}</div>`}).join('');
 }
 function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
   if(m.cua){const T=m.cua.filter(t=>esel().includes(t.k)),mean=(i,j)=>T.reduce((a,t)=>a+t.r[i][j],0)/T.length;
     $('cname').textContent=m.n;$('cfam').textContent=m.f;
     $('cemb').textContent=`${T.map(t=>t.n).join(' + ')} · preliminary, 6–7 episodes per mode`;
-    $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,1).toFixed(2)}</b><i>SR ${mean(i,0).toFixed(2)}%</i></div>`).join('');
+    $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,0).toFixed(2)}%</b><i>Score ${mean(i,1).toFixed(2)}</i></div>`).join('');
     st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus();return}
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
-  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(2):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(2)+'%':!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
+  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[0].toFixed(2)+'%':'—'}</b><i>${done(x)?'Score '+x[1].toFixed(2):!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
   st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
 const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
