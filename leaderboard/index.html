@@ -1,5 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noimageindex"><title>RUABench · Leaderboard</title><meta name="description" content="RUABench leaderboard: eight systems across four timing regimes."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
+.bg{transition:none}   /* 12-18: switching session cuts, no fade */
+.tags{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+.det .tags{opacity:0}.part .tags{opacity:.5}.ftb .tags{opacity:0}
+.emb.ft{margin-left:.5cqw;border-left:1px dashed #4a4a56;border-radius:0 .3cqw .3cqw 0}.emb.ft b{color:#7fd8ff}.emb.ft[aria-selected=true] b{color:#0d0d14}
+.tag{position:absolute;left:0;top:0;pointer-events:none}
+.tag i{position:absolute;left:0;bottom:0;width:1px;background:rgba(255,255,255,.85);translate:-50% 0;box-shadow:0 0 2px rgba(0,0,0,.6)}
+.tag b{position:absolute;left:0;translate:-50% -50%;width:var(--d);height:var(--d);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 .1cqw rgba(0,0,0,.35),0 .15cqw .5cqw rgba(0,0,0,.55);pointer-events:auto;cursor:pointer}
+.tag b img{width:62%;height:62%;object-fit:contain}
+.tag.p1 b{box-shadow:0 0 0 .2cqw #e10600,0 .15cqw .6cqw rgba(0,0,0,.6)}
+.tag s{position:absolute;left:calc(var(--d)/2 + .45cqw);translate:0 -50%;white-space:nowrap;text-decoration:none;background:rgba(10,10,14,.9);border-left:.3cqw solid var(--c);color:#fff;font-weight:800;font-size:.95cqw;padding:.3cqw .6cqw;opacity:0;transition:opacity .15s}
+.tag s em{font-style:italic;color:#e10600;margin-right:.45cqw}
+.tag.on s{opacity:1}.tag.on b{transform:scale(1.12)}
+
 @font-face{font-family:TW;font-weight:400;src:url(fonts/titillium-400.woff2)}
 @font-face{font-family:TW;font-weight:600;src:url(fonts/titillium-600.woff2)}
 @font-face{font-family:TW;font-weight:700;src:url(fonts/titillium-700.woff2)}
@@ -74,7 +87,8 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 </style></head><body>
 <div class="stage" id="stage">
 <a id="home" href="../#results">← RUABench</a>
-<video class="bg" data-s="offline" poster="session/offline.jpg?v=1215c" src="video/offline.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="slow" poster="session/slow.jpg?v=1215c" src="video/slow.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="medium" poster="session/medium.jpg?v=1215c" src="video/medium.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="rt" poster="session/rt.jpg?v=1215c" src="video/rt.mp4?v=1215c" muted playsinline preload="metadata"></video>
+<video class="bg" data-s="offline" poster="session/fin_offline.jpg?v=1219a" src="video/fin_offline.mp4?v=1219a" muted playsinline preload="auto"></video><video class="bg" data-s="slow" poster="session/fin_slow.jpg?v=1219a" src="video/fin_slow.mp4?v=1219a" muted playsinline preload="none"></video><video class="bg" data-s="medium" poster="session/fin_medium.jpg?v=1219a" src="video/fin_medium.mp4?v=1219a" muted playsinline preload="none"></video><video class="bg" data-s="rt" poster="session/fin_rt.jpg?v=1219a" src="video/fin_rt.mp4?v=1219a" muted playsinline preload="none"></video>
+<div class="tags" id="tags"></div>
 <div class="sessions" role="tablist" id="ses"></div>
 <div class="embs" role="tablist" id="embs"></div>
 <div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hsub"></small></div>
@@ -94,7 +108,7 @@ const LW={'rua-openai.svg':2.5,'rua-claude.svg':2.6,'rua-qwen.svg':2.5,'rua-zhip
 const TY=m=>({'Tool-using agent':'RUA','Vision-language-action':'VLA','World action model':'WAM','Computer-use agent':'CUA'})[m.f]||'';
 const lw=im=>{const k=im.getAttribute('src').split('/').pop(),ar=im.naturalWidth/im.naturalHeight||3;im.style.setProperty('--lw',(LW[k]||Math.min(5.7,1.5*Math.pow(ar,.75))).toFixed(2)+'cqw')};
 const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / orders rows without results)
- {id:'OPENAI',n:'GPT-6.2 Astra',f:'Tool-using agent',l:'rua-openai.svg',c:'#ffffff',r:{
+ {id:'OPENAI',n:'GPT-6.2 Astra',f:'Tool-using agent',l:'rua-openai.svg',c:'#000000',r:{
    sg:[[13.81,30.03],[8.41,23.12],[9.21,23.64],[2.22,10.76]],
    bg:[[4.81,16.69],[1.85,7.59],[0.37,4.21],[0.74,5.31]],
    sd:[[5.83,13.99],[0,5.11],[0,5.35],[0,3.64]],
@@ -145,7 +159,7 @@ const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / o
      the card shows its per-mode numbers. [SR %, Score, AT 0-1]. 挂杯 = Hang Mug (1× gripper), 拿书 = Pull Yellow Book (1× dexterous hand). */
   cua:[{n:'Hang Mug',k:'sg',r:[[16.67,29.17,null],[0,15.00,.0969],[14.29,25.00,.1296],[0,12.50,.0333]]},
        {n:'Pull Yellow Book',k:'sd',r:[[28.57,39.29,null],[14.29,28.57,.3281],[50.00,62.50,.3676],[0,20.83,.2714]]}]},
- {id:'OPENAI63',n:'GPT-6.3 Astra',f:'Tool-using agent',l:'rua-openai.svg',c:'#7fc4ff',r:{
+ {id:'OPENAI63',n:'GPT-6.3 Astra',f:'Tool-using agent',l:'rua-openai.svg',c:'#000000',r:{
    sg:[[35.08,54.69],[26.67,45.06],[23.97,41.75],[2.86,12.66]],
    bg:[[22.22,39.97],[6.67,14.20],[2.96,8.81],[0,3.62]],
    sd:[[20.00,30.62],[4.17,9.35],[0.83,4.67],[0,3.42]],
@@ -157,7 +171,10 @@ let si=-1,ei=-1;   /* 12-15e (user): the embodiment axis is back -- on ALL 73 ta
     12-15b (user): only the four timing-mode boards -- no OVERALL tab, no embodiment split. Each board = that mode over all 73 tasks
    (each embodiment's cell weighted by its task count, as in the paper); only systems with all 73 tasks finished are listed. */
 const W={sg:42,bg:18,sd:8,bd:5},NT=73;
-const esel=()=>ei<0?E.map(e=>e.k):[E[ei].k];           // the embodiments the current board covers
+/* 12-18 (group chat): systems run with a quick trial protocol on a few tasks (Skydive: 2 tasks, 6-7 episodes per mode) get their own
+   TEST board (ei=FT; user: just 'test', nothing descriptive) and stay off every other board. */
+const FT=E.length,isFT=()=>ei===FT,NFT=new Set(M.flatMap(m=>m.cua?m.cua.map(t=>t.n):[])).size;
+const esel=()=>ei<0||ei===FT?E.map(e=>e.k):[E[ei].k];           // the embodiments the current board covers
 const ntasks=es=>es.reduce((a,k)=>a+W[k],0);
 /* 12-17 (user): two decimals, as in the paper. Re-weighting the rounded per-embodiment cells can land 0.01 off the paper,
    so the paper's own totals are used where it gives them: all 73 tasks (each mode + average) and the single-arm gripper average.
@@ -173,32 +190,41 @@ const PAPER={
 const paperv=(m,ss,es)=>{const t=PAPER[es.join()],r=t&&t[m.id];if(!r)return null;const j=ss.length===4?0:ss.length===1?ss[0]+1:-1;return r[j]||null};
 function agg(m,ss,es){es=es||esel();
   /* 12-18 (user): Skydive goes on the board with its current numbers (mean over the tasks it has run), no more 2/73 */
-  if(m.cua){if(es.length>1)return null;/* 12-18 (user): Skydive only on its own embodiment boards, not on ALL */const T=m.cua.filter(t=>es.includes(t.k));if(!T.length)return null;let a=0,b=0;for(const t of T)for(const s of ss){a+=t.r[s][0];b+=t.r[s][1]}const n=T.length*ss.length;return[a/n,b/n]}
+  if(isFT()!==!!m.cua)return null;
+  if(m.cua){const T=m.cua;if(!T.length)return null;let a=0,b=0;for(const t of T)for(const s of ss){a+=t.r[s][0];b+=t.r[s][1]}const n=T.length*ss.length;return[a/n,b/n]}
   {const v=paperv(m,ss,es);if(v)return v.slice()}const N=ntasks(es);let w=0,a=0,b=0,any=false;
   for(const k of es)for(const s of ss){const x=m.r[k][s];if(x)any=true;if(done(x)){w+=W[k];a+=W[k]*x[0];b+=W[k]*x[1]}}
   if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>!!x&&typeof x[0]==='number';
 const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='part'?`<div class="st">${x[1]}/${ntasks(esel())} TASKS</div>`:x[0]==='run'?(x[1]?`<div class="st">RUNNING ${x[1]}%</div>`:'<div class="st">RUNNING</div>'):'';
 $('ses').innerHTML='<button class="ses" role="tab" data-i="-1"><b>AVERAGE</b></button>'+S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b></button>`).join('');
-$('embs').innerHTML=`<button class="emb" role="tab" data-i="-1"><b>ALL</b><span>${NT} TASKS</span></button>`+E.map((e,i)=>`<button class="emb" role="tab" data-i="${i}"><b>${e.s}</b><span>${W[e.k]} TASKS</span></button>`).join('');
-/* 12-05b: the camera move plays ONCE per page load (first session shown).
-   12-09: every other switch shows a still <img> of the session's final frame (= its poster) instead of
-   seeking a <video> to the end -- browsers kept showing frame 0 (the close-up) while/if the seek never landed.
-   Switching embodiment never touches the video; the rows slide in only on first paint. */
-let played=false,curK=null,drawn=false;
+$('embs').innerHTML=`<button class="emb" role="tab" data-i="-1"><b>ALL</b><span>${NT} TASKS</span></button>`+E.map((e,i)=>`<button class="emb" role="tab" data-i="${i}"><b>${e.s}</b><span>${W[e.k]} TASKS</span></button>`).join('')+`<button class="emb ft" role="tab" data-i="${FT}"><b>TEST</b><span>${NFT} TASKS</span></button>`;
+/* 12-18: the cover is a 3 s clip per session (cars past the finish line, the circuit streaming by). It plays ONCE
+   (user: "不要循环播放 来一段就行了") and holds its last frame; switching session cuts to that session's clip and plays it once. */
+let curK=null,drawn=false;
 document.querySelectorAll('video.bg').forEach(v=>{const i=new Image();i.className='bg still';i.alt='';i.dataset.s=v.dataset.s;i.src=v.getAttribute('poster');v.after(i)});
-function showBg(k){let vid=false;
-  if(!RM&&!played){const v=document.querySelector(`video.bg[data-s="${k}"]`);played=true;vid=true;
-    try{v.currentTime=0}catch(_){}v.play().catch(()=>{v.classList.remove('on');document.querySelector(`img.bg[data-s="${k}"]`).classList.add('on')})}
-  document.querySelectorAll('.bg').forEach(b=>{const on=b.dataset.s===k&&(b.tagName==='VIDEO')===vid;b.classList.toggle('on',on);if(b.tagName==='VIDEO'&&!on)b.pause()})}
+function showBg(k){const v=document.querySelector(`video.bg[data-s="${k}"]`),im=document.querySelector(`img.bg[data-s="${k}"]`);
+  document.querySelectorAll('.bg').forEach(b=>{b.classList.remove('on');if(b.tagName==='VIDEO'&&b!==v)b.pause()});
+  if(RM){im.classList.add('on')}else{v.preload='auto';v.classList.add('on');try{v.currentTime=0}catch(_){}v.play().catch(()=>{v.classList.remove('on');im.classList.add('on')})}
+  tags(k)}
+const TAGS={"offline":[{"t":"OPENAI63","r":1,"x":60.56,"y":37.93},{"t":"OPENAI","r":2,"x":64.22,"y":30.99},{"t":"ANTHROPIC","r":3,"x":46.21,"y":28.74},{"t":"MINIMAX","r":4,"x":50.64,"y":27.35},{"t":"QWEN","r":5,"x":40.85,"y":26.59},{"t":"GLM","r":6,"x":47.03,"y":25.99},{"t":"DEEPSEEK","r":7,"x":41.94,"y":25.61}],"slow":[{"t":"OPENAI63","r":1,"x":60.56,"y":37.93},{"t":"OPENAI","r":2,"x":64.22,"y":30.99},{"t":"ANTHROPIC","r":3,"x":46.21,"y":28.74},{"t":"QWEN","r":4,"x":50.64,"y":27.34},{"t":"MINIMAX","r":5,"x":40.85,"y":26.6},{"t":"DEEPSEEK","r":6,"x":47.03,"y":25.98},{"t":"GLM","r":7,"x":41.94,"y":25.61}],"medium":[{"t":"OPENAI63","r":1,"x":60.56,"y":37.93},{"t":"OPENAI","r":2,"x":64.22,"y":30.99},{"t":"ANTHROPIC","r":3,"x":46.21,"y":28.74},{"t":"QWEN","r":4,"x":50.64,"y":27.34},{"t":"MINIMAX","r":5,"x":40.85,"y":26.6},{"t":"DEEPSEEK","r":6,"x":47.03,"y":25.98},{"t":"GLM","r":7,"x":41.94,"y":25.61}],"rt":[{"t":"OPENAI63","r":1,"x":60.56,"y":37.93},{"t":"ANTHROPIC","r":2,"x":64.23,"y":31.01},{"t":"OPENAI","r":3,"x":46.2,"y":28.72},{"t":"QWEN","r":4,"x":50.64,"y":27.34},{"t":"MINIMAX","r":5,"x":40.85,"y":26.6},{"t":"GLM","r":6,"x":47.03,"y":25.99},{"t":"DEEPSEEK","r":7,"x":41.94,"y":25.61}]};
+function tags(k){const T=TAGS[k],P=[],box=$('tags');box.innerHTML='';
+  for(const t of T){const m=M.find(o=>o.id===t.t);if(!m)continue;const d=t.r===1?2.3:t.r===2?2.0:1.6;let h=t.r===1?3.2:t.r===2?2.6:1.6;
+    for(;h<14;h+=.35){const cy=t.y-h;if(t.x>53.5&&cy<12)continue;if(P.every(p=>Math.hypot(p.x-t.x,p.y-cy)>(p.d+d)/2+.35))break}
+    P.push({x:t.x,y:t.y-h,d});
+    const e=document.createElement('div');e.className='tag'+(t.r===1?' p1':'');e.dataset.id=t.t;e.style.cssText=`left:${t.x}cqw;top:${t.y}cqw;--d:${d}cqw;--c:${m.c==='#000000'?'#fff':m.c}`;
+    e.innerHTML=`<i style="height:${h}cqw"></i><b style="top:${-h}cqw"><img src="logos/${m.l}" alt=""></b><s style="top:${-h}cqw"><em>P${t.r}</em>${m.n}</s>`;
+    e.querySelector('b').onmouseenter=()=>e.classList.add('on');e.querySelector('b').onmouseleave=()=>e.classList.remove('on');
+    e.querySelector('b').onclick=()=>open_(M.indexOf(m));box.appendChild(e)}}
+const tip=(id,on)=>{const e=document.querySelector(`.tag[data-id="${id}"]`);if(e)e.classList.toggle('on',on)};
 function draw(){
   const av=si<0,s=av?null:S[si],bk=av?'offline':s.k,es=esel(),N=ntasks(es);   // AVERAGE order = the offline grid's order
   if(bk!==curK){curK=bk;showBg(bk)}
   document.querySelectorAll('.ses').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===si));
   document.querySelectorAll('.emb').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===ei));
-  st.classList.toggle('part',ei>=0);   // the starting grid shows the all-73 order, so dim it on an embodiment board
+  st.classList.toggle('part',ei>=0);st.classList.toggle('ftb',isFT());   // the starting grid shows the all-73 order, so dim it on an embodiment board
   $('hname').textContent=av?'AVERAGE':s.n;
-  $('hsub').textContent=(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
+  $('hsub').textContent=isFT()?`${NFT} tasks`:(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(isFT()?'':av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
   const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||b.x[0]-a.x[0]||a.i-b.i);
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
@@ -216,6 +242,8 @@ function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden'
 const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
 $('embs').onclick=ev=>{const b=ev.target.closest('.emb');if(b){ei=+b.dataset.i;drawn=false;draw()}};
+$('rows').onmouseover=ev=>{const r=ev.target.closest('.row');document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));if(r)tip(M[+r.dataset.m].id,true)};
+$('rows').onmouseleave=()=>document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));
 $('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
 $('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
 $('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
