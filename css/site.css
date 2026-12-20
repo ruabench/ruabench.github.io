@@ -842,6 +842,14 @@ a.bl-link:hover span { text-decoration: underline; }
 .bl-ch { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 14px; cursor: default; }
 .bl-ch + .bl-ch::before { content: ""; width: 1px; height: 12px; margin: 0 12px; background: var(--line); }
 .bl-ch--bili .bl-ico { color: #00a1d6; } .bl-ch--yt .bl-ico { color: #ff0000; } .bl-ch--xhs .bl-ico { color: #ff2442; } .bl-ch--x .bl-ico { color: #fff; }
+.bl-ch--in .bl-ico { color: #3b8de0; }
+/* 12-20: the Share row carries real posts now -- a channel with a link is an <a> */
+a.bl-ch { color: color-mix(in srgb, var(--ink) 88%, transparent); text-decoration: none; cursor: pointer; }
+a.bl-ch:hover { color: var(--ink); }
+a.bl-ch:hover > span:not(.bl-go) { text-decoration: underline; text-underline-offset: 3px; }
+a.bl-ch .bl-go { margin-left: -2px; font-size: 12px; }
+.byline-row--share { align-items: center; }
+.bl-ico--pic { width: 22px; height: 22px; border-radius: 5px; }
 .bl-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .bl-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: var(--ink); font: 500 15px/1 var(--body); text-decoration: none; }
 a.bl-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.26); }
