@@ -210,7 +210,27 @@ const CLIPS={"all/avg":["avg",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX",
  "all/offline":["offline",["OPENAI63","ANTHROPIC","OPENAI","QWEN","MINIMAX","GLM","DEEPSEEK"]],
  "all/slow":["slow",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX","DEEPSEEK","GLM"]],
  "all/medium":["medium",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX","DEEPSEEK","GLM"]],
- "all/rt":["rt",["ANTHROPIC","OPENAI63","OPENAI","MINIMAX","GLM","QWEN","DEEPSEEK"]]};
+ "all/rt":["rt",["ANTHROPIC","OPENAI63","OPENAI","MINIMAX","GLM","QWEN","DEEPSEEK"]],
+ "sg/avg":["sg_avg",["OPENAI63","OPENAI","ANTHROPIC","PI","FASTWAM","NVIDIA","QWEN"]],
+ "sg/offline":["sg_offline",["OPENAI63","ANTHROPIC","OPENAI","PI","QWEN","MINIMAX","FASTWAM"]],
+ "sg/slow":["sg_slow",["OPENAI63","OPENAI","PI","ANTHROPIC","FASTWAM","QWEN","NVIDIA"]],
+ "sg/medium":["sg_medium",["OPENAI63","OPENAI","ANTHROPIC","PI","FASTWAM","NVIDIA","QWEN"]],
+ "sg/rt":["sg_rt",["PI","ANTHROPIC","OPENAI63","FASTWAM","OPENAI","NVIDIA","MINIMAX"]],
+ "bg/avg":["bg_avg",["OPENAI63","PI","OPENAI","ANTHROPIC","FASTWAM","MINIMAX","QWEN"]],
+ "bg/offline":["bg_offline",["OPENAI63","PI","ANTHROPIC","OPENAI","FASTWAM","MINIMAX","QWEN"]],
+ "bg/slow":["bg_slow",["PI","OPENAI63","OPENAI","FASTWAM","NVIDIA","ANTHROPIC","MINIMAX"]],
+ "bg/medium":["bg_medium",["PI","OPENAI63","FASTWAM","OPENAI","ANTHROPIC","NVIDIA","MINIMAX"]],
+ "bg/rt":["bg_rt",["PI","OPENAI","FASTWAM","ANTHROPIC","NVIDIA","OPENAI63","DEEPSEEK"]],
+ "sd/avg":["sd_avg",["OPENAI63","PI","OPENAI","NVIDIA","ANTHROPIC","QWEN","MINIMAX"]],
+ "sd/offline":["sd_offline",["OPENAI63","OPENAI","NVIDIA","ANTHROPIC","PI","QWEN","MINIMAX"]],
+ "sd/slow":["sd_slow",["OPENAI63","PI","NVIDIA","ANTHROPIC","OPENAI","MINIMAX","QWEN"]],
+ "sd/medium":["sd_medium",["PI","NVIDIA","OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX"]],
+ "sd/rt":["sd_rt",["NVIDIA","PI","ANTHROPIC","OPENAI","OPENAI63","GLM","QWEN"]],
+ "bd/avg":["bd_avg",["OPENAI63","ANTHROPIC","OPENAI","MINIMAX","QWEN","DEEPSEEK","GLM"]],
+ "bd/offline":["bd_offline",["OPENAI63","ANTHROPIC","MINIMAX","OPENAI","GLM","QWEN","DEEPSEEK"]],
+ "bd/slow":["bd_slow",["OPENAI","OPENAI63","MINIMAX","DEEPSEEK","ANTHROPIC","QWEN","GLM"]],
+ "bd/medium":["bd_medium",["ANTHROPIC","MINIMAX","OPENAI63","OPENAI","QWEN","GLM","DEEPSEEK"]],
+ "bd/rt":["bd_rt",["ANTHROPIC","OPENAI","MINIMAX","OPENAI63","DEEPSEEK","QWEN","GLM"]]};
 const POS=[[59.6,37.69],[63.66,30.96],[46.43,28.72],[50.34,27.34],[40.71,26.59],[47.14,25.98],[42.0,25.61]];   // where the car in each place stops: x, y in % of the frame width
 const BG={};
 function bgOf(f){if(BG[f])return BG[f];let v=document.querySelector(`video.bg[data-f="${f}"]`);
