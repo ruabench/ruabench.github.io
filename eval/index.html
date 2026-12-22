@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>RUABench · Eval — Apply for evaluation</title>
+<meta name="description" content="Apply to have your robot policy or agent evaluated on RUABench: 73 simulated tasks, four timing modes, one public leaderboard.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="../fonts/fonts.css?v=1214b" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=1220a">
+<link rel="stylesheet" href="eval.css?v=1222b">
+</head>
+<body class="ev-body">
+
+<nav class="nav is-solid ev-nav" id="nav">
+  <a class="wordmark" href="../" aria-label="RUABench home"><img src="../media/brand/RUABench_logo_dark.svg" alt="RUABench" width="2181" height="592"></a>
+  <div class="nav-links">
+    <a href="../">Home</a>
+    <a href="../leaderboard/">Leaderboard</a>
+    <a href="./" class="is-here" aria-current="page">Eval</a>
+    <a href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener">Code</a>
+    <a href="../community/">Community</a>
+    <a href="../#cite">Cite</a>
+  </div>
+  <a class="nav-cta" href="https://arxiv.org/abs/2612.25287" target="_blank" rel="noopener">Paper ↗</a>
+</nav>
+
+<main class="ev">
+
+  <!-- what to read first: how runs are scored, and how the simulator talks to a policy -->
+  <div class="ev-entries">
+    <a class="ev-entry" href="../docs/evaluation-protocol.html">
+      <span class="ev-entry-kicker">Protocol</span>
+      <span class="ev-entry-title">Evaluation protocol</span>
+      <span class="ev-entry-go">Read the protocol <i aria-hidden="true">→</i></span>
+    </a>
+    <a class="ev-entry" href="../docs/policy-integration.html">
+      <span class="ev-entry-kicker">Interface</span>
+      <span class="ev-entry-title">Policy interface</span>
+      <span class="ev-entry-go">Read the interface <i aria-hidden="true">→</i></span>
+    </a>
+  </div>
+
+  <header class="ev-head">
+    <p class="ev-kicker">RUABench Eval</p>
+    <h1 class="ev-title" id="ev-title">Apply for evaluation</h1>
+  </header>
+
+  <form class="ev-form" id="ev-form" novalidate aria-labelledby="ev-title">
+    <div class="ev-panel">
+
+      <fieldset class="ev-set" data-field="interface">
+        <legend class="ev-legend">Policy interface<b class="ev-req" aria-hidden="true">*</b></legend>
+        <div class="ev-seg ev-seg--3" role="radiogroup" aria-label="Policy interface">
+          <label class="ev-opt"><input type="radio" name="interface" value="api"><span class="ev-opt-label">Model API</span><span class="ev-opt-hint">OpenAI-compatible</span></label>
+          <label class="ev-opt"><input type="radio" name="interface" value="server"><span class="ev-opt-label">Policy server</span><span class="ev-opt-hint">HTTP · WebSocket</span></label>
+          <label class="ev-opt"><input type="radio" name="interface" value="checkpoint"><span class="ev-opt-label">Checkpoint</span><span class="ev-opt-hint">Weights + adapter</span></label>
+        </div>
+        <p class="ev-err" data-err="interface" role="alert"></p>
+      </fieldset>
+
+      <div class="ev-grid">
+        <label class="ev-field" data-field="teamName">
+          <span class="ev-label">Team name<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input" type="text" name="teamName" autocomplete="organization-title" required>
+          <span class="ev-err" data-err="teamName"></span>
+        </label>
+        <label class="ev-field" data-field="organization">
+          <span class="ev-label">Organization<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input" type="text" name="organization" autocomplete="organization" required>
+          <span class="ev-err" data-err="organization"></span>
+        </label>
+        <label class="ev-field" data-field="policyName">
+          <span class="ev-label">Policy name<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input ev-input--mono" type="text" name="policyName" placeholder="my_policy_v1" spellcheck="false" autocapitalize="off" required>
+          <span class="ev-err" data-err="policyName"></span>
+        </label>
+        <label class="ev-field" data-field="email">
+          <span class="ev-label">Email<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input" type="email" name="email" autocomplete="email" required>
+          <span class="ev-err" data-err="email"></span>
+        </label>
+      </div>
+
+      <fieldset class="ev-set" data-field="submissionTypes">
+        <legend class="ev-legend">Submission type<b class="ev-req" aria-hidden="true">*</b><span class="ev-note">Choose one or more</span></legend>
+        <div class="ev-seg ev-seg--4">
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="submissionTypes" value="rua"><span class="ev-opt-label">RUA</span><span class="ev-opt-hint">Robot-use agent</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="submissionTypes" value="cua"><span class="ev-opt-label">CUA</span><span class="ev-opt-hint">Computer-use agent</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="submissionTypes" value="vla"><span class="ev-opt-label">VLA</span><span class="ev-opt-hint">Vision-language-action</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="submissionTypes" value="wam"><span class="ev-opt-label">WAM</span><span class="ev-opt-hint">World action model</span></label>
+        </div>
+        <p class="ev-err" data-err="submissionTypes" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="ev-set" data-field="embodiments">
+        <legend class="ev-legend">Embodiment<b class="ev-req" aria-hidden="true">*</b><span class="ev-note">Choose one or more</span></legend>
+        <div class="ev-seg ev-seg--4">
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="embodiments" value="panda_gripper"><span class="ev-opt-label">1× Gripper</span><span class="ev-opt-hint">Panda</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="embodiments" value="dual_arx5_gripper"><span class="ev-opt-label">2× Gripper</span><span class="ev-opt-hint">Dual ARX5</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="embodiments" value="fr3_sharpa"><span class="ev-opt-label">1× Dexterous hand</span><span class="ev-opt-hint">FR3 + Sharpa</span></label>
+          <label class="ev-opt ev-opt--check"><input type="checkbox" name="embodiments" value="dual_arx5_sharpa"><span class="ev-opt-label">2× Dexterous hand</span><span class="ev-opt-hint">Dual ARX5 + Sharpa</span></label>
+        </div>
+        <p class="ev-err" data-err="embodiments" role="alert"></p>
+      </fieldset>
+
+      <hr class="ev-rule">
+
+      <fieldset class="ev-set" data-field="altContact">
+        <legend class="ev-legend">Phone or WeChat<b class="ev-req" aria-hidden="true">*</b><span class="ev-note">Choose one</span></legend>
+        <div class="ev-seg ev-seg--2" role="radiogroup" aria-label="Phone or WeChat">
+          <label class="ev-opt ev-opt--row"><input type="radio" name="altContact" value="phone"><svg class="ev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.5a12 12 0 0 0 6.4 6.4l1.5-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span class="ev-opt-label">Phone</span></label>
+          <label class="ev-opt ev-opt--row"><input type="radio" name="altContact" value="wechat"><img class="ev-ico" src="../docs/assets/community/wechat.svg" alt="" width="16" height="16"><span class="ev-opt-label">WeChat</span></label>
+        </div>
+        <p class="ev-err" data-err="altContact" role="alert"></p>
+        <label class="ev-field ev-field--alt" data-field="phone" hidden>
+          <span class="ev-label">Phone number<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input" type="tel" name="phone" autocomplete="tel" placeholder="+86 138 0000 0000">
+          <span class="ev-err" data-err="phone"></span>
+        </label>
+        <label class="ev-field ev-field--alt" data-field="wechatId" hidden>
+          <span class="ev-label">WeChat ID<b class="ev-req" aria-hidden="true">*</b></span>
+          <input class="ev-input" type="text" name="wechatId" spellcheck="false" autocapitalize="off">
+          <span class="ev-err" data-err="wechatId"></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="ev-set" data-field="preferredChannel">
+        <legend class="ev-legend">Preferred channel</legend>
+        <div class="ev-seg ev-seg--3" role="radiogroup" aria-label="Preferred channel">
+          <label class="ev-opt ev-opt--row"><input type="radio" name="preferredChannel" value="wechat" checked><img class="ev-ico" src="../docs/assets/community/wechat.svg" alt="" width="16" height="16"><span class="ev-opt-label">WeChat (preferred)</span></label>
+          <label class="ev-opt ev-opt--row"><input type="radio" name="preferredChannel" value="email"><svg class="ev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span class="ev-opt-label">Email</span></label>
+          <label class="ev-opt ev-opt--row"><input type="radio" name="preferredChannel" value="github"><svg class="ev-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="ev-opt-label">GitHub</span></label>
+        </div>
+
+        <div class="ev-channel" data-channel="wechat">
+          <figure class="ev-qr">
+            <img src="../docs/assets/community-wechat.png?v=1221" width="1040" height="1040" alt="WeChat QR code for the RUABench community group" decoding="async">
+            <figcaption>RUABench community group</figcaption>
+          </figure>
+          <p class="ev-callout">When requesting to join, please note your <u>Team Name</u>.</p>
+        </div>
+        <div class="ev-channel" data-channel="github" hidden>
+          <p class="ev-channel-text"><a href="https://github.com/RLinf/RUABench/issues" target="_blank" rel="noopener">RLinf/RUABench ↗</a></p>
+        </div>
+      </fieldset>
+
+      <!-- bots fill this; people never see it -->
+      <label class="ev-trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="ev-actions">
+      <label class="ev-ack" data-field="protocolAcknowledged">
+        <input type="checkbox" name="protocolAcknowledged">
+        <span>I have read the <a href="../docs/evaluation-protocol.html" target="_blank" rel="noopener">Evaluation Protocol</a><b class="ev-req" aria-hidden="true">*</b></span>
+      </label>
+      <p class="ev-err" data-err="protocolAcknowledged" role="alert"></p>
+      <p class="ev-err" data-err="form" role="alert"></p>
+      <button class="ev-submit" type="submit"><span class="ev-submit-text">Submit application</span><i aria-hidden="true">→</i></button>
+    </div>
+  </form>
+
+  <!-- shown in place of the form once the application has gone out -->
+  <section class="ev-done" id="ev-done" hidden aria-live="polite">
+    <div class="ev-done-head" role="status">
+      <span class="ev-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2 class="ev-done-title" id="ev-done-title"></h2>
+        <p class="ev-done-text" id="ev-done-text"></p>
+      </div>
+    </div>
+    <div class="ev-mail" id="ev-mail" hidden>
+      <pre class="ev-mail-body" id="ev-mail-body"></pre>
+      <div class="ev-mail-row">
+        <a class="ev-btn" id="ev-mail-open" href="#">Open email again</a>
+        <button class="ev-btn" id="ev-mail-copy" type="button">Copy application</button>
+      </div>
+    </div>
+    <a class="ev-submit ev-submit--next" href="../docs/policy-integration.html"><span>Policy interface</span><i aria-hidden="true">→</i></a>
+  </section>
+
+</main>
+
+<footer class="foot ev-foot">
+  <a class="wordmark" href="../" aria-label="RUABench home"><img src="../media/brand/RUABench_logo_dark.svg" alt="RUABench" width="2181" height="592"></a>
+  <span>The world doesn't wait · 2026</span>
+</footer>
+
+<script src="eval.js?v=1222b"></script>
+<script async src="/js/visits.js?v=1"></script>
+</body>
+</html>
