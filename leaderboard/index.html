@@ -165,7 +165,7 @@ const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / o
    sd:[[20.00,30.62],[4.17,9.35],[0.83,4.67],[0,3.42]],
    bd:[[14.67,27.97],[0,6.27],[0,4.85],[0,1.20]]}},   // 12-18 (user): GPT-6.3 Astra (low), 73 configs x 15 episodes x 4 modes = 4,380 episodes. sd 1x: 3.48 over 118 valid + the 2 reruns at 0 (paper appendix counts 120) -> 3.42
 ];
-let si=-1,ei=-1;   /* 12-15e (user): the embodiment axis is back -- on ALL 73 tasks only the six agents are complete,
+let si=3,ei=-1;   /* 12-22 (user): opens on REAL-TIME (was AVERAGE, si=-1) */   /* 12-15e (user): the embodiment axis is back -- on ALL 73 tasks only the six agents are complete,
     so pi0.5 / GR00T / FastWAM can only appear on the embodiments they finished. ei=-1 = every embodiment. */
 /* 12-15c (user): AVERAGE board first = mean of the four timing modes (the paper's Average column); si=-1.
     12-15b (user): only the four timing-mode boards -- no OVERALL tab, no embodiment split. Each board = that mode over all 73 tasks
@@ -197,7 +197,8 @@ function agg(m,ss,es){es=es||esel();
   if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>!!x&&typeof x[0]==='number';
 const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='part'?`<div class="st">${x[1]}/${ntasks(esel())} TASKS</div>`:x[0]==='run'?(x[1]?`<div class="st">RUNNING ${x[1]}%</div>`:'<div class="st">RUNNING</div>'):'';
-$('ses').innerHTML='<button class="ses" role="tab" data-i="-1"><b>AVERAGE</b></button>'+S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b></button>`).join('');
+/* 12-22 (user): real-time is the headline, so the tabs run REAL-TIME -> OFFLINE and AVERAGE comes last */
+$('ses').innerHTML=[3,2,1,0].map(i=>`<button class="ses" role="tab" data-i="${i}"><b>${S[i].n}</b></button>`).join('')+'<button class="ses" role="tab" data-i="-1"><b>AVERAGE</b></button>';
 $('embs').innerHTML=`<button class="emb" role="tab" data-i="-1"><b>ALL</b><span>${NT} TASKS</span></button>`+E.map((e,i)=>`<button class="emb" role="tab" data-i="${i}"><b>${e.s}</b><span>${W[e.k]} TASKS</span></button>`).join('')+`<button class="emb ft" role="tab" data-i="${FT}"><b>TEST</b><span>${NFT} TASKS</span></button>`;
 /* 12-18: the cover is a 3 s clip (cars past the finish line, the circuit streaming by). It plays ONCE
    (user: "不要循环播放 来一段就行了") and holds its last frame.
