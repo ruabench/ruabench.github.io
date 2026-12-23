@@ -3,7 +3,7 @@
    - ENDPOINT: a URL that accepts a JSON POST (see payload() for the fields). Used when set.
    - otherwise the form opens a prefilled email to MAILTO and shows the same text to copy. */
 (function () {
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://8.138.122.171/api/eval/apply';
   var MAILTO = 'zoeyuchao@gmail.com';
 
   var form = document.getElementById('ev-form');
