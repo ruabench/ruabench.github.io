@@ -16,7 +16,7 @@
     interface: { api: 'Model API (OpenAI-compatible)', server: 'Policy server (HTTP / WebSocket)', checkpoint: 'Checkpoint (weights + adapter)' },
     type: { rua: 'RUA', cua: 'CUA', vla: 'VLA', wam: 'WAM' },
     emb: { panda_gripper: '1x Gripper (Panda)', dual_arx5_gripper: '2x Gripper (Dual ARX5)', fr3_sharpa: '1x Dexterous hand (FR3 + Sharpa)', dual_arx5_sharpa: '2x Dexterous hand (Dual ARX5 + Sharpa)' },
-    channel: { wechat: 'WeChat', email: 'Email', github: 'GitHub' }
+    channel: { wechat: 'WeChat', discord: 'Discord', github: 'GitHub' }
   };
 
   /* ---- state of the choice cells ---- */
