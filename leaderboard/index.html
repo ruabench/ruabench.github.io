@@ -36,6 +36,26 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .emb[aria-selected=true]{background:#fff;color:#15151e}.emb[aria-selected=true] span{color:#15151e}
 .emb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .part .bg.on{opacity:.45}
+/* 12-25: composited still cover */
+.scene{position:absolute;inset:0}.scene img{position:absolute;display:block;max-width:none}.scene .plate{inset:0;width:100%;height:100%}
+/* 12-25: four drop-downs in one row, top right (timing, embodiment, harness, policy); one choice each */
+.nav4{position:absolute;top:1.6cqw;right:1.6cqw;z-index:4;display:flex;gap:.5cqw;transition:opacity .3s}
+.dd{position:relative}
+.db{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;align-content:center;gap:.12cqw;width:100%;height:4cqw;padding:0 2.4cqw 0 1cqw;background:#0d0d14;border:1px solid #2f2f3a;border-radius:.4cqw;color:#fff;white-space:nowrap}
+.db i{font-style:normal;font-weight:600;font-size:.72cqw;letter-spacing:.12em;line-height:1.2;color:#c9c9d2}.db b{font-weight:900;font-style:italic;font-size:1.2cqw;letter-spacing:.02em;line-height:1.15}
+.db::after{content:"";position:absolute;right:1.05cqw;top:50%;width:.5cqw;height:.5cqw;border-right:.16cqw solid #fff;border-bottom:.16cqw solid #fff;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.db:hover{border-color:#77778a}.dd.open .db{border-color:#fff}.dd.open .db::after{transform:translateY(-25%) rotate(225deg)}
+.db:focus-visible,.nav4 .mn button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.nav4 .mn{position:absolute;top:calc(100% + .4cqw);right:0;left:auto;min-width:100%;box-sizing:border-box;display:none;gap:.1cqw;background:#0d0d14;border:1px solid #4a4a56;border-radius:.4cqw;padding:.35cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.6)}
+.dd.open .mn{display:grid}
+.nav4 .mn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:2cqw;height:2.7cqw;padding:0 .8cqw;border-radius:.25cqw;color:#fff;white-space:nowrap}
+.nav4 .mn button b{font-weight:900;font-style:italic;font-size:1.08cqw;letter-spacing:.02em;color:inherit}.nav4 .mn button span{font-weight:600;font-size:.8cqw;letter-spacing:.04em;color:inherit}
+.nav4 .mn button:hover{background:#24242f}.nav4 .mn button[aria-selected=true]{background:#e10600;color:#fff}.nav4 .mn button:disabled{opacity:.35;cursor:not-allowed;background:none}
+.nav4 .mn .emb.ft{margin:0;border:0}.nav4 .mn .emb.ft b{color:#7fd8ff}.nav4 .mn .emb.ft[aria-selected=true] b{color:#fff}
+.fp:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.fp{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:1.65cqw;bottom:1.8cqw;z-index:3;display:grid;place-items:center;height:3.9cqw;padding:0 1.9cqw;background:#e10600;color:#fff;font-weight:900;font-style:italic;font-size:1.5cqw;letter-spacing:.03em;transition:opacity .3s}.fp:hover{background:#ff1a12}
+#hsub{white-space:pre-line;text-align:right;line-height:1.25}.det .nav4,.det .fp{opacity:0;pointer-events:none}.ftb .fp{display:none}
+.emb:disabled{opacity:.32;cursor:not-allowed}
 /* tower */
 .tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:36.4cqw;transition:opacity .3s}
 .head{background:#e10600;height:4.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;font-weight:900;font-style:italic;font-size:1.9cqw;border-top-right-radius:.6cqw}
@@ -67,6 +87,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .foot{margin-top:.7cqw;font-size:.85cqw;color:#d7d7de;background:rgba(10,10,14,.7);padding:.4cqw .7cqw;display:inline-block}
 .foot b{color:#ffb3a1}
 /* garage detail */
+.mk[hidden]{display:none!important}
 .garage{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
 .garage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .det .garage{opacity:1;pointer-events:auto}.det .garage img{transform:none}.det .tower,.det .sessions,.det .embs{opacity:0;pointer-events:none}
@@ -87,14 +108,19 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 </style></head><body>
 <div class="stage" id="stage">
 <a id="home" href="../#results">← RUABench</a>
-<video class="bg" data-f="avg" poster="session/fin_avg.jpg?v=1220a" src="video/fin_avg.mp4?v=1220a" muted playsinline preload="auto"></video>
+<div class="scene" id="scene"></div>
 <div class="tags" id="tags"></div>
-<div class="sessions" role="tablist" id="ses"></div>
-<div class="embs" role="tablist" id="embs"></div>
+<nav class="nav4" aria-label="Leaderboards">
+<div class="dd" id="dt" style="width:14cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>TIMING</i><b></b></button><div class="sessions mn" role="tablist" aria-label="Timing" id="ses"></div></div>
+<div class="dd" id="de" style="width:15.2cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>EMBODIMENT</i><b></b></button><div class="embs mn" role="tablist" aria-label="Embodiment" id="embs"></div></div>
+<div class="dd" id="dh" style="width:9.6cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>HARNESS</i><b></b></button><div class="mn" role="tablist" aria-label="Harness" id="fh"></div></div>
+<div class="dd" id="dp" style="width:8cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>POLICY</i><b></b></button><div class="mn" role="tablist" aria-label="Policy" id="fpol"></div></div>
+</nav>
+<button class="fp" id="fp">CREATE POSTER</button>
 <div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hsub"></small></div>
 <div class="cols"><span class="tyh">TYPE</span><span>SCORE</span><span>SR %</span></div><div id="rows"></div>
 </div>
-<div class="garage" id="garage" aria-hidden="true"><img id="gimg" alt=""><div class="card" id="card"><h2 id="cname"></h2><div class="fam" id="cfam"></div><div class="embn" id="cemb"></div><div class="strip" id="cstrip"></div></div></div>
+<div class="garage" id="garage" aria-hidden="true"><img id="gimg" alt=""><div class="card" id="card"><h2 id="cname"></h2><div class="fam" id="cfam"></div><div class="embn" id="cemb"></div><div class="strip" id="cstrip"></div><button class="mk" id="mk">Create poster</button></div></div>
 <button id="back">← Sessions</button>
 </div>
 <script>
@@ -200,48 +226,43 @@ const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='part'?`<div cl
 /* 12-22 (user): real-time is the headline, so the tabs run REAL-TIME -> OFFLINE and AVERAGE comes last */
 $('ses').innerHTML=[3,2,1,0].map(i=>`<button class="ses" role="tab" data-i="${i}"><b>${S[i].n}</b></button>`).join('')+'<button class="ses" role="tab" data-i="-1"><b>AVERAGE</b></button>';
 $('embs').innerHTML=`<button class="emb" role="tab" data-i="-1"><b>ALL</b><span>${NT} TASKS</span></button>`+E.map((e,i)=>`<button class="emb" role="tab" data-i="${i}"><b>${e.s}</b><span>${W[e.k]} TASKS</span></button>`).join('')+`<button class="emb ft" role="tab" data-i="${FT}"><b>TEST</b><span>${NFT} TASKS</span></button>`;
-/* 12-18: the cover is a 3 s clip (cars past the finish line, the circuit streaming by). It plays ONCE
-   (user: "不要循环播放 来一段就行了") and holds its last frame.
-   12-20 (user: "动画和排名是解耦的 … 排名都根据这个真实的放 如果放不下就放前几名"): one clip per BOARD (embodiment scope x timing mode),
-   its cars in that board's order (SR first, score second; the first seven). CLIPS = board -> file stem + the car order rendered
-   into that clip, front to back; the logo tags are placed from that order, so a tag always sits on its own car.
-   A board without a clip falls back to the ALL clip of that mode, dimmed and without tags. */
-let curK=null,drawn=false;
-const CLIPS={"all/avg":["avg",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX","GLM","DEEPSEEK"]],
- "all/offline":["offline",["OPENAI63","ANTHROPIC","OPENAI","QWEN","MINIMAX","GLM","DEEPSEEK"]],
- "all/slow":["slow",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX","DEEPSEEK","GLM"]],
- "all/medium":["medium",["OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX","DEEPSEEK","GLM"]],
- "all/rt":["rt",["ANTHROPIC","OPENAI63","OPENAI","MINIMAX","GLM","QWEN","DEEPSEEK"]],
- "sg/avg":["sg_avg",["OPENAI63","OPENAI","ANTHROPIC","PI","FASTWAM","NVIDIA","QWEN"]],
- "sg/offline":["sg_offline",["OPENAI63","ANTHROPIC","OPENAI","PI","QWEN","MINIMAX","FASTWAM"]],
- "sg/slow":["sg_slow",["OPENAI63","OPENAI","PI","ANTHROPIC","FASTWAM","QWEN","NVIDIA"]],
- "sg/medium":["sg_medium",["OPENAI63","OPENAI","ANTHROPIC","PI","FASTWAM","NVIDIA","QWEN"]],
- "sg/rt":["sg_rt",["PI","ANTHROPIC","OPENAI63","FASTWAM","OPENAI","NVIDIA","MINIMAX"]],
- "bg/avg":["bg_avg",["OPENAI63","PI","OPENAI","ANTHROPIC","FASTWAM","MINIMAX","QWEN"]],
- "bg/offline":["bg_offline",["OPENAI63","PI","ANTHROPIC","OPENAI","FASTWAM","MINIMAX","QWEN"]],
- "bg/slow":["bg_slow",["PI","OPENAI63","OPENAI","FASTWAM","NVIDIA","ANTHROPIC","MINIMAX"]],
- "bg/medium":["bg_medium",["PI","OPENAI63","FASTWAM","OPENAI","ANTHROPIC","NVIDIA","MINIMAX"]],
- "bg/rt":["bg_rt",["PI","OPENAI","FASTWAM","ANTHROPIC","NVIDIA","OPENAI63","DEEPSEEK"]],
- "sd/avg":["sd_avg",["OPENAI63","PI","OPENAI","NVIDIA","ANTHROPIC","QWEN","MINIMAX"]],
- "sd/offline":["sd_offline",["OPENAI63","OPENAI","NVIDIA","ANTHROPIC","PI","QWEN","MINIMAX"]],
- "sd/slow":["sd_slow",["OPENAI63","PI","NVIDIA","ANTHROPIC","OPENAI","MINIMAX","QWEN"]],
- "sd/medium":["sd_medium",["PI","NVIDIA","OPENAI63","OPENAI","ANTHROPIC","QWEN","MINIMAX"]],
- "sd/rt":["sd_rt",["NVIDIA","PI","ANTHROPIC","OPENAI","OPENAI63","GLM","QWEN"]],
- "bd/avg":["bd_avg",["OPENAI63","ANTHROPIC","OPENAI","MINIMAX","QWEN","DEEPSEEK","GLM"]],
- "bd/offline":["bd_offline",["OPENAI63","ANTHROPIC","MINIMAX","OPENAI","GLM","QWEN","DEEPSEEK"]],
- "bd/slow":["bd_slow",["OPENAI","OPENAI63","MINIMAX","DEEPSEEK","ANTHROPIC","QWEN","GLM"]],
- "bd/medium":["bd_medium",["ANTHROPIC","MINIMAX","OPENAI63","OPENAI","QWEN","GLM","DEEPSEEK"]],
- "bd/rt":["bd_rt",["ANTHROPIC","OPENAI","MINIMAX","OPENAI63","DEEPSEEK","QWEN","GLM"]]};
-const POS=[[59.6,37.69],[63.66,30.96],[46.43,28.72],[50.34,27.34],[40.71,26.59],[47.14,25.98],[42.0,25.61]];   // where the car in each place stops: x, y in % of the frame width
-const BG={};
-function bgOf(f){if(BG[f])return BG[f];let v=document.querySelector(`video.bg[data-f="${f}"]`);
-  if(!v){v=document.createElement('video');v.className='bg';v.dataset.f=f;v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';
-    v.poster=`session/fin_${f}.jpg?v=1220a`;v.src=`video/fin_${f}.mp4?v=1220a`;$('tags').before(v)}
-  const im=new Image();im.className='bg still';im.alt='';im.src=v.getAttribute('poster');v.after(im);return BG[f]={v,im}}
-function showBg(k){const own=CLIPS[k],c=own||CLIPS['all/'+k.split('/')[1]],{v,im}=bgOf(c[0]);
-  document.querySelectorAll('.bg').forEach(b=>{b.classList.remove('on');if(b.tagName==='VIDEO'&&b!==v)b.pause()});
-  if(RM){im.classList.add('on')}else{v.preload='auto';v.classList.add('on');try{v.currentTime=0}catch(_){}v.play().catch(()=>{v.classList.remove('on');im.classList.add('on')})}
-  tags(own?own[1]:[])}
+/* 12-25 (user: "按照时间模式 按照本体 按照有无harness 按照policy：rua wam vla"): four single choices in the top bar; the table, the cover and the poster
+   follow them. A new harness only needs
+   h:'Its name' on the model row: it then appears in the HARNESS menu by itself. */
+const HN=m=>m.h||(TY(m)==='RUA'?'RPent':'');   // paper 5.1: every agent runs in the shared RPent harness; VLA / WAM policies act directly (none)
+/* 12-25 (user: every system filed under what it belongs to): who makes the model; shown in the menu and on the detail card */
+const ORG={OPENAI63:'OpenAI',OPENAI:'OpenAI',ANTHROPIC:'Anthropic',MINIMAX:'MiniMax',QWEN:'Alibaba',GLM:'Z.ai',DEEPSEEK:'DeepSeek',PI:'Physical Intelligence',NVIDIA:'NVIDIA',FASTWAM:'Tsinghua'};
+const PM=M.filter(m=>!m.cua),FL=[['policy','RUA',TY],['policy','WAM',TY],['policy','VLA',TY],...[...new Set(M.filter(m=>!m.cua).map(HN).filter(Boolean))].map(h=>['harness',h,HN])].map(([k,o,f])=>({k,o,v:o,ms:PM.filter(m=>f(m)===o)}));
+const PK={harness:null,policy:null};let BD=null;   // BD = the systems on show (null = all)
+function pick(k,o){PK[k]=FL.find(b=>b.k===k&&b.o===o)||null;const x=k==='policy'?'harness':'policy',I=()=>PK.policy.ms.filter(m=>PK.harness.ms.includes(m));
+  if(PK.policy&&PK.harness&&!I().length)PK[x]=null;      // the two exclude each other: the last click wins
+  const p=PK.policy,h=PK.harness;BD=p&&h?(I().length===p.ms.length?p:{k:'both',v:p.v+' · '+h.v,ms:I()}):p||h}
+const pass=m=>!BD||BD.ms.includes(m);
+const full=(m,e)=>(e<0?E:[E[e]]).every(x=>S.every((_,s)=>done(m.r[x.k][s])));        // has every task of that board
+const hasE=e=>PM.some(m=>pass(m)&&full(m,e)),TABS=[-1,...E.keys()];
+function flt(){for(const [id,k,L] of [['fh','harness',[['','ALL'],...FL.filter(b=>b.k==='harness').map(b=>[b.o,b.o])]],['fpol','policy',[['','ALL'],['RUA','RUA'],['WAM','WAM'],['VLA','VLA']]]])
+  $(id).innerHTML=L.map(([o,t])=>`<button role="tab" data-k="${k}" data-o="${o}" aria-selected="${(PK[k]?.o||'')===o}"><b>${t}</b></button>`).join('');
+  for(const [id,t] of [['dt',si<0?'AVERAGE':S[si].n],['de',isFT()?'TEST':ei<0?'ALL':E[ei].s],['dh',PK.harness?PK.harness.o:'ALL'],['dp',PK.policy?PK.policy.o:'ALL']])$(id).querySelector('.db b').textContent=t}
+/* the drop-downs: one open at a time; a choice, a click elsewhere or Escape closes it */
+const DD=[...document.querySelectorAll('.dd')],drop=d=>DD.forEach(x=>{const on=x===d;x.classList.toggle('open',on);x.firstElementChild.setAttribute('aria-expanded',on)});
+DD.forEach(d=>d.addEventListener('click',ev=>{if(ev.target.closest('.db'))drop(d.classList.contains('open')?null:d);else if(ev.target.closest('button')){drop(null);d.firstElementChild.focus()}}));
+addEventListener('pointerdown',ev=>{if(!ev.target.closest('.dd'))drop(null)});
+addEventListener('keydown',ev=>{const d=DD.find(x=>x.classList.contains('open'));if(!d)return;if(ev.key==='Escape'){drop(null);d.firstElementChild.focus()}
+  else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const L=[...d.querySelectorAll('.mn button:not(:disabled)')],i=L.indexOf(document.activeElement);L[(i+(ev.key==='ArrowDown'?1:i<0?0:-1)+L.length)%L.length].focus()}});
+/* after a change: if nobody selected has finished the current board, move to the first one somebody has */
+function refilter(){if(!isFT()&&!hasE(ei))ei=TABS.find(hasE)??ei;drawn=false;draw()}
+let drawn=false;
+/* 12-25 (user: "不要动画了 直接出车的位置吧"): the cover is a still of the cars in their places, put together here: scene/<light>.jpg = the empty track,
+   scene/<light>/<place>_<ID>.webp = that car standing in that place (LY = its box, % of the frame). First seven of the CURRENT table, so
+   cover, tags and ranking cannot disagree. AVERAGE uses the offline light. */
+const LY={"rt":{"4_OPENAI":[46.875,47.778,7.187,7.778],"6_MINIMAX":[44.688,45.556,5.0,5.556],"7_QWEN":[40.0,44.444,4.062,5.556],"1_NVIDIA":[49.375,65.556,31.25,34.444],"5_ANTHROPIC":[38.125,46.667,5.312,6.111],"3_OPENAI63":[42.812,50.556,8.125,10.556],"2_FASTWAM":[57.5,54.444,15.937,16.111],"7_FASTWAM":[40.0,44.444,4.062,5.556],"4_DEEPSEEK":[46.875,47.778,7.187,7.778],"3_GLM":[42.812,50.556,8.438,10.0],"5_PI":[38.125,46.667,5.312,6.111],"1_MINIMAX":[50.0,64.444,30.625,35.556],"2_QWEN":[56.875,55.0,16.875,16.111],"6_NVIDIA":[44.688,45.556,5.0,5.556],"6_QWEN":[44.688,45.556,5.0,5.556],"1_FASTWAM":[50.313,65.0,30.312,35.0],"5_MINIMAX":[38.125,46.667,5.312,6.111],"7_GLM":[40.0,44.444,4.062,5.556],"3_OPENAI":[42.5,50.556,8.75,10.0],"2_OPENAI63":[57.5,54.444,15.937,16.111],"4_ANTHROPIC":[47.188,47.778,6.875,7.778],"4_MINIMAX":[47.188,47.778,6.875,7.778],"6_GLM":[44.688,45.556,5.0,5.556],"5_QWEN":[38.125,46.667,5.312,6.111],"3_ANTHROPIC":[42.812,50.556,8.438,10.0],"2_OPENAI":[56.875,55.0,16.875,16.111],"1_OPENAI63":[50.313,65.0,30.312,35.0],"7_DEEPSEEK":[40.0,44.444,4.062,5.556],"1_QWEN":[49.375,65.556,31.25,34.444],"7_OPENAI63":[40.0,44.444,4.062,5.556],"5_NVIDIA":[38.125,46.667,5.312,6.111],"3_DEEPSEEK":[42.5,50.556,8.75,10.0],"2_GLM":[57.5,54.444,15.937,16.111],"6_FASTWAM":[45.0,45.556,4.688,5.556],"4_PI":[47.188,47.778,6.875,7.778],"4_NVIDIA":[46.875,47.778,7.187,7.778],"6_OPENAI63":[45.0,45.556,4.688,5.556],"2_DEEPSEEK":[56.875,55.0,16.875,16.111],"7_OPENAI":[40.0,44.444,4.062,5.556],"1_GLM":[50.0,64.444,30.625,35.556],"5_FASTWAM":[38.438,46.667,5.0,6.111],"3_PI":[42.812,50.556,8.438,10.0],"3_MINIMAX":[42.812,50.556,8.438,10.0],"5_GLM":[38.125,46.667,5.312,6.111],"6_DEEPSEEK":[44.688,45.556,5.0,5.556],"4_QWEN":[46.875,47.778,7.187,7.778],"1_OPENAI":[49.375,66.111,31.25,33.889],"2_ANTHROPIC":[57.5,54.444,15.937,16.111],"7_PI":[40.0,44.444,4.062,5.556],"4_FASTWAM":[47.188,47.778,6.875,7.778],"6_OPENAI":[44.688,45.556,5.0,5.556],"2_PI":[57.5,54.444,15.937,16.111],"7_ANTHROPIC":[40.0,44.444,4.062,5.556],"1_DEEPSEEK":[49.375,65.556,31.25,34.444],"3_NVIDIA":[42.5,50.556,8.75,10.0],"5_OPENAI63":[38.438,46.667,5.0,6.111],"1_ANTHROPIC":[50.0,64.444,30.625,35.556],"5_DEEPSEEK":[38.125,46.667,5.312,6.111],"6_PI":[44.688,45.556,5.0,5.556],"2_MINIMAX":[57.5,54.444,15.937,16.111],"7_NVIDIA":[40.0,44.444,4.062,5.556],"3_QWEN":[42.5,50.556,8.75,10.0],"4_GLM":[47.188,47.778,6.875,7.778],"1_PI":[50.0,64.444,30.625,35.556],"7_MINIMAX":[40.0,44.444,4.062,5.556],"5_OPENAI":[38.125,46.667,5.312,6.111],"3_FASTWAM":[42.812,50.556,8.438,10.556],"4_OPENAI63":[47.188,47.778,6.875,7.778],"2_NVIDIA":[56.875,55.0,16.875,16.111],"6_ANTHROPIC":[44.688,45.556,5.0,5.556]},"medium":{"4_MINIMAX":[47.188,47.778,6.875,7.778],"2_OPENAI":[56.875,55.0,15.625,15.0],"7_DEEPSEEK":[40.0,44.444,4.062,5.556],"5_QWEN":[38.125,46.667,5.312,6.111],"1_OPENAI63":[50.0,65.0,28.75,35.0],"3_ANTHROPIC":[42.5,50.556,8.438,10.0],"6_GLM":[44.688,45.556,5.0,5.556],"1_OPENAI":[49.062,66.111,30.625,33.889],"2_ANTHROPIC":[57.188,54.444,15.313,15.0],"5_GLM":[38.125,46.667,5.312,6.111],"6_DEEPSEEK":[44.688,45.556,5.0,5.556],"3_MINIMAX":[42.5,50.556,8.438,10.0],"4_QWEN":[46.875,47.778,7.187,7.778],"7_PI":[40.0,44.444,4.062,5.556],"7_NVIDIA":[40.0,44.444,4.062,5.556],"2_MINIMAX":[57.188,54.444,15.313,15.0],"4_GLM":[47.188,47.778,6.875,7.778],"3_QWEN":[42.5,50.556,8.75,10.0],"6_PI":[44.688,45.556,5.0,5.556],"1_ANTHROPIC":[49.688,64.444,29.375,35.556],"5_DEEPSEEK":[38.125,46.667,5.312,6.111],"1_MINIMAX":[49.688,64.444,29.375,35.556],"4_DEEPSEEK":[46.875,47.778,7.187,7.778],"6_NVIDIA":[44.688,45.556,5.0,5.556],"7_FASTWAM":[40.0,44.444,4.062,5.556],"2_QWEN":[56.875,55.0,15.625,15.0],"3_GLM":[42.5,50.556,8.75,10.0],"5_PI":[38.125,46.667,5.312,6.111],"2_GLM":[57.188,54.444,15.313,15.0],"5_NVIDIA":[38.125,46.667,5.312,6.111],"7_OPENAI63":[40.0,45.0,4.062,5.0],"3_DEEPSEEK":[42.5,50.556,8.438,10.0],"1_QWEN":[49.062,65.556,30.625,34.444],"6_FASTWAM":[45.0,45.556,4.688,5.556],"4_PI":[47.188,47.778,6.875,7.778],"3_NVIDIA":[42.5,50.556,8.75,10.0],"5_OPENAI63":[38.438,46.667,5.0,6.111],"4_FASTWAM":[47.188,47.778,6.875,7.778],"2_PI":[57.188,54.444,15.313,15.0],"6_OPENAI":[44.688,45.556,5.0,5.556],"1_DEEPSEEK":[49.062,65.556,30.625,34.444],"7_ANTHROPIC":[40.0,44.444,4.062,5.556],"1_PI":[49.688,64.444,29.375,35.556],"7_MINIMAX":[40.0,44.444,4.062,5.556],"5_OPENAI":[38.125,46.667,5.312,6.111],"3_FASTWAM":[42.812,50.556,8.125,10.0],"6_ANTHROPIC":[44.688,45.556,5.0,5.556],"2_NVIDIA":[56.875,55.0,15.625,15.0],"4_OPENAI63":[47.188,47.778,6.875,7.778],"5_FASTWAM":[38.438,46.667,5.0,6.111],"1_GLM":[49.688,64.444,29.375,35.556],"4_NVIDIA":[46.875,47.778,7.187,7.778],"7_OPENAI":[40.0,44.444,4.062,5.556],"3_PI":[42.5,50.556,8.438,10.0],"6_OPENAI63":[45.0,45.556,4.688,5.556],"2_DEEPSEEK":[56.875,55.0,15.625,15.0],"7_QWEN":[40.0,44.444,4.062,5.556],"3_OPENAI63":[42.812,50.556,8.125,10.0],"5_ANTHROPIC":[38.125,46.667,5.312,6.111],"6_MINIMAX":[44.688,45.556,5.0,5.556],"1_NVIDIA":[49.062,65.556,30.625,34.444],"4_OPENAI":[46.875,47.778,7.187,7.778],"2_FASTWAM":[57.5,54.444,15.0,15.0],"7_GLM":[40.0,44.444,4.062,5.556],"4_ANTHROPIC":[47.188,47.778,6.875,7.778],"5_MINIMAX":[38.125,46.667,5.312,6.111],"6_QWEN":[44.688,45.556,5.0,5.556],"3_OPENAI":[42.5,50.556,8.438,10.0],"2_OPENAI63":[57.5,54.444,15.0,15.0],"1_FASTWAM":[50.0,65.0,28.75,35.0]},"slow":{"7_DEEPSEEK":[39.688,44.444,4.375,5.556],"5_QWEN":[37.812,46.667,5.938,6.111],"2_OPENAI":[56.25,55.0,15.313,13.889],"4_MINIMAX":[46.562,47.778,7.5,7.778],"6_GLM":[44.375,45.556,5.312,5.556],"3_ANTHROPIC":[41.875,25.556,9.062,34.444],"1_OPENAI63":[48.438,65.0,26.562,35.0],"4_QWEN":[46.562,47.778,7.5,7.778],"2_ANTHROPIC":[56.25,54.444,15.625,14.444],"6_DEEPSEEK":[44.375,45.556,5.312,5.556],"5_GLM":[37.812,46.667,5.625,6.667],"7_PI":[39.688,44.444,4.375,5.556],"3_MINIMAX":[41.875,50.556,9.062,10.0],"1_OPENAI":[47.5,66.111,27.5,33.889],"5_DEEPSEEK":[37.812,46.667,5.938,6.111],"4_GLM":[46.562,47.778,7.5,7.778],"1_ANTHROPIC":[47.812,64.444,27.187,35.556],"7_NVIDIA":[39.688,44.444,4.375,5.556],"2_MINIMAX":[56.25,54.444,15.625,14.444],"3_QWEN":[41.562,50.556,9.375,9.444],"6_PI":[44.375,45.556,5.312,5.556],"4_DEEPSEEK":[46.562,47.778,7.5,7.778],"1_MINIMAX":[47.812,64.444,27.187,35.556],"6_NVIDIA":[44.375,45.556,5.312,5.556],"3_GLM":[41.875,50.556,9.062,10.0],"7_FASTWAM":[39.688,44.444,4.375,5.556],"2_QWEN":[56.25,55.0,15.313,13.889],"5_PI":[37.812,46.667,5.625,6.667],"2_GLM":[56.25,54.444,15.625,14.444],"7_OPENAI63":[39.688,44.444,4.375,5.556],"5_NVIDIA":[37.812,46.667,5.938,6.111],"4_PI":[46.562,47.778,7.5,7.778],"1_QWEN":[47.5,65.556,27.5,34.444],"3_DEEPSEEK":[41.562,50.556,9.375,9.444],"6_FASTWAM":[44.688,45.556,5.0,5.556],"2_DEEPSEEK":[56.25,55.0,15.313,13.333],"3_PI":[41.875,25.556,9.062,34.444],"1_GLM":[47.812,64.444,27.187,35.556],"4_NVIDIA":[46.562,47.778,7.5,7.778],"5_FASTWAM":[37.812,46.667,5.625,6.667],"7_OPENAI":[39.688,44.444,4.375,5.556],"6_OPENAI63":[44.688,45.556,5.0,5.556],"5_MINIMAX":[37.812,46.667,5.625,6.667],"7_GLM":[39.688,44.444,4.375,5.556],"2_OPENAI63":[56.875,54.444,14.688,14.444],"4_ANTHROPIC":[46.562,47.778,7.5,7.778],"3_OPENAI":[41.562,50.556,9.375,9.444],"6_QWEN":[44.375,45.556,5.312,5.556],"1_FASTWAM":[48.438,65.0,26.562,35.0],"1_PI":[47.812,64.444,27.187,35.556],"3_FASTWAM":[41.875,25.556,9.062,35.0],"7_MINIMAX":[39.688,44.444,4.375,5.556],"6_ANTHROPIC":[44.375,45.556,5.312,5.556],"5_OPENAI":[37.812,46.667,5.938,6.111],"2_NVIDIA":[56.25,55.0,15.625,13.889],"4_OPENAI63":[46.562,47.778,7.5,7.778],"3_NVIDIA":[41.562,50.556,9.375,10.0],"7_ANTHROPIC":[39.688,44.444,4.375,5.556],"4_FASTWAM":[46.562,47.778,7.5,7.778],"2_PI":[56.25,54.444,15.625,14.444],"1_DEEPSEEK":[47.5,65.556,27.187,34.444],"5_OPENAI63":[37.812,46.667,5.625,6.667],"6_OPENAI":[44.375,45.556,5.312,5.556],"2_FASTWAM":[56.875,54.444,15.0,14.444],"7_QWEN":[39.688,44.444,4.375,5.556],"4_OPENAI":[46.562,47.778,7.5,7.778],"5_ANTHROPIC":[37.812,46.667,5.625,6.667],"3_OPENAI63":[41.875,50.556,9.062,10.0],"1_NVIDIA":[47.5,66.111,27.5,33.889],"6_MINIMAX":[44.375,45.556,5.312,5.556]},"offline":{"5_QWEN":[37.5,46.667,5.938,6.111],"2_OPENAI":[56.875,55.0,16.562,15.556],"4_MINIMAX":[47.188,47.778,6.875,7.778],"7_DEEPSEEK":[39.688,44.444,4.375,5.556],"6_GLM":[44.688,45.556,5.0,5.556],"1_OPENAI63":[45.312,65.0,34.688,35.0],"3_ANTHROPIC":[40.938,50.556,10.0,10.0],"2_ANTHROPIC":[57.188,54.444,15.937,15.556],"7_PI":[40.0,44.444,4.062,5.556],"5_GLM":[37.5,46.667,5.938,6.111],"6_DEEPSEEK":[44.688,45.556,5.0,5.556],"3_MINIMAX":[40.938,50.556,10.0,10.0],"1_OPENAI":[44.688,66.111,35.312,33.889],"4_QWEN":[46.875,47.778,7.187,7.778],"2_MINIMAX":[57.188,54.444,15.937,15.556],"3_QWEN":[40.938,50.556,10.0,10.0],"7_NVIDIA":[39.688,44.444,4.375,5.556],"6_PI":[44.688,45.556,5.0,5.556],"1_ANTHROPIC":[43.75,64.444,36.25,35.556],"5_DEEPSEEK":[37.5,46.667,5.938,6.111],"4_GLM":[47.188,47.778,6.875,7.778],"5_NVIDIA":[37.5,46.667,5.938,6.111],"3_DEEPSEEK":[40.938,50.556,10.0,10.0],"4_PI":[47.188,47.778,6.875,7.778],"2_GLM":[57.188,54.444,15.937,15.556],"7_OPENAI63":[40.0,44.444,4.062,5.556],"1_QWEN":[44.688,65.556,35.312,34.444],"6_FASTWAM":[45.0,45.556,4.688,5.556],"2_QWEN":[56.875,55.0,16.562,15.556],"7_FASTWAM":[40.0,44.444,4.062,5.556],"3_GLM":[40.938,50.556,10.0,10.0],"5_PI":[37.5,46.667,5.938,6.111],"1_MINIMAX":[43.75,64.444,36.25,35.556],"4_DEEPSEEK":[46.875,47.778,7.187,7.778],"6_NVIDIA":[44.688,45.556,5.0,5.556],"1_GLM":[43.75,64.444,36.25,35.556],"3_PI":[40.938,50.556,10.0,10.0],"5_FASTWAM":[37.812,46.667,5.625,6.111],"2_DEEPSEEK":[56.875,55.0,16.562,15.556],"6_OPENAI63":[45.0,45.556,4.688,5.556],"4_NVIDIA":[46.875,47.778,7.187,7.778],"7_OPENAI":[39.688,44.444,4.375,5.556],"2_PI":[57.188,54.444,15.937,15.556],"7_ANTHROPIC":[40.0,44.444,4.062,5.556],"6_OPENAI":[44.688,45.556,5.0,5.556],"4_FASTWAM":[47.188,47.778,6.875,7.778],"1_DEEPSEEK":[44.688,65.556,35.312,34.444],"3_NVIDIA":[40.938,50.556,10.312,10.0],"5_OPENAI63":[37.812,46.667,5.625,6.111],"6_MINIMAX":[44.688,45.556,5.0,5.556],"2_FASTWAM":[57.5,54.444,15.625,16.111],"5_ANTHROPIC":[37.5,46.667,5.938,6.111],"1_NVIDIA":[44.688,65.556,35.312,34.444],"7_QWEN":[39.688,44.444,4.375,5.556],"4_OPENAI":[46.875,47.778,7.187,7.778],"3_OPENAI63":[40.938,50.556,10.0,10.0],"2_OPENAI63":[57.5,54.444,15.625,15.556],"5_MINIMAX":[37.5,46.667,5.938,6.111],"3_OPENAI":[40.938,50.556,10.0,10.0],"1_FASTWAM":[45.312,65.0,34.688,35.0],"4_ANTHROPIC":[47.188,47.778,6.875,7.778],"7_GLM":[40.0,44.444,4.062,5.556],"6_QWEN":[44.688,45.556,5.0,5.556],"7_MINIMAX":[40.0,44.444,4.062,5.556],"5_OPENAI":[37.5,46.667,5.938,6.111],"4_OPENAI63":[47.188,47.778,6.875,7.778],"6_ANTHROPIC":[44.688,45.556,5.0,5.556],"3_FASTWAM":[40.938,50.556,10.0,10.0],"2_NVIDIA":[56.875,55.0,16.562,15.556],"1_PI":[43.75,64.444,36.25,35.556]}};
+const POS=[[59.6,37.69],[63.66,30.96],[46.43,28.72],[50.34,27.34],[40.71,26.59],[47.14,25.98],[42.0,25.61]];   // tag anchor per place: x, y in % of the frame width
+let sceneK='',sceneN=0;
+function scene(l,ids){const k=l+ids;if(k===sceneK)return;sceneK=k;const n=++sceneN,im=[];
+  const add=(src,cls,css)=>{const i=new Image();i.alt='';i.className=cls;i.style.cssText=css;i.src=src;im.push(i)};
+  add(`scene/${l}.jpg?v=1225d`,'plate','');
+  for(let j=ids.length;j--;){const b=LY[l][(j+1)+'_'+ids[j]];add(`scene/${l}/${j+1}_${ids[j]}.webp?v=1225d`,'','left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%')}   // far to near
+  Promise.all(im.map(i=>i.decode().catch(()=>{}))).then(()=>{if(n!==sceneN)return;$('scene').replaceChildren(...im);tags(ids)})}
 function tags(O){const P=[],box=$('tags');box.innerHTML='';
   O.forEach((id,j)=>{const m=M.find(o=>o.id===id);if(!m||!POS[j])return;const t={r:j+1,x:POS[j][0],y:POS[j][1]},d=t.r===1?2.3:t.r===2?2.0:1.6;let h=t.r===1?3.2:t.r===2?2.6:1.6;
     for(;h<14;h+=.35){const cy=t.y-h;if(t.x>53.5&&cy<12)continue;if(P.every(p=>Math.hypot(p.x-t.x,p.y-cy)>(p.d+d)/2+.35))break}
@@ -252,37 +273,40 @@ function tags(O){const P=[],box=$('tags');box.innerHTML='';
     e.querySelector('b').onclick=()=>open_(M.indexOf(m));box.appendChild(e)})}
 const tip=(id,on)=>{const e=document.querySelector(`.tag[data-id="${id}"]`);if(e)e.classList.toggle('on',on)};
 function draw(){
-  const av=si<0,s=av?null:S[si],bk=(ei<0||isFT()?'all':E[ei].k)+'/'+(av?'avg':s.k),es=esel(),N=ntasks(es);   // 12-20: the board's own clip
-  if(bk!==curK){curK=bk;showBg(bk)}
+  const av=si<0,s=av?null:S[si],es=esel(),N=ntasks(es);flt();
   document.querySelectorAll('.ses').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===si));
-  document.querySelectorAll('.emb').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===ei));
-  st.classList.toggle('part',!CLIPS[bk]);st.classList.toggle('ftb',isFT());   // dim the cover only where a board has no clip of its own
+  document.querySelectorAll('.emb').forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-selected',i===ei);b.disabled=i!==FT&&!hasE(i)});
+  st.classList.toggle('ftb',isFT());
   $('hname').textContent=av?'AVERAGE':s.n;
-  $('hsub').textContent=isFT()?`${NFT} tasks`:(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(isFT()?'':av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
+  $('hsub').textContent=isFT()?`${NFT} tasks`:(BD?BD.v+'\n':'')+(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(isFT()?'':av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
   /* 12-19 (user): rank on SR first, score breaks ties */
-  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[0]-a.x[0]||b.x[1]-a.x[1]||a.i-b.i);
+  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)&&(isFT()||pass(o.m))).sort((a,b)=>b.x[0]-a.x[0]||b.x[1]-a.x[1]||a.i-b.i);
+  scene(av?'offline':s.k,isFT()?[]:L.slice(0,7).map(o=>o.m.id));
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
   $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sc">${x[1].toFixed(2)}</div><div class="v">${x[0].toFixed(2)}</div>`:stat(x)}</div>`}).join('');
 }
-function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
+function open_(mi){const m=M[mi];$('mk').hidden=!!m.cua;$('mk').onclick=()=>poster(m);$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
   if(m.cua){const T=m.cua.filter(t=>esel().includes(t.k)),mean=(i,j)=>T.reduce((a,t)=>a+t.r[i][j],0)/T.length;
     $('cname').textContent=m.n;$('cfam').textContent=m.f;
     $('cemb').textContent=`${T.map(t=>t.n).join(' + ')} · preliminary, 6–7 episodes per mode`;
     $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,0).toFixed(2)}%</b><i>Score ${mean(i,1).toFixed(2)}</i></div>`).join('');
     st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus();return}
-  $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
+  $('cname').textContent=m.n;$('cfam').textContent=[ORG[m.id],TY(m),HN(m)].filter(Boolean).join(' · ');$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
   $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[0].toFixed(2)+'%':'—'}</b><i>${done(x)?'Score '+x[1].toFixed(2):!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
   st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
 const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
 $('embs').onclick=ev=>{const b=ev.target.closest('.emb');if(b){ei=+b.dataset.i;drawn=false;draw()}};
+$('fp').onclick=()=>poster(M[+document.querySelector('#rows .row').dataset.m]);
+for(const id of ['fh','fpol'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const {k,o}=b.dataset;pick(k,o);if(isFT())ei=-1;refilter()};
 $('rows').onmouseover=ev=>{const r=ev.target.closest('.row');document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));if(r)tip(M[+r.dataset.m].id,true)};
 $('rows').onmouseleave=()=>document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));
 $('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
 $('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
 $('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
 M.forEach(m=>{if(m.g===false)return;const p=new Image();p.src='garage/'+m.id+'.jpg?v=1213b'});
-const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');draw();if(q.has('m'))open_(+q.get('m'));
-</script><script async src="/js/visits.js?v=1"></script>
+const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');for(const k of ['harness','policy'])if(q.get(k)){const b=FL.find(b=>b.k===k&&b.o.toLowerCase()===q.get(k).toLowerCase());if(b)pick(k,b.o)}   // ?policy=RUA, ?harness=rpent
+refilter();if(q.has('m'))open_(+q.get('m'));
+</script><script src="poster.js?v=1225d"></script><script async src="/js/visits.js?v=1"></script>
 </body></html>
