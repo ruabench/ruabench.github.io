@@ -52,18 +52,19 @@ D.innerHTML=`<div class="pg"><img class="pv" alt="Poster preview"><div class="pc
 <label>SYSTEM<select data-k="m"></select></label><label>TIMING<select data-k="s"></select></label><label>EMBODIMENT<select data-k="e"></select></label><label>LEADERBOARD<select data-k="r"></select></label>
 <button class="dl">Download</button><button class="cl">Close</button></div></div>`;document.body.append(D);
 const q=s=>D.querySelector(s),sel=k=>q(`select[data-k="${k}"]`);let url='',job=0;
+const RL=()=>BD&&!FL.includes(BD)?[...FL,BD]:FL;   // plus the ticked mix the table is showing: ranked as ticked, no name on the poster (user, 12-26)
 const has=(m,e)=>(e<0?E:[E[e]]).every(x=>S.every((_,s)=>done(m.r[x.k][s])));
 function form(){const o=(v,t,c,off)=>`<option value="${v}"${c?' selected':''}${off?' disabled':''}>${t}</option>`;
   sel('m').innerHTML=sys().map(m=>o(M.indexOf(m),m.n,m===P.m)).join('');
   sel('s').innerHTML=[3,2,1,0,-1].map(i=>o(i,i<0?'AVERAGE':S[i].n,i===P.s)).join('');
   sel('e').innerHTML=[-1,...E.keys()].map(i=>o(i,i<0?`ALL ${NT} TASKS`:E[i].s,i===P.e,!has(P.m,i))).join('');
-  sel('r').innerHTML=o(-1,'All systems',!P.r)+FL.map((b,i)=>b.ms.includes(P.m)&&(b.ms.length>1||b===P.r)?o(i,b.v,b===P.r):'').join('')}
+  sel('r').innerHTML=o(-1,'All systems',!P.r)+RL().map((b,i)=>b.ms.includes(P.m)&&(b.ms.length>1||b===P.r)?o(i,b.v||'Selected',b===P.r):'').join('')}
 async function show(){if(!has(P.m,P.e))P.e=[-1,...E.keys()].find(i=>has(P.m,i));form();const n=++job,c=document.createElement('canvas');q('.dl').disabled=true;
   try{const R=await paint(c);if(!R||n!==job)return;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));if(n!==job)return;
     if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);q('.pv').src=url;q('.pv').alt=`P${R.p} ${P.m.n} ${R.x[0].toFixed(2)}% ${R.x[1].toFixed(2)}`;
     q('.dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=`RUABench_P${R.p}_${P.m.n.replace(/[^\wπ.-]+/g,'-')}_${(P.s<0?'average':S[P.s].n.toLowerCase())}.jpg`;document.body.append(a);a.click();a.remove()};q('.dl').disabled=false}
   catch(e){console.error('poster',e)}}
-D.onchange=ev=>{const k=ev.target.dataset.k,v=ev.target.value;if(k==='m'){P.m=M[+v];if(P.r&&!P.r.ms.includes(P.m))P.r=null}else if(k==='r')P.r=FL[+v]||null;else P[k]=+v;show()};
+D.onchange=ev=>{const k=ev.target.dataset.k,v=ev.target.value;if(k==='m'){P.m=M[+v];if(P.r&&!P.r.ms.includes(P.m))P.r=null}else if(k==='r')P.r=RL()[+v]||null;else P[k]=+v;show()};
 q('.cl').onclick=()=>D.close();D.onclick=ev=>{if(ev.target===D)D.close()};D.addEventListener('keydown',ev=>{if(ev.key==='Escape')ev.stopPropagation()});
 window.poster=m=>{P.s=si;P.e=isFT()?-1:ei;P.r=BD&&BD.ms.includes(m)&&BD.ms.length>1?BD:null;P.m=m;D.showModal();show()};
 })();

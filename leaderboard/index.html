@@ -53,6 +53,8 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .nav4 .mn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:2cqw;height:2.7cqw;padding:0 .8cqw;border-radius:.25cqw;color:#fff;white-space:nowrap}
 .nav4 .mn button b{font-weight:900;font-style:italic;font-size:1.08cqw;letter-spacing:.02em;color:inherit}.nav4 .mn button span{font-weight:600;font-size:.8cqw;letter-spacing:.04em;color:inherit}
 .nav4 .mn button:hover{background:#24242f}.nav4 .mn button[aria-selected=true]{background:#e10600;color:#fff}.nav4 .mn button:disabled{opacity:.35;cursor:not-allowed;background:none}
+#fpol button{justify-content:flex-start;gap:.7cqw}#fpol i{flex:none;width:1.1cqw;height:1.1cqw;box-sizing:border-box;border:.12cqw solid #8a8a99;border-radius:.2cqw;display:grid;place-items:center}
+#fpol [aria-selected=true] i{border-color:#fff;background:#fff}#fpol [aria-selected=true] i::after{content:"";width:.28cqw;height:.55cqw;border:solid #e10600;border-width:0 .17cqw .17cqw 0;transform:translateY(-.06cqw) rotate(45deg)}
 .nav4 .mn .emb.ft{margin:0;border:0}.nav4 .mn .emb.ft b{color:#7fd8ff}.nav4 .mn .emb.ft[aria-selected=true] b{color:#fff}
 .fp:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .fp{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:1.65cqw;bottom:1.8cqw;z-index:3;display:grid;place-items:center;height:3.9cqw;padding:0 1.9cqw;background:#e10600;color:#fff;font-weight:900;font-style:italic;font-size:1.5cqw;letter-spacing:.03em;transition:opacity .3s}.fp:hover{background:#ff1a12}
@@ -116,7 +118,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 <div class="dd" id="dt" style="width:14cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>TIMING</i><b></b></button><div class="sessions mn" role="tablist" aria-label="Timing" id="ses"></div></div>
 <div class="dd" id="de" style="width:15.2cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>EMBODIMENT</i><b></b></button><div class="embs mn" role="tablist" aria-label="Embodiment" id="embs"></div></div>
 <div class="dd" id="dh" style="width:9.6cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>HARNESS</i><b></b></button><div class="mn" role="tablist" aria-label="Harness" id="fh"></div></div>
-<div class="dd" id="dp" style="width:8cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>POLICY</i><b></b></button><div class="mn" role="tablist" aria-label="Policy" id="fpol"></div></div>
+<div class="dd" id="dp" style="width:11.4cqw"><button class="db" aria-haspopup="listbox" aria-expanded="false"><i>POLICY</i><b></b></button><div class="mn" role="listbox" aria-multiselectable="true" aria-label="Policy" id="fpol"></div></div>
 </nav>
 <button class="fp" id="fp">CREATE POSTER</button>
 <div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hsub"></small></div>
@@ -236,18 +238,24 @@ const HN=m=>m.h||(TY(m)==='RUA'?'RPent':'');   // paper 5.1: every agent runs in
 const ORG={OPENAI63:'OpenAI',OPENAI:'OpenAI',ANTHROPIC:'Anthropic',MINIMAX:'MiniMax',QWEN:'Alibaba',GLM:'Z.ai',DEEPSEEK:'DeepSeek',PI:'Physical Intelligence',NVIDIA:'NVIDIA',FASTWAM:'Tsinghua'};
 const PM=M.filter(m=>!m.cua),FL=[['policy','RUA',TY],['policy','WAM',TY],['policy','VLA',TY],...[...new Set(M.filter(m=>!m.cua).map(HN).filter(Boolean))].map(h=>['harness',h,HN])].map(([k,o,f])=>({k,o,v:o,ms:PM.filter(m=>f(m)===o)}));
 const PK={harness:null,policy:null};let BD=null;   // BD = the systems on show (null = all)
-function pick(k,o){PK[k]=FL.find(b=>b.k===k&&b.o===o)||null;const x=k==='policy'?'harness':'policy',I=()=>PK.policy.ms.filter(m=>PK.harness.ms.includes(m));
-  if(PK.policy&&PK.harness&&!I().length)PK[x]=null;      // the two exclude each other: the last click wins
-  const p=PK.policy,h=PK.harness;BD=p&&h?(I().length===p.ms.length?p:{k:'both',v:p.v+' · '+h.v,ms:I()}):p||h}
+/* 12-26 (user: VLA and WAM together, POLICY is multi-select): tick any of the three; none or all three = ALL */
+const POL=['RUA','VLA','WAM'],PS=new Set(),fl=(k,o)=>FL.find(b=>b.k===k&&b.o===o)||null;
+function pick(k,o){if(k==='harness')PK.harness=fl(k,o);else if(!o)PS.clear();else if(!PS.delete(o))PS.add(o);
+  if(PS.size===POL.length)PS.clear();
+  const h=PK.harness,out=h?[...PS].filter(x=>!fl('policy',x).ms.some(m=>h.ms.includes(m))):[];   // ticked, but nobody there uses this harness
+  if(out.length){if(k==='policy')PK.harness=null;else out.forEach(x=>PS.delete(x))}      // the two exclude each other: the last click wins
+  const T=POL.filter(x=>PS.has(x)).map(x=>fl('policy',x));   // several ticked: no name for the mix anywhere (user, 12-26), the button only counts them
+  const p=PK.policy=T.length>1?{k:'policy',o:T.length+' SELECTED',v:'',ms:PM.filter(m=>T.some(b=>b.ms.includes(m)))}:T[0]||null,H=PK.harness;
+  if(p&&H){const ms=p.ms.filter(m=>H.ms.includes(m));BD=ms.length===p.ms.length?p:{k:'both',v:[p.v,H.v].filter(Boolean).join(' · '),ms}}else BD=p||H}
 const pass=m=>!BD||BD.ms.includes(m);
 const full=(m,e)=>(e<0?E:[E[e]]).every(x=>S.every((_,s)=>done(m.r[x.k][s])));        // has every task of that board
 const hasE=e=>PM.some(m=>pass(m)&&full(m,e)),TABS=[-1,...E.keys()];
-function flt(){for(const [id,k,L] of [['fh','harness',[['','ALL'],...FL.filter(b=>b.k==='harness').map(b=>[b.o,b.o])]],['fpol','policy',[['','ALL'],['RUA','RUA'],['WAM','WAM'],['VLA','VLA']]]])
-  $(id).innerHTML=L.map(([o,t])=>`<button role="tab" data-k="${k}" data-o="${o}" aria-selected="${(PK[k]?.o||'')===o}"><b>${t}</b></button>`).join('');
+function flt(){$('fh').innerHTML=[['','ALL'],...FL.filter(b=>b.k==='harness').map(b=>[b.o,b.o])].map(([o,t])=>`<button role="tab" data-k="harness" data-o="${o}" aria-selected="${(PK.harness?.o||'')===o}"><b>${t}</b></button>`).join('');
+  $('fpol').innerHTML=['',...POL].map(o=>`<button role="option" data-k="policy" data-o="${o}" aria-selected="${o?PS.has(o):!PS.size}"><i></i><b>${o||'ALL'}</b></button>`).join('');
   for(const [id,t] of [['dt',si<0?'AVERAGE':S[si].n],['de',isFT()?'TEST':ei<0?'ALL':E[ei].s],['dh',PK.harness?PK.harness.o:'ALL'],['dp',PK.policy?PK.policy.o:'ALL']])$(id).querySelector('.db b').textContent=t}
-/* the drop-downs: one open at a time; a choice, a click elsewhere or Escape closes it */
+/* the drop-downs: one open at a time; a choice, a click elsewhere or Escape closes it (POLICY stays open: several can be ticked) */
 const DD=[...document.querySelectorAll('.dd')],drop=d=>DD.forEach(x=>{const on=x===d;x.classList.toggle('open',on);x.firstElementChild.setAttribute('aria-expanded',on)});
-DD.forEach(d=>d.addEventListener('click',ev=>{if(ev.target.closest('.db'))drop(d.classList.contains('open')?null:d);else if(ev.target.closest('button')){drop(null);d.firstElementChild.focus()}}));
+DD.forEach(d=>d.addEventListener('click',ev=>{if(ev.target.closest('.db'))drop(d.classList.contains('open')?null:d);else if(d.id!=='dp'&&ev.target.closest('button')){drop(null);d.firstElementChild.focus()}}));
 addEventListener('pointerdown',ev=>{if(!ev.target.closest('.dd'))drop(null)});
 addEventListener('keydown',ev=>{const d=DD.find(x=>x.classList.contains('open'));if(!d)return;if(ev.key==='Escape'){drop(null);d.firstElementChild.focus()}
   else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const L=[...d.querySelectorAll('.mn button:not(:disabled)')],i=L.indexOf(document.activeElement);L[(i+(ev.key==='ArrowDown'?1:i<0?0:-1)+L.length)%L.length].focus()}});
@@ -281,7 +289,7 @@ function draw(){
   document.querySelectorAll('.emb').forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-selected',i===ei);b.disabled=i!==FT&&!hasE(i)});
   st.classList.toggle('ftb',isFT());
   $('hname').textContent=av?'AVERAGE':s.n;
-  $('hsub').textContent=isFT()?`${NFT} tasks`:(BD?BD.v+'\n':'')+(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(isFT()?'':av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
+  $('hsub').textContent=isFT()?`${NFT} tasks`:(BD&&BD.v?BD.v+'\n':'')+(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(isFT()?'':av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
   /* 12-19 (user): rank on SR first, score breaks ties */
   const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)&&(isFT()||pass(o.m))).sort((a,b)=>b.x[0]-a.x[0]||b.x[1]-a.x[1]||a.i-b.i);
   hill(isFT()?[]:L);
@@ -302,14 +310,14 @@ const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidd
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
 $('embs').onclick=ev=>{const b=ev.target.closest('.emb');if(b){ei=+b.dataset.i;drawn=false;draw()}};
 $('fp').onclick=()=>poster(M[+document.querySelector('#rows .row').dataset.m]);
-for(const id of ['fh','fpol'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const {k,o}=b.dataset;pick(k,o);if(isFT())ei=-1;refilter()};
+for(const id of ['fh','fpol'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const {k,o}=b.dataset;pick(k,o);if(isFT())ei=-1;refilter();if(k==='policy')$('fpol').querySelector(`[data-o="${o}"]`).focus()};
 $('rows').onmouseover=ev=>{const r=ev.target.closest('.row');document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));if(r)tip(M[+r.dataset.m].id,true)};
 $('rows').onmouseleave=()=>document.querySelectorAll('.tag.on').forEach(e=>e.classList.remove('on'));
 $('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
 $('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
 $('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
 M.forEach(m=>{if(m.g===false)return;const p=new Image();p.src='garage/'+m.id+'.jpg?v=1213b'});
-const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');for(const k of ['harness','policy'])if(q.get(k)){const b=FL.find(b=>b.k===k&&b.o.toLowerCase()===q.get(k).toLowerCase());if(b)pick(k,b.o)}   // ?policy=RUA, ?harness=rpent
+const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');for(const k of ['harness','policy'])for(const o of new Set((q.get(k)||'').toLowerCase().split(','))){const b=FL.find(b=>b.k===k&&b.o.toLowerCase()===o);if(b)pick(k,b.o)}   // ?policy=vla,wam  ?harness=rpent
 refilter();if(q.has('m'))open_(+q.get('m'));
-</script><script src="poster.js?v=1225r"></script><script async src="/js/visits.js?v=1"></script>
+</script><script src="poster.js?v=1226a"></script><script async src="/js/visits.js?v=1"></script>
 </body></html>
