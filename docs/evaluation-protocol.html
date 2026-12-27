@@ -401,10 +401,15 @@ LAYOUT=runs/capture/eval_layout.json
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
 <p>Check that <code>runs/capture/result.json</code> reports <code>outcome</code> as <code>layout_captured</code>, that <code>runs/replay/result.json</code> has <code>valid</code> set to <code>true</code> and that both reports have the same <code>layout_id</code>. For an initial state mismatch, inspect <code>runs/replay/differences.json</code>. This check runs only five physics steps. An unfinished task can report <code>outcome</code> as <code>failure</code> even when the layout checks pass. Use <code>--suite DIR</code> for a local suite directory with an existing manifest.</p>
 <h3 id="reference-layouts">Test on reference layouts</h3>
-<p>Reference layouts are now available from <a href="https://huggingface.co/datasets/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> on Hugging Face. Use them to test different models from the same initial state. <a href="submission.html#submission-checklist">Official evaluations</a> use non-public layouts.</p>
-<p>The commands below use the layout saved in the previous step. To use a reference layout, set <code>LAYOUT</code> to the local path of a single downloaded layout file. To compare offline and online tiers, pass the same file to <code>--layout</code> and write the results to separate directories. Use <code>ws://</code> for online tiers.</p>
+<p>Reference layouts are now available from <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/layouts" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> on Hugging Face. Use them to test different models from the same initial state. <a href="submission.html#submission-checklist">Official evaluations</a> use non-public layouts.</p>
+<p>After you <a href="installation.html#download-reference-layouts">download the reference layouts</a>, replay the first <code>C-TR-01</code> warehouse layout for the Panda gripper. This five-step check verifies the initial state.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Replay a reference layout</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>LAYOUT=./layouts/panda_gripper/layouts/C-TR-<span class="tok-number">01</span>/warehouse/<span class="tok-number">0</span>.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay-reference</code></pre></div>
+<p>To compare the offline and medium tiers, pass the same file to <code>--layout</code> and save each run in a separate directory. To use your own layout, set <code>LAYOUT</code> to <code>runs/capture/eval_layout.json</code>.</p>
 <div class="codebox"><div class="codebar"><span>Bash · Optional offline vs. online comparison on one layout</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+<pre tabindex="0"><code>LAYOUT=./layouts/panda_gripper/layouts/C-TR-<span class="tok-number">01</span>/warehouse/<span class="tok-number">0</span>.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline \
   <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-offline
 
@@ -412,11 +417,16 @@ LAYOUT=runs/capture/eval_layout.json
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> medium \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-medium</code></pre></div>
 <h2 id="leaderboard-evaluate-a-pinned-suite"><a aria-hidden="true" class="anchor" href="#leaderboard-evaluate-a-pinned-suite">#</a>Full Suite Evaluation</h2>
-<p>To run a suite of fixed layouts, specify a local directory with <code>--suite DIR</code>, for example <code>--suite ./my-layouts</code>. Include <code>version.json</code>, <code>embodiments/&lt;embodiment&gt;/manifest.json</code> and the layout files listed relative to each manifest.</p>
+<p>Pass the directory containing <code>version.json</code> to <code>--suite</code>. The <a href="installation.html#download-reference-layouts">download script</a> creates <code>./layouts</code>. For <code>--embodiment panda_gripper</code>, the evaluator reads <code>./layouts/panda_gripper/manifest.json</code>.</p>
+<p>Use <code>--dry-run</code> to preview the RPent commands for the Panda gripper without starting the simulator.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Preview the Panda suite</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval agent rpent \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--output</span> runs/rpent-panda <span class="tok-option">--dry-run</span></code></pre></div>
 <p>Run a full four-tier suite from the repository root with a running policy endpoint (mock endpoints are rejected for suite runs):</p>
 <div class="codebox"><div class="codebar"><span>Bash · Evaluate all four tiers</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> ./my-layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span> \
   <span class="tok-option">--speeds</span> offline,low,medium,realtime \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \

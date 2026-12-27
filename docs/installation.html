@@ -362,7 +362,7 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Install &amp; download</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">Get the source</a></li><li class="lvl2"><a href="#installation-simulator">Install the simulator in one command</a></li><li class="lvl2"><a href="#installation-native">Check the C++ extensions</a></li><li class="lvl3"><a href="#installation-rebuild">Rebuild the extensions</a></li><li class="lvl2"><a href="#installation-download-the-assets">Download scene assets</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Install &amp; download</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">Get the source</a></li><li class="lvl2"><a href="#installation-simulator">Install the simulator in one command</a></li><li class="lvl2"><a href="#installation-native">Check the C++ extensions</a></li><li class="lvl3"><a href="#installation-rebuild">Rebuild the extensions</a></li><li class="lvl2"><a href="#installation-download-the-assets">Download scene assets</a></li><li class="lvl2"><a href="#download-reference-layouts">Download reference layouts</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Install &amp; download</h1>
@@ -406,6 +406,11 @@ PY</code></pre></div>
 <p>From the repository root, run the following command to download the files to <code>assets/</code>. If the assets already exist on a shared disk, skip the download and set <code>export RUABENCH_USD_ASSETS=/path/to/assets</code>.</p>
 <div class="codebox" id="installation-verify-the-installation"><div class="codebar"><span>Bash · download scene assets</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
+<h2 id="download-reference-layouts"><a aria-hidden="true" class="anchor" href="#download-reference-layouts">#</a>Download reference layouts</h2>
+<p>To test models from the same initial state, run this command from the repository root. It saves the reference layouts for all four robot embodiments in <code>./layouts</code>.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Download from Hugging Face</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">bash</span> scripts/download_layouts.sh</code></pre></div>
+<p>To use a mirror, run <code>bash scripts/download_layouts.sh --use-mirror</code> instead.</p>
 </article>
       <nav class="pagination">
 <a href="usage.html" rel="prev"><span>‹ Prev</span><strong>Usage Overview</strong></a><a href="policy-integration.html" rel="next"><span>Next ›</span><strong>Policy Integration</strong></a>      </nav>

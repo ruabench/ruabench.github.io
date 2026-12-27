@@ -362,19 +362,26 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Parallel Environments</a></li><li class="lvl2"><a href="#parallel-prewarm">First-run and parallel prewarm</a></li><li class="lvl2"><a href="#parallel-launch">Launch parallel workers</a></li><li class="lvl2"><a href="#parallel-environment-count">Concurrency and hardware guidelines</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Parallel Environments</a></li><li class="lvl2"><a href="#parallel-launch">Evaluate a task in one scene</a></li><li class="lvl2"><a href="#parallel-prewarm">First-run and parallel prewarm</a></li><li class="lvl2"><a href="#parallel-environment-count">Concurrency and hardware guidelines</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers >
       <h1>Parallel Environments</h1>
 <div class="markdown guide-body">
-<p>RUABench can run multiple independent Isaac Sim workers on one GPU, each with its own clock, caches and output directory. Sustainable real-time concurrency depends on GPU memory (24 GB vs 48 GB differs noticeably), task physics load and whether the cuRobo motion planner is enabled. Formal results use one environment per GPU; verify a clean single-worker run before prewarming caches and scaling up concurrency.</p>
-<p><strong>All environments running concurrently on one GPU must use the same speed.</strong> The available speeds are <code>offline</code>, <code>0.125x</code>, <code>0.25x</code> and <code>1x</code>.</p>
+<p>To test multiple environments on one GPU, run one simulation process per terminal. Use the same timing tier and a separate output directory for each process. Official evaluations use one environment per GPU by default.</p>
+<h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>Evaluate a task in one scene</h2>
+<p><a href="installation.html#download-reference-layouts">Download the reference layouts</a> and start the local π₀.₅ server. Set <code>PI05_CHECKPOINT_ID</code> to the ID of the checkpoint loaded by the server, then run this command from the repository root.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Real-time suite evaluation</span><button class="copy" type="button">Copy</button></div>
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere" tabindex="0"><code style="overflow-wrap: anywhere">ruabench eval vla pi05 <span class="tok-option">--suite</span> ./layouts \
+  <span class="tok-option">--tasks</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse \
+  <span class="tok-option">--speeds</span> realtime <span class="tok-option">--checkpoint</span> <span class="tok-string">"$PI05_CHECKPOINT_ID"</span> \
+  <span class="tok-option">--output</span> runs/ct01</code></pre></div>
+<p>This command evaluates all five <code>C-TR-01</code> reference layouts in the <code>warehouse</code> scene one at a time and saves the results to <code>runs/ct01</code>.</p>
 <h2 id="parallel-prewarm"><a aria-hidden="true" class="anchor" href="#parallel-prewarm">#</a>First-run and parallel prewarm</h2>
-<p>Every episode automatically performs physics settling and an initial renderer warmup frame before the evaluation clock starts (excluded from wall-clock timing). However, <strong>on a fresh host or with an empty cache</strong>, Isaac Sim must compile shaders and cuRobo must compile CUDA kernels on the spot, which can take several minutes. Launching multiple workers cold at the same time often causes cache lock contention or startup timeouts.</p>
-<p>Prewarm caches in two steps before starting parallel workers:</p>
+<p>On a fresh machine, run one episode on its own first so Isaac Sim can compile its shaders.</p>
+<details class="setup-notes"><summary>Prewarm and configure separate caches</summary>
 <ol>
 <li><strong>Run one short single-worker warmup</strong> in the target mode (such as <code>realtime</code>) into a seed cache directory; if the task uses cuRobo, also pass <code>--planner-cache</code> to warm planner kernels.</li>
-<li><strong>Clone one writable copy per worker</strong> (<code>kit_0</code>, <code>kit_1</code>, …) and pass each worker its own <code>--kit-cache</code>. <strong>Never share one writable Kit cache directory across concurrent workers.</strong></li>
+<li><strong>Clone one writable copy per worker</strong> (<code>kit_0</code>, <code>kit_1</code>, …) and set <code>RUABENCH_KIT_CACHE</code> in each terminal. Run <code>export RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_0</code> in the first and <code>export RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_1</code> in the second. <strong>Never share one writable Kit cache directory across concurrent workers.</strong></li>
 </ol>
 <div class="codebox"><div class="codebar"><span>Bash · Prewarm and clone caches</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-comment"># 1) Warm shader caches with a short single-worker run (no spaces in cache paths)</span>
@@ -383,40 +390,13 @@ RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_seed \
   <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--gpu-id</span> <span class="tok-number">0</span> <span class="tok-option">--output</span> /tmp/ruabench_prewarm
 
 <span class="tok-comment"># 2) Clone an isolated cache copy per worker (example for 2 workers)</span>
-for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
-  rm <span class="tok-option">-rf</span> ~/.cache/ruabench/kit_$i
-  cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed ~/.cache/ruabench/kit_$i
-done</code></pre></div>
-<p><strong>Optional read-only snapshot</strong>: if you prefer not to copy directories manually and leave <code>RUABENCH_KIT_CACHE</code> / <code>--kit-cache</code> unset, you can set <code>cache_snapshot: /path/to/warmed_renderer_cache</code> (for example <code>renderer/runtime/cache</code> from a warmed run or <code>kit_seed/renderer</code>) in a custom rendering YAML passed via <code>--rendering-config</code>. Each run clones the snapshot into its own runtime directory without modifying the source.</p>
-<h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>Launch parallel workers</h2>
-<p>Launch parallel workers through the suite runner using <code>--shard</code> and <code>--shards</code>. For online concurrency, prefer the same-port <code>ws://</code> endpoint to cut image-encoding overhead:</p>
-<div class="table-wrap"><table class="data"><thead><tr><th>Option / Env var</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>Zero-based worker index and total worker count; trials are split deterministically</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>Physical GPU index used for rendering; workers can share one GPU</td></tr><tr><td><code>--kit-cache</code></td><td>shared</td><td>Per-worker Kit shader cache directory (sets <code>RUABENCH_KIT_CACHE</code>); isolate per worker when sharing a GPU</td></tr><tr><td><code>--planner-cache</code></td><td>per run</td><td>ASCII directory for cuRobo/Warp kernel caches; warm once and reuse across runs</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>PhysX, render and OpenMP thread cap per worker; raise for heavy physics tasks</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>temp dir</td><td>Texture cache path (no spaces); point it at a fast local SSD or <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>Frame-ring directory; redirect to a fast local disk when <code>/dev/shm</code> has less than 8 GiB free</td></tr></tbody></table></div>
-<p>Example: launch two real-time workers on GPU 0 using the prewarmed cache copies, pinned to disjoint physical CPU cores on the same NUMA node (4 cores per worker suffice for light tasks; allocate 8–12 cores and raise <code>--cpu-threads</code> for heavy physics tasks):</p>
-<div class="codebox"><div class="codebar"><span>Bash · Parallel evaluation on one GPU</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>speed=realtime
-layouts=./my-layouts
-checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span>
-for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
-  taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
-  <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-    <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> \
-    <span class="tok-option">--embodiment</span> panda_gripper \
-    <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> \
-    <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
-    <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
-    <span class="tok-option">--gpu</span> <span class="tok-number">0</span> <span class="tok-option">--shard</span> $i <span class="tok-option">--shards</span> <span class="tok-number">2</span> \
-    <span class="tok-option">--kit-cache</span> ~/.cache/ruabench/kit_$i \
-    <span class="tok-option">--cpu-threads</span> <span class="tok-number">8</span> \
-    <span class="tok-option">--output</span> runs/pi05_eval &amp;
-done
-wait
-
-<span class="tok-comment"># Merge summaries once all shards finish</span>
-<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> <span class="tok-option">--embodiment</span> panda_gripper \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
-  <span class="tok-option">--output</span> runs/pi05_eval <span class="tok-option">--summary</span></code></pre></div>
-<p>Run a separate batch for each speed. Each worker processes its <code>--speeds</code> list independently, so specify only one speed per batch and use <code>wait</code> to ensure all workers have finished before changing <code>speed</code> and rerunning the loop.</p>
+cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruabench/kit_0
+cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruabench/kit_1</code></pre></div>
+<p><strong>Optional read-only snapshot</strong>: if you prefer not to copy directories manually and leave <code>RUABENCH_KIT_CACHE</code> unset, you can set <code>cache_snapshot: /path/to/warmed_renderer_cache</code> (for example <code>renderer/runtime/cache</code> from a warmed run or <code>kit_seed/renderer</code>) in a custom rendering YAML passed via <code>--rendering-config</code>. Each run clones the snapshot into its own runtime directory without modifying the source.</p>
+</details>
+<details class="setup-notes"><summary>Suite options and environment variables</summary>
+<div class="table-wrap"><table class="data"><thead><tr><th>Option / Env var</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--suite</code></td><td>Required</td><td>Layout directory containing <code>version.json</code>.</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>GPU used for rendering.</td></tr><tr><td><code>RUABENCH_KIT_CACHE</code></td><td>Unset</td><td>Use a separate Kit cache directory for each process.</td></tr><tr><td><code>--planner-cache</code></td><td>per run</td><td>ASCII directory for cuRobo/Warp kernel caches; warm once and reuse across runs</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>CPU thread limit per process.</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>temp dir</td><td>Texture cache path (no spaces); point it at a fast local SSD or <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>Frame-ring directory; redirect to a fast local disk when <code>/dev/shm</code> has less than 8 GiB free</td></tr></tbody></table></div>
+</details>
 <h2 id="parallel-environment-count"><a aria-hidden="true" class="anchor" href="#parallel-environment-count">#</a>Concurrency and hardware guidelines</h2>
 <div class="table-wrap"><table class="data"><thead><tr><th>Hardware / workload</th><th>Suggested workers</th><th>Notes</th></tr></thead><tbody><tr><td>RTX 4090 (24 GB)</td><td>1–2 / GPU</td><td>Start at 1–2 workers for heavy single-arm or dual-arm tasks to keep VRAM and camera frames within budget.</td></tr><tr><td>RTX 4090 (48 GB)</td><td>Up to 4 / GPU</td><td>Single-arm and most dual-arm tasks sustain 4 workers when given isolated prewarmed caches and enough physical CPU cores.</td></tr><tr><td>Dual-arm dexterous + cuRobo</td><td>Fewer workers or split GPUs</td><td>cuRobo competes with camera rendering on one GPU; use <code>--device-config</code> to place <code>model</code> on a separate GPU (see <a href="configuration.html#offline-and-realtime-settings">device splitting</a>).</td></tr></tbody></table></div>
 <ul>

@@ -503,7 +503,7 @@ arms:
 <tr><th scope="row"><code>--difficulty custom</code> · <code>--time-scale</code></th><td data-label="用法">自定义仿真倍率，仅用于本地诊断；正式对比请使用四档官方模式。</td></tr>
 </tbody></table></div></details>
 <details class="setup-notes command-options" data-jump="" id="cli-suite"><summary>固定套件 · eval --suite</summary><div class="table-wrap" tabindex="0"><table aria-label="固定套件 · eval --suite" class="data guide-table flag-table"><thead><tr><th scope="col">参数</th><th scope="col">用法</th></tr></thead><tbody>
-<tr><th scope="row"><code>--suite DIR</code></th><td data-label="用法">目录中应包含 <code>version.json</code>、<code>embodiments/&lt;embodiment&gt;/manifest.json</code> 和清单中列出的布局文件。文件路径相对于清单所在的目录。</td></tr>
+<tr><th scope="row"><code>--suite DIR</code></th><td data-label="用法"><a href="installation.html#download-reference-layouts">下载参考布局</a>后，使用 <code>--suite ./layouts</code>。目录中应包含 <code>version.json</code> 和 <code>&lt;embodiment&gt;/manifest.json</code>。清单内的布局路径相对于清单所在目录。</td></tr>
 <tr><th scope="row"><code>--embodiment</code></th><td data-label="用法">选择本体赛道：<code>panda_gripper</code>、<code>fr3_sharpa</code>、<code>dual_arx5_gripper</code> 或 <code>dual_arx5_sharpa</code>（按所选任务自动推断，否则默认 <code>panda_gripper</code>）。</td></tr>
 <tr><th scope="row"><code>--speeds</code></th><td data-label="用法">逗号分隔时间档位，例如 <code>offline,low,medium,realtime</code>（默认 <code>offline</code>）。</td></tr>
 <tr><th scope="row"><code>--endpoint URL</code> · <code>--port PORT</code> · <code>--checkpoint TAG</code></th><td data-label="用法">指定策略服务地址或端口和权重标识。π₀.₅、GR00T（含 Wave01 版本）及 FastWAM 在运行与汇总套件时均须传入相同的 <code>--checkpoint</code> 标识，权重由服务端加载。</td></tr>

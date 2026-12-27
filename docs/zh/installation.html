@@ -362,7 +362,7 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">安装与下载</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">获取源码</a></li><li class="lvl2"><a href="#installation-simulator">一键安装仿真环境</a></li><li class="lvl2"><a href="#installation-native">检查 C++ 加速扩展</a></li><li class="lvl3"><a href="#installation-rebuild">重新编译扩展</a></li><li class="lvl2"><a href="#installation-download-the-assets">下载场景资产</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">安装与下载</a></li><li class="lvl2"><a href="#installation-prepare-the-runtime">获取源码</a></li><li class="lvl2"><a href="#installation-simulator">一键安装仿真环境</a></li><li class="lvl2"><a href="#installation-native">检查 C++ 加速扩展</a></li><li class="lvl3"><a href="#installation-rebuild">重新编译扩展</a></li><li class="lvl2"><a href="#installation-download-the-assets">下载场景资产</a></li><li class="lvl2"><a href="#download-reference-layouts">下载参考布局</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>安装与下载</h1>
@@ -407,6 +407,11 @@ PY</code></pre></div>
 <div class="codebox" id="installation-verify-the-installation"><div class="codebar"><span>Bash · 下载场景资产</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
 <p>如果共享磁盘上已有下载好的资产，无需重复下载，导出 <code>export RUABENCH_USD_ASSETS=/path/to/assets</code> 即可。</p>
+<h2 id="download-reference-layouts"><a aria-hidden="true" class="anchor" href="#download-reference-layouts">#</a>下载参考布局</h2>
+<p>要让不同模型从相同的初始状态开始测试，请在仓库根目录运行以下命令，将四种机器人本体的参考布局下载到 <code>./layouts</code>。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 从 Hugging Face 下载</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">bash</span> scripts/download_layouts.sh</code></pre></div>
+<p>如需使用镜像，改用 <code>bash scripts/download_layouts.sh --use-mirror</code>。</p>
 </article>
       <nav class="pagination">
 <a href="usage.html" rel="prev"><span>‹ 上一页</span><strong>使用指南概览</strong></a><a href="policy-integration.html" rel="next"><span>下一页 ›</span><strong>策略接入</strong></a>      </nav>

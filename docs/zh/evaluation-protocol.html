@@ -392,19 +392,29 @@ LAYOUT=runs/capture/eval_layout.json
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
 <p>检查 <code>runs/capture/result.json</code> 中的 <code>outcome</code> 是否为 <code>layout_captured</code>，再确认 <code>runs/replay/result.json</code> 中的 <code>valid</code> 为 <code>true</code>，且两份报告的 <code>layout_id</code> 一致。若初始状态校验失败，请查看 <code>runs/replay/differences.json</code>。本例只回放 5 个物理步，任务可能尚未完成，因此即使布局校验通过，<code>outcome</code> 也可能为 <code>failure</code>。若已有包含清单的本地套件目录，可用 <code>--suite DIR</code> 批量评测。</p>
 <h3 id="reference-layouts">使用参考布局自测</h3>
-<p>参考布局已开放。各团队可从 Hugging Face 上的 <a href="https://huggingface.co/datasets/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> 获取参考布局，从相同的初始状态测试模型。<a href="submission.html#submission-checklist">官方评测</a>使用非公开布局。</p>
-<p>下面的命令沿用上一步保存的布局。要改用参考布局，请将 <code>LAYOUT</code> 设为下载到本地的单个布局文件路径。对比离线档与在线档时，用 <code>--layout</code> 指定同一份文件，并将结果写入不同目录。</p>
+<p>参考布局已开放。各团队可从 Hugging Face 上的 <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/layouts" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> 获取参考布局，从相同的初始状态测试模型。<a href="submission.html#submission-checklist">官方评测</a>使用非公开布局。</p>
+<p><a href="installation.html#download-reference-layouts">下载参考布局</a>后，先回放 Panda 夹爪在仓库场景中的第一个 <code>C-TR-01</code> 布局。以下命令只运行 5 个物理步，用于检查初始状态。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 回放参考布局</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code>LAYOUT=./layouts/panda_gripper/layouts/C-TR-<span class="tok-number">01</span>/warehouse/<span class="tok-number">0</span>.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay-reference</code></pre></div>
+<p>对比 <code>offline</code> 和 <code>medium</code> 两个档位时，用 <code>--layout</code> 指定同一份文件，并将结果写入不同目录。若要使用自己保存的布局，将下方的 <code>LAYOUT</code> 改为 <code>runs/capture/eval_layout.json</code>。</p>
 <div class="codebox"><div class="codebar"><span>Bash · 同布局对比离线与在线档</span><button class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+<pre tabindex="0"><code>LAYOUT=./layouts/panda_gripper/layouts/C-TR-<span class="tok-number">01</span>/warehouse/<span class="tok-number">0</span>.json
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-offline
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> medium <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-medium</code></pre></div>
 <h2 id="leaderboard-evaluate-a-pinned-suite"><a aria-hidden="true" class="anchor" href="#leaderboard-evaluate-a-pinned-suite">#</a>完整套件评测</h2>
-<p>要批量评测一组固定布局，可以用 <code>--suite DIR</code> 指定本地目录，例如 <code>--suite ./my-layouts</code>。目录中应包含 <code>version.json</code>、<code>embodiments/&lt;embodiment&gt;/manifest.json</code> 和清单中列出的布局文件。文件路径相对于清单所在的目录。</p>
+<p>将包含 <code>version.json</code> 的目录传给 <code>--suite</code>。<a href="installation.html#download-reference-layouts">下载脚本</a>默认生成 <code>./layouts</code>。选择 <code>--embodiment panda_gripper</code> 时，评测程序会读取 <code>./layouts/panda_gripper/manifest.json</code>。</p>
+<p>下面用 <code>--dry-run</code> 预览 Panda 夹爪的 RPent 评测命令，无需启动仿真。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 预览 Panda 评测命令</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval agent rpent \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--output</span> runs/rpent-panda <span class="tok-option">--dry-run</span></code></pre></div>
 <p>使用 <code>python -m ruabench eval</code> 运行固定套件评测。以 <code>panda_gripper</code> 赛道上的 π₀.₅ 为例，以下命令依次评测四个时间档位并自动打印汇总表：</p>
 <div class="codebox"><div class="codebar"><span>Bash · 四档模型评测</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> ./my-layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
   <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?请设置 PI05_CHECKPOINT_ID}"</span> \
   <span class="tok-option">--speeds</span> offline,low,medium,realtime \
   <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
